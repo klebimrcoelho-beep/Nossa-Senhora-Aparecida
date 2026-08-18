@@ -3,34 +3,37 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#0a0e1a" />
+  <meta name="theme-color" content="#0f172a" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <title>Palavra do Dia | Nossa Senhora Aparecida</title>
-  <meta name="description" content="Receba a palavra de Deus para o seu dia. Versículos católicos diários de esperança e conforto." />
+  <meta name="description" content="Mensagem diária de Nossa Senhora — versículo católico do dia para sua fé e esperança." />
+  <title>Mensagem de Nossa Senhora</title>
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet" />
 
   <style>
-    *, *::before, *::after {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    /* ─────────────────────────────────────────
+       RESET & TOKENS
+    ───────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root {
-      --navy:       #07091a;
-      --navy-mid:   #0d1230;
-      --navy-light: #161d45;
-      --gold:       #c9a84c;
-      --gold-light: #e8c97a;
-      --gold-glow:  rgba(201,168,76,0.18);
-      --glass-bg:   rgba(255,255,255,0.04);
-      --glass-border: rgba(201,168,76,0.25);
-      --text-primary: #f0e8d0;
-      --text-muted:   rgba(240,232,208,0.55);
-      --text-dim:     rgba(240,232,208,0.35);
+      --navy:         #0f172a;
+      --navy-mid:     #1e2a45;
+      --gold:         #d4af37;
+      --gold-light:   #f0d060;
+      --gold-dim:     rgba(212,175,55,0.20);
+      --gold-border:  rgba(212,175,55,0.35);
+      --glass-bg:     rgba(255,255,255,0.05);
+      --text-main:    #f1ece0;
+      --text-sub:     rgba(241,236,224,0.65);
+      --text-dim:     rgba(241,236,224,0.38);
+      --btn-bg:       rgba(212,175,55,0.14);
+      --btn-hover:    rgba(212,175,55,0.28);
+      --radius-card:  22px;
+      --radius-btn:   50px;
     }
 
     html, body {
@@ -47,133 +50,129 @@
       justify-content: center;
       min-height: 100vh;
       min-height: 100dvh;
-      padding: 1rem;
+      padding: 1rem 1rem 4.5rem;
       position: relative;
     }
 
-    /* ── Background decorativo ── */
-    body::before {
-      content: '';
+    /* ─────────────────────────────────────────
+       BACKGROUND
+    ───────────────────────────────────────── */
+    .bg-orb {
       position: fixed;
-      inset: 0;
-      background:
-        radial-gradient(ellipse 80% 60% at 50% 0%, rgba(201,168,76,0.08) 0%, transparent 70%),
-        radial-gradient(ellipse 60% 50% at 80% 100%, rgba(13,18,48,0.9) 0%, transparent 70%),
-        linear-gradient(160deg, #0d1230 0%, #07091a 50%, #0a0f24 100%);
-      z-index: 0;
-      pointer-events: none;
-    }
-
-    body::after {
-      content: '';
-      position: fixed;
-      top: -120px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 340px;
-      height: 340px;
       border-radius: 50%;
-      background: radial-gradient(circle, rgba(201,168,76,0.07) 0%, transparent 70%);
-      filter: blur(40px);
-      z-index: 0;
       pointer-events: none;
-      animation: breathe 8s ease-in-out infinite;
+      z-index: 0;
+      filter: blur(70px);
+    }
+    .bg-orb-1 {
+      width: 420px; height: 420px;
+      top: -120px; left: 50%;
+      transform: translateX(-50%);
+      background: radial-gradient(circle, rgba(212,175,55,0.10) 0%, transparent 70%);
+      animation: pulse 9s ease-in-out infinite;
+    }
+    .bg-orb-2 {
+      width: 300px; height: 300px;
+      bottom: -80px; right: -60px;
+      background: radial-gradient(circle, rgba(30,42,69,0.8) 0%, transparent 70%);
     }
 
-    @keyframes breathe {
-      0%, 100% { opacity: 0.6; transform: translateX(-50%) scale(1); }
-      50%       { opacity: 1;   transform: translateX(-50%) scale(1.15); }
+    @keyframes pulse {
+      0%,100% { transform: translateX(-50%) scale(1);    opacity: .7; }
+      50%      { transform: translateX(-50%) scale(1.18); opacity: 1; }
     }
 
-    /* ── Cruz decorativa sutil ── */
-    .cross-deco {
+    /* ─────────────────────────────────────────
+       PARTÍCULAS
+    ───────────────────────────────────────── */
+    .particle {
       position: fixed;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      width: 2px;
-      height: 80px;
-      background: linear-gradient(to bottom, transparent, rgba(201,168,76,0.06), transparent);
-      z-index: 0;
+      border-radius: 50%;
+      background: var(--gold);
       pointer-events: none;
+      z-index: 0;
+      opacity: 0;
+      animation: floatUp linear infinite;
     }
-    .cross-deco::before {
-      content: '';
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      width: 48px;
-      height: 2px;
-      background: linear-gradient(to right, transparent, rgba(201,168,76,0.06), transparent);
+    @keyframes floatUp {
+      0%   { transform: translateY(105vh) scale(0); opacity: 0; }
+      8%   { opacity: .35; }
+      92%  { opacity: .12; }
+      100% { transform: translateY(-8vh) scale(1);  opacity: 0; }
     }
 
-    /* ── Container principal ── */
-    .container {
+    /* ─────────────────────────────────────────
+       WRAPPER
+    ───────────────────────────────────────── */
+    .wrapper {
       position: relative;
       z-index: 1;
       width: 100%;
-      max-width: 420px;
+      max-width: 430px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 1.2rem;
+      gap: 1.25rem;
     }
 
-    /* ── Cabeçalho ── */
-    .header {
+    /* ─────────────────────────────────────────
+       HEADER
+    ───────────────────────────────────────── */
+    .site-header {
       text-align: center;
     }
 
-    .header-label {
+    .site-header .eyebrow {
       font-family: 'Inter', sans-serif;
-      font-size: 0.62rem;
-      font-weight: 500;
-      letter-spacing: 0.28em;
+      font-size: 0.6rem;
+      font-weight: 600;
+      letter-spacing: 0.3em;
       text-transform: uppercase;
       color: var(--gold);
-      opacity: 0.8;
+      opacity: .85;
     }
 
-    .header-title {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.55rem;
-      font-weight: 300;
-      color: var(--text-primary);
-      letter-spacing: 0.04em;
-      line-height: 1.2;
-      margin-top: 0.2rem;
+    .site-header h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.65rem;
+      font-weight: 600;
+      color: var(--text-main);
+      line-height: 1.18;
+      margin-top: 0.3rem;
+      letter-spacing: 0.01em;
     }
 
-    /* ── Divider dourado ── */
-    .gold-divider {
-      width: 48px;
-      height: 1px;
-      background: linear-gradient(to right, transparent, var(--gold), transparent);
-      margin: 0 auto;
+    .header-rule {
+      width: 52px;
+      height: 1.5px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      margin: 0.65rem auto 0;
+      border-radius: 2px;
     }
 
-    /* ── Card glassmorphism ── */
+    /* ─────────────────────────────────────────
+       CARD GLASSMORPHISM
+    ───────────────────────────────────────── */
     .card {
       width: 100%;
       background: var(--glass-bg);
-      border: 1px solid var(--glass-border);
-      border-radius: 20px;
-      padding: 2rem 1.75rem;
-      backdrop-filter: blur(18px) saturate(140%);
-      -webkit-backdrop-filter: blur(18px) saturate(140%);
+      border: 1px solid var(--gold-border);
+      border-radius: var(--radius-card);
+      padding: 2rem 1.8rem 1.8rem;
+      backdrop-filter: blur(20px) saturate(150%);
+      -webkit-backdrop-filter: blur(20px) saturate(150%);
       box-shadow:
-        0 8px 32px rgba(0,0,0,0.45),
-        0 0 0 1px rgba(201,168,76,0.06) inset,
-        0 1px 0 rgba(201,168,76,0.15) inset;
+        0 10px 40px rgba(0,0,0,0.5),
+        0 0 0 1px rgba(212,175,55,0.07) inset,
+        0 1px 0 rgba(212,175,55,0.18) inset;
       position: relative;
       overflow: hidden;
-      animation: cardIn 0.9s cubic-bezier(0.22,1,0.36,1) both;
+      animation: cardReveal 0.8s cubic-bezier(0.22,1,0.36,1) both;
     }
 
-    @keyframes cardIn {
-      from { opacity: 0; transform: translateY(18px) scale(0.97); }
-      to   { opacity: 1; transform: translateY(0) scale(1); }
+    @keyframes cardReveal {
+      from { opacity: 0; transform: translateY(20px) scale(.97); }
+      to   { opacity: 1; transform: none; }
     }
 
     .card::before {
@@ -181,186 +180,319 @@
       position: absolute;
       top: 0; left: 0; right: 0;
       height: 1px;
-      background: linear-gradient(to right, transparent, var(--gold-light), transparent);
-      opacity: 0.4;
+      background: linear-gradient(90deg, transparent, var(--gold-light), transparent);
+      opacity: .35;
     }
 
-    /* ── Ícone de coroa/cruz ── */
-    .icon-wrapper {
+    /* ─── Ícone topo do card ─── */
+    .card-icon {
       display: flex;
       align-items: center;
       justify-content: center;
-      margin-bottom: 1.2rem;
+      margin-bottom: 1.1rem;
     }
-
-    .icon-circle {
-      width: 44px;
-      height: 44px;
+    .card-icon-circle {
+      width: 48px;
+      height: 48px;
       border-radius: 50%;
-      border: 1px solid var(--glass-border);
-      background: var(--gold-glow);
+      border: 1px solid var(--gold-border);
+      background: var(--gold-dim);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.3rem;
+      font-size: 1.4rem;
+      transition: transform .3s ease;
     }
+    .card-icon-circle:hover { transform: scale(1.08); }
 
-    /* ── Data ── */
+    /* ─── Badge do dia ─── */
     .day-badge {
       text-align: center;
-      margin-bottom: 1.4rem;
+      margin-bottom: 1.5rem;
     }
-
     .day-number {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 3rem;
-      font-weight: 600;
+      font-family: 'Playfair Display', serif;
+      font-size: 3.2rem;
+      font-weight: 700;
       color: var(--gold);
       line-height: 1;
       letter-spacing: -0.02em;
     }
-
     .day-label {
-      font-size: 0.6rem;
-      font-weight: 500;
-      letter-spacing: 0.22em;
+      font-size: 0.58rem;
+      font-weight: 600;
+      letter-spacing: 0.24em;
       text-transform: uppercase;
-      color: var(--text-muted);
-      margin-top: 0.2rem;
+      color: var(--text-sub);
+      margin-top: 0.25rem;
     }
 
-    /* ── Texto do versículo ── */
+    /* ─── Divisor interno ─── */
+    .card-divider {
+      width: 36px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold-border), transparent);
+      margin: 0 auto 1.4rem;
+    }
+
+    /* ─── Texto do versículo ─── */
     .verse-text {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.22rem;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.18rem;
       font-weight: 400;
       font-style: italic;
-      color: var(--text-primary);
-      line-height: 1.75;
+      color: var(--text-main);
+      line-height: 1.82;
       text-align: center;
       margin-bottom: 1.5rem;
-      letter-spacing: 0.01em;
-      animation: fadeVerse 0.7s ease both;
+      letter-spacing: 0.015em;
+      animation: fadeIn .6s ease both .15s;
+    }
+    @keyframes fadeIn {
+      from { opacity:0; transform:translateY(6px); }
+      to   { opacity:1; transform:none; }
     }
 
-    @keyframes fadeVerse {
-      from { opacity: 0; transform: translateY(6px); }
-      to   { opacity: 1; transform: translateY(0); }
-    }
-
-    /* ── Referência ── */
-    .verse-ref {
+    /* ─── Referência ─── */
+    .verse-ref-row {
       display: flex;
       align-items: center;
-      justify-content: center;
-      gap: 0.6rem;
+      gap: .6rem;
+      margin-bottom: 1.75rem;
     }
-
-    .ref-line {
-      flex: 1;
-      height: 1px;
-      background: linear-gradient(to right, transparent, var(--glass-border));
-    }
-
-    .ref-line.right {
-      background: linear-gradient(to left, transparent, var(--glass-border));
-    }
-
-    .ref-text {
+    .ref-line { flex:1; height:1px; background: var(--gold-border); opacity:.5; }
+    .verse-ref {
       font-family: 'Inter', sans-serif;
-      font-size: 0.68rem;
-      font-weight: 500;
-      letter-spacing: 0.14em;
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
       text-transform: uppercase;
       color: var(--gold);
-      opacity: 0.75;
+      opacity: .8;
       white-space: nowrap;
     }
 
-    /* ── Data por extenso ── */
-    .date-display {
-      text-align: center;
-      font-size: 0.7rem;
-      font-weight: 300;
-      letter-spacing: 0.1em;
-      color: var(--text-dim);
-      text-transform: uppercase;
+    /* ─────────────────────────────────────────
+       BOTÃO OUVIR MENSAGEM
+    ───────────────────────────────────────── */
+    .btn-audio {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: .65rem;
+      width: 100%;
+      padding: 1rem 1.5rem;
+      background: var(--btn-bg);
+      border: 1.5px solid var(--gold-border);
+      border-radius: var(--radius-btn);
+      cursor: pointer;
+      transition: background .25s ease, transform .18s ease, box-shadow .25s ease;
+      position: relative;
+      overflow: hidden;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
     }
 
-    /* ── Footer ── */
+    .btn-audio::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(212,175,55,.12), transparent 60%);
+      opacity: 0;
+      transition: opacity .3s;
+    }
+
+    .btn-audio:hover::before,
+    .btn-audio:focus::before  { opacity: 1; }
+    .btn-audio:hover  { background: var(--btn-hover); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(212,175,55,0.15); }
+    .btn-audio:active { transform: scale(.97); }
+    .btn-audio:focus  { outline: 2px solid var(--gold); outline-offset: 3px; }
+
+    /* ícone SVG speaker */
+    .btn-icon {
+      flex-shrink: 0;
+      width: 26px;
+      height: 26px;
+      color: var(--gold);
+      transition: transform .3s ease;
+    }
+    .btn-audio:hover .btn-icon { transform: scale(1.15); }
+
+    .btn-label {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+    }
+
+    /* Estado: reproduzindo */
+    .btn-audio.playing {
+      background: rgba(212,175,55,0.22);
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(212,175,55,0.12);
+    }
+    .btn-audio.playing .btn-label::after {
+      content: '...';
+      animation: dots 1.4s steps(4, end) infinite;
+    }
+    @keyframes dots {
+      0%  { content: '.';   }
+      33% { content: '..';  }
+      66% { content: '...'; }
+      99% { content: '';    }
+    }
+
+    /* ─────────────────────────────────────────
+       DATA POR EXTENSO
+    ───────────────────────────────────────── */
+    .date-display {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.67rem;
+      font-weight: 300;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      text-align: center;
+    }
+
+    /* ─────────────────────────────────────────
+       FOOTER
+    ───────────────────────────────────────── */
     footer {
       position: fixed;
-      bottom: 1.2rem;
+      bottom: 1rem;
       left: 0; right: 0;
       text-align: center;
       z-index: 1;
+      pointer-events: none;
     }
-
     footer p {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 0.8rem;
+      font-family: 'Playfair Display', serif;
+      font-size: .78rem;
       font-style: italic;
       color: var(--text-dim);
-      letter-spacing: 0.06em;
+      letter-spacing: .06em;
     }
 
-    /* ── Partículas douradas ── */
-    .particle {
+    /* ─────────────────────────────────────────
+       TOAST (feedback de acessibilidade)
+    ───────────────────────────────────────── */
+    .toast {
       position: fixed;
-      border-radius: 50%;
-      background: var(--gold);
+      bottom: 4rem;
+      left: 50%;
+      transform: translateX(-50%) translateY(10px);
+      background: rgba(30,42,69,.95);
+      border: 1px solid var(--gold-border);
+      border-radius: 50px;
+      padding: .55rem 1.3rem;
+      font-size: .75rem;
+      font-weight: 500;
+      color: var(--gold-light);
+      letter-spacing: .06em;
+      white-space: nowrap;
       opacity: 0;
       pointer-events: none;
-      z-index: 0;
-      animation: floatParticle linear infinite;
+      transition: opacity .3s ease, transform .3s ease;
+      z-index: 100;
+      backdrop-filter: blur(8px);
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
     }
 
-    @keyframes floatParticle {
-      0%   { transform: translateY(100vh) scale(0); opacity: 0; }
-      10%  { opacity: 0.4; }
-      90%  { opacity: 0.15; }
-      100% { transform: translateY(-10vh) scale(1); opacity: 0; }
+    /* ─────────────────────────────────────────
+       FESTA ESPECIAL — DIA 285
+    ───────────────────────────────────────── */
+    .feast-glow {
+      border-color: rgba(212,175,55,0.65) !important;
+      box-shadow:
+        0 10px 40px rgba(0,0,0,0.5),
+        0 0 30px rgba(212,175,55,0.12),
+        0 0 0 1px rgba(212,175,55,0.15) inset,
+        0 1px 0 rgba(212,175,55,0.5) inset !important;
     }
 
-    /* ── Responsivo tablets ── */
+    /* ─────────────────────────────────────────
+       RESPONSIVO
+    ───────────────────────────────────────── */
     @media (min-width: 480px) {
-      .card { padding: 2.5rem 2.2rem; }
-      .verse-text { font-size: 1.32rem; }
-      .header-title { font-size: 1.8rem; }
+      .card { padding: 2.4rem 2.2rem 2rem; }
+      .verse-text { font-size: 1.28rem; }
+      .site-header h1 { font-size: 1.85rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
     }
   </style>
 </head>
 <body>
 
-  <div class="cross-deco"></div>
+  <!-- Fundo decorativo -->
+  <div class="bg-orb bg-orb-1" aria-hidden="true"></div>
+  <div class="bg-orb bg-orb-2" aria-hidden="true"></div>
 
-  <div class="container">
-    <header class="header">
-      <p class="header-label">Palavra do Dia</p>
-      <h1 class="header-title">Nossa Senhora Aparecida</h1>
-      <div class="gold-divider" style="margin-top:0.6rem;"></div>
+  <!-- Toast de feedback -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Conteúdo principal -->
+  <div class="wrapper">
+
+    <header class="site-header">
+      <p class="eyebrow">Palavra do Dia</p>
+      <h1>Mensagem de<br>Nossa Senhora</h1>
+      <div class="header-rule" aria-hidden="true"></div>
     </header>
 
-    <main class="card" id="mainCard">
-      <div class="icon-wrapper">
-        <div class="icon-circle" id="cardIcon">✝</div>
+    <main class="card" id="mainCard" role="main">
+      <div class="card-icon" aria-hidden="true">
+        <div class="card-icon-circle" id="cardIcon">✝</div>
       </div>
 
       <div class="day-badge">
-        <div class="day-number" id="dayNumber">—</div>
+        <div class="day-number" id="dayNumber" aria-label="Dia do ano">—</div>
         <div class="day-label">dia do ano</div>
       </div>
 
-      <p class="verse-text" id="verseText">Carregando a palavra do dia...</p>
+      <div class="card-divider" aria-hidden="true"></div>
 
-      <div class="verse-ref">
+      <p class="verse-text" id="verseText" lang="pt-BR">
+        Carregando a mensagem do dia...
+      </p>
+
+      <div class="verse-ref-row" aria-hidden="true">
         <span class="ref-line"></span>
-        <span class="ref-text" id="verseRef">...</span>
-        <span class="ref-line right"></span>
+        <span class="verse-ref" id="verseRef">...</span>
+        <span class="ref-line"></span>
       </div>
+
+      <!-- Botão de áudio -->
+      <button
+        class="btn-audio"
+        id="btnAudio"
+        type="button"
+        aria-label="Ouvir mensagem em voz alta"
+        title="Ouvir Mensagem"
+      >
+        <!-- Ícone speaker -->
+        <svg class="btn-icon" id="btnIcon" xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 24 24" fill="none" stroke="currentColor"
+          stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+          aria-hidden="true">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+          <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+          <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+        </svg>
+        <span class="btn-label" id="btnLabel">Ouvir Mensagem</span>
+      </button>
     </main>
 
-    <p class="date-display" id="dateDisplay"></p>
+    <p class="date-display" id="dateDisplay" aria-label="Data de hoje"></p>
+
   </div>
 
   <footer>
@@ -375,17 +507,17 @@
       { day: 1,   verse: "No princípio era o Verbo, e o Verbo estava com Deus, e o Verbo era Deus. Nele estava a vida, e a vida era a luz dos homens.", ref: "João 1,1.4" },
       { day: 2,   verse: "O Senhor é o meu pastor; nada me faltará. Deitar-me faz em verdes prados; guia-me mansamente a águas tranquilas.", ref: "Salmo 23,1-2" },
       { day: 3,   verse: "Confia no Senhor de todo o teu coração e não te estribes no teu próprio entendimento. Reconhece-o em todos os teus caminhos, e ele endireitará as tuas veredas.", ref: "Provérbios 3,5-6" },
-      { day: 4,   verse: "Pedi e dar-se-vos-á; buscai e achareis; batei e abrir-se-vos-á. Porque todo aquele que pede recebe; e o que busca acha.", ref: "Mateus 7,7-8" },
-      { day: 5,   verse: "Sede fortes e corajosos! Não temais nem vos assusteis com eles, porque o Senhor, vosso Deus, vai com vós; não vos deixará, nem vos abandonará.", ref: "Deuteronômio 31,6" },
+      { day: 4,   verse: "Pedi e dar-se-vos-á; buscai e achareis; batei e abrir-se-vos-á. Porque todo aquele que pede recebe, e o que busca acha.", ref: "Mateus 7,7-8" },
+      { day: 5,   verse: "Sede fortes e corajosos! Não temais nem vos assusteis, porque o Senhor, vosso Deus, vai com vós; não vos deixará, nem vos abandonará.", ref: "Deuteronômio 31,6" },
       { day: 6,   verse: "Bem-aventurados os pobres de espírito, porque deles é o reino dos céus. Bem-aventurados os que choram, porque eles serão consolados.", ref: "Mateus 5,3-4" },
       { day: 7,   verse: "Tudo posso naquele que me fortalece.", ref: "Filipenses 4,13" },
       { day: 8,   verse: "Porque Deus amou o mundo de tal maneira que deu o seu Filho unigênito, para que todo aquele que nele crê não pereça, mas tenha a vida eterna.", ref: "João 3,16" },
       { day: 9,   verse: "O Senhor é a minha luz e a minha salvação; a quem temerei? O Senhor é a força da minha vida; de quem me recearei?", ref: "Salmo 27,1" },
-      { day: 10,  verse: "Não andeis ansiosos por coisa alguma; antes em tudo apresentai as vossas petições a Deus em oração e súplica, com ação de graças.", ref: "Filipenses 4,6" },
+      { day: 10,  verse: "Não andeis ansiosos por coisa alguma; antes, em tudo apresentai as vossas petições a Deus em oração e súplica, com ação de graças.", ref: "Filipenses 4,6" },
       { day: 11,  verse: "Vinde a mim, todos os que estais cansados e oprimidos, e eu vos aliviarei. Tomai sobre vós o meu jugo e aprendei de mim.", ref: "Mateus 11,28-29" },
       { day: 12,  verse: "A paz de Deus, que excede todo o entendimento, guardará os vossos corações e os vossos pensamentos em Cristo Jesus.", ref: "Filipenses 4,7" },
       { day: 13,  verse: "Eu sou a ressurreição e a vida; quem crê em mim, ainda que esteja morto, viverá.", ref: "João 11,25" },
-      { day: 14,  verse: "Acende uma lâmpada para os meus pés a tua palavra e uma luz para o meu caminho.", ref: "Salmo 119,105" },
+      { day: 14,  verse: "Acende uma lâmpada para os meus pés a tua palavra, e uma luz para o meu caminho.", ref: "Salmo 119,105" },
       { day: 15,  verse: "Aguardai o Senhor; sede forte e corajoso o vosso coração. Aguardai, pois, o Senhor.", ref: "Salmo 27,14" },
       { day: 16,  verse: "Mas os que esperam no Senhor renovarão as suas forças; subirão com asas como águias; correrão e não se cansarão; caminharão e não se fatigarão.", ref: "Isaías 40,31" },
       { day: 17,  verse: "Porque eu, o Senhor teu Deus, te seguro pela tua mão direita; e te digo: Não temas; eu te ajudo.", ref: "Isaías 41,13" },
@@ -399,7 +531,7 @@
       { day: 25,  verse: "Agora, pois, permanecem a fé, a esperança e o amor — estes três. O maior deles, porém, é o amor.", ref: "1 Coríntios 13,13" },
       { day: 26,  verse: "Não tenhas medo, porque eu sou contigo; não te assombres, porque eu sou o teu Deus; eu te fortaleço, e te ajudo.", ref: "Isaías 41,10" },
       { day: 27,  verse: "Porque os meus pensamentos não são os vossos pensamentos, nem os vossos caminhos os meus caminhos, diz o Senhor.", ref: "Isaías 55,8" },
-      { day: 28,  verse: "Assim como a chuva e a neve descem dos céus... assim será a minha palavra que sair da minha boca; não voltará para mim em vão.", ref: "Isaías 55,10-11" },
+      { day: 28,  verse: "Assim como a chuva e a neve descem dos céus, assim será a minha palavra que sair da minha boca; não voltará para mim em vão.", ref: "Isaías 55,10-11" },
       { day: 29,  verse: "Bento o homem que confia no Senhor, e cuja esperança é o Senhor. Porque será como a árvore plantada junto às águas.", ref: "Jeremias 17,7-8" },
       { day: 30,  verse: "Porque eu sei os pensamentos que tenho a vosso respeito, diz o Senhor; pensamentos de paz e não de mal, para vos dar um futuro e uma esperança.", ref: "Jeremias 29,11" },
       { day: 31,  verse: "Clama a mim, e eu te responderei, e te anunciarei grandes e firmes coisas, que não sabes.", ref: "Jeremias 33,3" },
@@ -414,14 +546,14 @@
       { day: 40,  verse: "Muitas são as aflições do justo, mas o Senhor o livra de todas elas.", ref: "Salmo 34,19" },
       { day: 41,  verse: "A misericórdia do Senhor dura desde a eternidade até a eternidade sobre aqueles que o temem.", ref: "Salmo 103,17" },
       { day: 42,  verse: "Abençoa o Senhor, ó minha alma, e não te esqueças de nenhum de seus benefícios.", ref: "Salmo 103,2" },
-      { day: 43,  verse: "Ele sana os que têm o coração quebrantado e lhes cura as feridas.", ref: "Salmo 147,3" },
+      { day: 43,  verse: "Ele sara os que têm o coração quebrantado e lhes cura as feridas.", ref: "Salmo 147,3" },
       { day: 44,  verse: "Se eu subir ao céu, tu lá estás; se eu fizer a minha cama no além, lá estás também.", ref: "Salmo 139,8" },
       { day: 45,  verse: "Tu me formaste as entranhas, tu me teceste no ventre de minha mãe. Graças te dou, visto que por modo assombroso e maravilhoso me formaste.", ref: "Salmo 139,13-14" },
       { day: 46,  verse: "Porque o Senhor, vosso Deus, é Deus misericordioso; não vos abandonará, nem vos destruirá.", ref: "Deuteronômio 4,31" },
       { day: 47,  verse: "Honra ao Senhor com os teus bens e com as primícias de todos os teus frutos; e os teus celeiros se encherão com abundância.", ref: "Provérbios 3,9-10" },
       { day: 48,  verse: "O coração do homem traça o seu caminho, mas o Senhor lhe dirige os passos.", ref: "Provérbios 16,9" },
       { day: 49,  verse: "A esperança diferida enferma o coração; mas o desejo cumprido é árvore de vida.", ref: "Provérbios 13,12" },
-      { day: 50,  verse: "Feliz o homem que acha a sabedoria, e o homem que adquire o entendimento; porque é melhor do que a prata e dá mais proveito do que o ouro.", ref: "Provérbios 3,13-14" },
+      { day: 50,  verse: "Feliz o homem que acha a sabedoria e o homem que adquire o entendimento; porque é melhor do que a prata e dá mais proveito do que o ouro.", ref: "Provérbios 3,13-14" },
       { day: 51,  verse: "Pois a minha misericórdia é grande até aos céus, e a minha fidelidade até às nuvens.", ref: "Salmo 57,10" },
       { day: 52,  verse: "Louvai ao Senhor, porque ele é bom, porque a sua misericórdia dura para sempre.", ref: "Salmo 136,1" },
       { day: 53,  verse: "Este é o dia que o Senhor fez; alegremo-nos e nos regozijemos nele.", ref: "Salmo 118,24" },
@@ -446,33 +578,33 @@
       { day: 72,  verse: "Não vos conformeis com este século, mas transformai-vos pela renovação da vossa mente.", ref: "Romanos 12,2" },
       { day: 73,  verse: "Sede solícitos em não faltar com amor fraternal; precedei-vos uns aos outros na honra.", ref: "Romanos 12,10" },
       { day: 74,  verse: "A graça do Senhor Jesus Cristo, e o amor de Deus, e a comunhão do Espírito Santo sejam com todos vós.", ref: "2 Coríntios 13,13" },
-      { day: 75,  verse: "Porque em Cristo habitam corporalmente toda a plenitude da divindade.", ref: "Colossenses 2,9" },
-      { day: 76,  verse: "E que a paz de Deus reine nos vossos corações, para a qual também fostes chamados em um só corpo; e sede agradecidos.", ref: "Colossenses 3,15" },
+      { day: 75,  verse: "Em Cristo habitam corporalmente toda a plenitude da divindade.", ref: "Colossenses 2,9" },
+      { day: 76,  verse: "Que a paz de Deus reine nos vossos corações, para a qual também fostes chamados em um só corpo; e sede agradecidos.", ref: "Colossenses 3,15" },
       { day: 77,  verse: "Tudo quanto fizerdes, fazei-o de todo o coração, como ao Senhor, e não aos homens.", ref: "Colossenses 3,23" },
       { day: 78,  verse: "Sede sóbrios e vigilantes. O diabo, vosso adversário, anda em derredor, como leão que ruge, procurando alguém para devorar.", ref: "1 Pedro 5,8" },
       { day: 79,  verse: "Lançando sobre ele toda a vossa ansiedade, porque ele tem cuidado de vós.", ref: "1 Pedro 5,7" },
       { day: 80,  verse: "Mas vós sois a geração eleita, o sacerdócio real, a nação santa, o povo adquirido por Deus.", ref: "1 Pedro 2,9" },
-      { day: 81,  verse: "Porque Cristo também padeceu pelos pecados uma vez, o justo pelos injustos, para nos apresentar a Deus.", ref: "1 Pedro 3,18" },
+      { day: 81,  verse: "Cristo também padeceu pelos pecados uma vez, o justo pelos injustos, para nos apresentar a Deus.", ref: "1 Pedro 3,18" },
       { day: 82,  verse: "O amor de Deus foi derramado em nossos corações pelo Espírito Santo que nos foi dado.", ref: "Romanos 5,5" },
       { day: 83,  verse: "Quando orardes, dizei: Pai nosso, que estás nos céus, santificado seja o teu nome; venha o teu reino.", ref: "Lucas 11,2" },
       { day: 84,  verse: "Pois o Senhor, vosso Deus, combate por vós.", ref: "Josué 23,10" },
-      { day: 85,  verse: "Não apagueis o Espírito. Examinai tudo. Retende o bem. Abstende-vos de toda a aparência do mal.", ref: "1 Tessalonicenses 5,19-22" },
+      { day: 85,  verse: "Não apagueis o Espírito. Examinai tudo. Retende o bem. Abstende-vos de toda aparência do mal.", ref: "1 Tessalonicenses 5,19-22" },
       { day: 86,  verse: "Que o próprio Deus de paz vos santifique em tudo; e o vosso espírito, alma e corpo sejam conservados irrepreensíveis.", ref: "1 Tessalonicenses 5,23" },
       { day: 87,  verse: "Deus não nos deu espírito de covardia, mas de poder, de amor e de moderação.", ref: "2 Timóteo 1,7" },
       { day: 88,  verse: "Permanece firme na graça que há em Cristo Jesus.", ref: "2 Timóteo 2,1" },
       { day: 89,  verse: "Suportamos tudo por amor dos eleitos, para que também eles alcancem a salvação que há em Cristo Jesus.", ref: "2 Timóteo 2,10" },
       { day: 90,  verse: "Toda Escritura é divinamente inspirada e proveitosa para ensinar, para repreender, para corrigir, para instruir em justiça.", ref: "2 Timóteo 3,16" },
       { day: 91,  verse: "Eis que estou à porta e bato; se alguém ouvir a minha voz e abrir a porta, entrarei e cearei com ele, e ele comigo.", ref: "Apocalipse 3,20" },
-      { day: 92,  verse: "Ao que vencer dar-lhe-ei que se assente comigo no meu trono, como eu venci.", ref: "Apocalipse 3,21" },
-      { day: 93,  verse: "Depois destas coisas, vi, e eis uma grande multidão que ninguém podia contar, de todas as nações e tribos e povos e línguas, em pé diante do trono.", ref: "Apocalipse 7,9" },
-      { day: 94,  verse: "E Deus limpará deles toda a lágrima, e não haverá mais morte, nem pranto, nem grito, nem dor.", ref: "Apocalipse 21,4" },
+      { day: 92,  verse: "Ao que vencer, dar-lhe-ei que se assente comigo no meu trono, como eu venci.", ref: "Apocalipse 3,21" },
+      { day: 93,  verse: "Vi uma grande multidão que ninguém podia contar, de todas as nações e tribos e povos e línguas, em pé diante do trono.", ref: "Apocalipse 7,9" },
+      { day: 94,  verse: "Deus limpará deles toda a lágrima, e não haverá mais morte, nem pranto, nem grito, nem dor.", ref: "Apocalipse 21,4" },
       { day: 95,  verse: "Aquele que dá testemunho destas coisas diz: Certamente venho sem demora. Amém. Vem, Senhor Jesus.", ref: "Apocalipse 22,20" },
       { day: 96,  verse: "Espera pelo Senhor; sê forte, e ele fortalecerá o teu coração; espera, pois, pelo Senhor.", ref: "Salmo 27,14" },
       { day: 97,  verse: "Pois tu, Senhor, és bom e perdoador, e grande em misericórdia para com todos os que te invocam.", ref: "Salmo 86,5" },
-      { day: 98,  verse: "Mas a misericórdia do Senhor é desde a eternidade e até a eternidade sobre os que o temem, e a sua justiça para os filhos dos filhos.", ref: "Salmo 103,17" },
+      { day: 98,  verse: "A misericórdia do Senhor é desde a eternidade até a eternidade sobre os que o temem.", ref: "Salmo 103,17" },
       { day: 99,  verse: "Como um pai se compadece dos filhos, assim o Senhor se compadece dos que o temem.", ref: "Salmo 103,13" },
       { day: 100, verse: "O teu amor, Senhor, chega aos céus; a tua fidelidade, até às nuvens. A tua justiça é como as montanhas de Deus.", ref: "Salmo 36,5-6" },
-      { day: 101, verse: "Porque tu, Senhor, és a minha esperança, a minha confiança desde a minha juventude.", ref: "Salmo 71,5" },
+      { day: 101, verse: "Tu, Senhor, és a minha esperança, a minha confiança desde a minha juventude.", ref: "Salmo 71,5" },
       { day: 102, verse: "Envias o teu Espírito, e eles são criados; assim renovas a face da terra.", ref: "Salmo 104,30" },
       { day: 103, verse: "Que eu ouça de manhã a tua graça, pois confio em ti; mostra-me o caminho que devo seguir.", ref: "Salmo 143,8" },
       { day: 104, verse: "Ensina-me a fazer a tua vontade, pois és o meu Deus; o teu bom Espírito me conduza à terra plana.", ref: "Salmo 143,10" },
@@ -483,7 +615,7 @@
       { day: 109, verse: "Em que dia eu tiver medo, confiarei em ti. Em Deus — cujas promessas louvarei — confiei; não temerei.", ref: "Salmo 56,3-4" },
       { day: 110, verse: "Porque és tu que acendes a minha lâmpada; o Senhor, meu Deus, ilumina a minha escuridão.", ref: "Salmo 18,28" },
       { day: 111, verse: "Com ele está a sabedoria e a força; ele tem o conselho e o entendimento.", ref: "Jó 12,13" },
-      { day: 112, verse: "Mas eu sei que o meu Redentor vive, e que por último ele se levantará sobre o pó.", ref: "Jó 19,25" },
+      { day: 112, verse: "Eu sei que o meu Redentor vive, e que por último ele se levantará sobre o pó.", ref: "Jó 19,25" },
       { day: 113, verse: "Eu sou o caminho, a verdade e a vida; ninguém vem ao Pai senão por mim.", ref: "João 14,6" },
       { day: 114, verse: "Eu sou a luz do mundo; quem me segue não andará em trevas, mas terá a luz da vida.", ref: "João 8,12" },
       { day: 115, verse: "Eu sou o pão da vida; o que vem a mim nunca terá fome, e o que crê em mim nunca terá sede.", ref: "João 6,35" },
@@ -492,7 +624,7 @@
       { day: 118, verse: "Eu vim para que tenham vida e a tenham em abundância.", ref: "João 10,10" },
       { day: 119, verse: "Faze resplandecer a tua face sobre o teu servo; salva-me pela tua graça.", ref: "Salmo 31,16" },
       { day: 120, verse: "Cantai ao Senhor um cântico novo, cantai ao Senhor toda a terra!", ref: "Salmo 96,1" },
-      { day: 121, verse: "Servide ao Senhor com alegria; entrai na sua presença com júbilo.", ref: "Salmo 100,2" },
+      { day: 121, verse: "Servi ao Senhor com alegria; entrai na sua presença com júbilo.", ref: "Salmo 100,2" },
       { day: 122, verse: "Sabei que o Senhor é Deus. Foi ele que nos fez, e somos seus; somos o seu povo e ovelhas do seu pasto.", ref: "Salmo 100,3" },
       { day: 123, verse: "Entrai pelos seus portões com ações de graças, e pelos seus átrios com louvor; louvai-o, bendizei o seu nome.", ref: "Salmo 100,4" },
       { day: 124, verse: "O Senhor é bom e a sua misericórdia dura para sempre; a sua fidelidade permanece de geração em geração.", ref: "Salmo 100,5" },
@@ -506,10 +638,10 @@
       { day: 132, verse: "Como o cervo suspira pelas correntes das águas, assim a minha alma suspira por ti, ó Deus.", ref: "Salmo 42,1" },
       { day: 133, verse: "Por que te abates, ó minha alma? Por que te perturbas dentro de mim? Espera em Deus, pois ainda o louvarei.", ref: "Salmo 42,11" },
       { day: 134, verse: "A minha carne e o meu coração desfalecerão; mas Deus é a força do meu coração e a minha porção para sempre.", ref: "Salmo 73,26" },
-      { day: 135, verse: "Mas quanto a mim, é bom para mim chegar perto de Deus; pus a minha confiança no Senhor Deus.", ref: "Salmo 73,28" },
+      { day: 135, verse: "Quanto a mim, é bom para mim chegar perto de Deus; pus a minha confiança no Senhor Deus.", ref: "Salmo 73,28" },
       { day: 136, verse: "Habitarei na casa do Senhor para todo o sempre.", ref: "Salmo 23,6" },
       { day: 137, verse: "Ainda que eu ande pelo vale da sombra da morte, não temerei mal nenhum, porque tu estás comigo.", ref: "Salmo 23,4" },
-      { day: 138, verse: "O Senhor é o meu pastor; nada me faltará. Deitar-me faz em verdes prados.", ref: "Salmo 23,1-2" },
+      { day: 138, verse: "O Senhor é o meu pastor; nada me faltará. Deitar-me faz em verdes prados, guia-me mansamente a águas tranquilas.", ref: "Salmo 23,1-2" },
       { day: 139, verse: "A bondade e a misericórdia certamente me seguirão todos os dias da minha vida.", ref: "Salmo 23,6" },
       { day: 140, verse: "Tu preparas uma mesa perante mim na presença dos meus adversários; unges a minha cabeça com óleo; o meu cálice transborda.", ref: "Salmo 23,5" },
       { day: 141, verse: "Levantarei os meus olhos para os montes; de onde me virá o socorro? O meu socorro vem do Senhor.", ref: "Salmo 121,1-2" },
@@ -523,10 +655,10 @@
       { day: 149, verse: "Nisto está o amor: não que nós tenhamos amado a Deus, mas que ele nos amou e enviou o seu Filho.", ref: "1 João 4,10" },
       { day: 150, verse: "Não há medo no amor, mas o perfeito amor lança fora o medo.", ref: "1 João 4,18" },
       { day: 151, verse: "Tudo o que é nascido de Deus vence o mundo; e esta é a vitória que vence o mundo: a nossa fé.", ref: "1 João 5,4" },
-      { day: 152, verse: "E esta é a confiança que temos nele: que se pedirmos alguma coisa segundo a sua vontade, ele nos ouve.", ref: "1 João 5,14" },
+      { day: 152, verse: "Esta é a confiança que temos nele: que se pedirmos alguma coisa segundo a sua vontade, ele nos ouve.", ref: "1 João 5,14" },
       { day: 153, verse: "A graça e a paz de Deus Pai e de Jesus Cristo, seu Filho, sejam convosco, em verdade e amor.", ref: "2 João 1,3" },
       { day: 154, verse: "Amado, rogo que sejas próspero em tudo e que tenhas saúde, assim como prospera a tua alma.", ref: "3 João 1,2" },
-      { day: 155, verse: "Agora, àquele que é poderoso para guardar-vos sem queda e apresentar-vos irrepreensíveis perante a sua glória com grande alegria.", ref: "Judas 1,24" },
+      { day: 155, verse: "Àquele que é poderoso para guardar-vos sem queda e apresentar-vos irrepreensíveis perante a sua glória com grande alegria.", ref: "Judas 1,24" },
       { day: 156, verse: "Sede misericordiosos, como também vosso Pai é misericordioso.", ref: "Lucas 6,36" },
       { day: 157, verse: "Dai e ser-vos-á dado; boa medida, recalcada e transbordante vos darão no vosso regaço.", ref: "Lucas 6,38" },
       { day: 158, verse: "Bem-aventurados os misericordiosos, porque eles alcançarão misericórdia.", ref: "Mateus 5,7" },
@@ -543,7 +675,7 @@
       { day: 169, verse: "No mundo tendes tribulações; mas tende bom ânimo; eu venci o mundo.", ref: "João 16,33" },
       { day: 170, verse: "Pai, quero que os que me deste estejam também comigo onde eu estou.", ref: "João 17,24" },
       { day: 171, verse: "Recebereis poder, ao descer sobre vós o Espírito Santo.", ref: "Atos 1,8" },
-      { day: 172, verse: "Em tudo o que faço é para o louvor da glória de Deus, que nos abençoou com toda sorte de bênçãos espirituais.", ref: "Efésios 1,3" },
+      { day: 172, verse: "Em tudo isto é para o louvor da glória de Deus, que nos abençoou com toda sorte de bênçãos espirituais.", ref: "Efésios 1,3" },
       { day: 173, verse: "Porque pela graça sois salvos, mediante a fé; e isso não vem de vós, é dom de Deus.", ref: "Efésios 2,8" },
       { day: 174, verse: "Somos feitura sua, criados em Cristo Jesus para as boas obras.", ref: "Efésios 2,10" },
       { day: 175, verse: "Que o amor de Cristo, que excede todo o conhecimento, vos seja dado a conhecer.", ref: "Efésios 3,19" },
@@ -557,11 +689,11 @@
       { day: 183, verse: "Não nos cansemos de fazer o bem, pois, se não desanimarmos, ceifaremos no tempo próprio.", ref: "Gálatas 6,9" },
       { day: 184, verse: "Já não sou eu que vivo, mas Cristo vive em mim.", ref: "Gálatas 2,20" },
       { day: 185, verse: "Cristo nos libertou para sermos livres. Permanecei, pois, firmes.", ref: "Gálatas 5,1" },
-      { day: 186, verse: "E é o Espírito quem nos dá o testemunho, porque o Espírito é a verdade.", ref: "1 João 5,6" },
+      { day: 186, verse: "É o Espírito quem nos dá o testemunho, porque o Espírito é a verdade.", ref: "1 João 5,6" },
       { day: 187, verse: "O Senhor é fiel; ele os fortalecerá e os guardará do mal.", ref: "2 Tessalonicenses 3,3" },
       { day: 188, verse: "Que o Senhor da paz vos dê paz em todo o tempo e de toda a maneira.", ref: "2 Tessalonicenses 3,16" },
       { day: 189, verse: "Porque a palavra de Deus é viva e eficaz, e mais afiada do que qualquer espada de dois gumes.", ref: "Hebreus 4,12" },
-      { day: 190, verse: "Aproximemo-nos, pois, com confiança do trono da graça, para alcançar misericórdia e achar graça.", ref: "Hebreus 4,16" },
+      { day: 190, verse: "Aproximemo-nos com confiança do trono da graça, para alcançar misericórdia e achar graça.", ref: "Hebreus 4,16" },
       { day: 191, verse: "Guardemos firmes a confissão da esperança, porque aquele que prometeu é fiel.", ref: "Hebreus 10,23" },
       { day: 192, verse: "A fé é a certeza daquilo que esperamos e a prova das coisas que não vemos.", ref: "Hebreus 11,1" },
       { day: 193, verse: "Sem fé é impossível agradar a Deus; porque é necessário que aquele que se aproxima de Deus creia que ele existe.", ref: "Hebreus 11,6" },
@@ -584,27 +716,27 @@
       { day: 210, verse: "Sede sóbrios e vigilantes. Resistindo firmes na fé, sabendo que a mesma espécie de sofrimentos é imposta aos vossos irmãos no mundo.", ref: "1 Pedro 5,8-9" },
       { day: 211, verse: "O Deus de toda a graça, que vos chamou para a sua eterna glória em Cristo Jesus, depois de haverdes sofrido um pouco, vos restaurará, firmará, fortalecerá.", ref: "1 Pedro 5,10" },
       { day: 212, verse: "A graça e a paz vos sejam multiplicadas pelo pleno conhecimento de Deus e de Jesus, nosso Senhor.", ref: "2 Pedro 1,2" },
-      { day: 213, verse: "O Senhor não atrasa a sua promessa, como alguns a julgam demorada; pelo contrário, ele é longânimo para convosco.", ref: "2 Pedro 3,9" },
+      { day: 213, verse: "O Senhor não atrasa a sua promessa; pelo contrário, ele é longânimo para convosco.", ref: "2 Pedro 3,9" },
       { day: 214, verse: "Crescei na graça e no conhecimento de nosso Senhor e Salvador Jesus Cristo.", ref: "2 Pedro 3,18" },
       { day: 215, verse: "A cada manhã se renovam as misericórdias do Senhor. Grande é a tua fidelidade!", ref: "Lamentações 3,23" },
       { day: 216, verse: "Busca a paz e a persegue.", ref: "Salmo 34,14" },
       { day: 217, verse: "Ele renova as minhas forças como as da águia.", ref: "Salmo 103,5" },
-      { day: 218, verse: "As misericórdias do Senhor são desde a eternidade e até a eternidade sobre os que o temem.", ref: "Salmo 103,17" },
+      { day: 218, verse: "As misericórdias do Senhor são desde a eternidade até a eternidade sobre os que o temem.", ref: "Salmo 103,17" },
       { day: 219, verse: "Quanto o oriente está afastado do ocidente, assim afastou de nós as nossas transgressões.", ref: "Salmo 103,12" },
       { day: 220, verse: "Que a beleza do Senhor, nosso Deus, seja sobre nós; confirma sobre nós a obra das nossas mãos.", ref: "Salmo 90,17" },
       { day: 221, verse: "Satisfaz-nos de manhã com a tua misericórdia, para que nos alegremos e nos gloriemos todos os nossos dias.", ref: "Salmo 90,14" },
       { day: 222, verse: "Antes que os montes nascessem, ou que tu formasses a terra e o mundo, mesmo de eternidade a eternidade, tu és Deus.", ref: "Salmo 90,2" },
       { day: 223, verse: "Não vos conformeis com este século, mas transformai-vos pela renovação do vosso entendimento.", ref: "Romanos 12,2" },
       { day: 224, verse: "O amor não faz mal ao próximo. Portanto, o cumprimento da lei é o amor.", ref: "Romanos 13,10" },
-      { day: 225, verse: "Que o Deus de esperança vos encha de todo o gozo e paz no credes, para que abundeis em esperança.", ref: "Romanos 15,13" },
+      { day: 225, verse: "Que o Deus de esperança vos encha de todo o gozo e paz no crerdes, para que abundeis em esperança.", ref: "Romanos 15,13" },
       { day: 226, verse: "Mas graças a Deus, que nos dá a vitória por meio de nosso Senhor Jesus Cristo.", ref: "1 Coríntios 15,57" },
       { day: 227, verse: "Mais do que vencedores somos por aquele que nos amou.", ref: "Romanos 8,37" },
-      { day: 228, verse: "Nada facade por partidarismo ou vanglória, mas por humildade, considerando cada um os outros superiores a si mesmo.", ref: "Filipenses 2,3" },
+      { day: 228, verse: "Nada façais por partidarismo ou vanglória, mas por humildade, considerando cada um os outros superiores a si mesmo.", ref: "Filipenses 2,3" },
       { day: 229, verse: "Buscai as coisas que são de cima, onde Cristo está, assentado à direita de Deus.", ref: "Colossenses 3,1" },
-      { day: 230, verse: "E tudo o que fizerdes, em palavra ou em obra, fazei-o tudo em nome do Senhor Jesus.", ref: "Colossenses 3,17" },
+      { day: 230, verse: "Tudo o que fizerdes, em palavra ou em obra, fazei-o tudo em nome do Senhor Jesus.", ref: "Colossenses 3,17" },
       { day: 231, verse: "Perseverai na oração, estando nela vigilantes e agradecidos.", ref: "Colossenses 4,2" },
       { day: 232, verse: "Que a palavra de Cristo habite em vós ricamente, em toda a sabedoria, ensinando-vos uns aos outros.", ref: "Colossenses 3,16" },
-      { day: 233, verse: "Deu-me o poder para que eu suporte tudo em Cristo que me fortalece.", ref: "Filipenses 4,13" },
+      { day: 233, verse: "Deus me deu o poder para que eu suporte tudo em Cristo que me fortalece.", ref: "Filipenses 4,13" },
       { day: 234, verse: "O meu Deus suprirá todas as vossas necessidades segundo as suas riquezas em glória em Cristo Jesus.", ref: "Filipenses 4,19" },
       { day: 235, verse: "Tudo é possível para aquele que crê.", ref: "Marcos 9,23" },
       { day: 236, verse: "Ide por todo o mundo e pregai o evangelho a toda criatura.", ref: "Marcos 16,15" },
@@ -620,7 +752,7 @@
       { day: 246, verse: "Inclina o teu ouvido e vem socorrer-me; salva-me por amor do teu nome.", ref: "Salmo 31,2" },
       { day: 247, verse: "Nas tuas mãos entrego o meu espírito; tu me resgataste, Senhor, Deus fiel.", ref: "Salmo 31,5" },
       { day: 248, verse: "Louvai o Senhor, todas as nações! Celebrai-o, todos os povos! Pois grande é o seu amor para conosco.", ref: "Salmo 117,1-2" },
-      { day: 249, verse: "Abençoado o homem que persevera na provação, porque quando for aprovado receberá a coroa da vida.", ref: "Tiago 1,12" },
+      { day: 249, verse: "Bem-aventurado o homem que persevera na provação, porque quando for aprovado receberá a coroa da vida.", ref: "Tiago 1,12" },
       { day: 250, verse: "Resisti ao diabo, e ele fugirá de vós. Chegai-vos a Deus, e ele se chegará a vós.", ref: "Tiago 4,7-8" },
       { day: 251, verse: "Todo bom dom e toda dádiva perfeita vêm do alto, descendo do Pai das luzes.", ref: "Tiago 1,17" },
       { day: 252, verse: "Sede, pois, pacientes, irmãos, até à vinda do Senhor. Eis que o lavrador espera o precioso fruto da terra.", ref: "Tiago 5,7" },
@@ -631,7 +763,7 @@
       { day: 257, verse: "O nome do Senhor é uma torre forte; o justo corre para ela e está seguro.", ref: "Provérbios 18,10" },
       { day: 258, verse: "A língua tem poder de vida e de morte; os que a amam comerão o seu fruto.", ref: "Provérbios 18,21" },
       { day: 259, verse: "O coração humano concebe o caminho, mas é o Senhor quem dirige os seus passos.", ref: "Provérbios 16,9" },
-      { day: 260, verse: "A casa dos justos é um lugar de tesouro precioso e azeite; mas o homem tolo destrói tudo.", ref: "Provérbios 21,20" },
+      { day: 260, verse: "A casa dos justos é lugar de tesouro precioso; mas o homem tolo destrói tudo.", ref: "Provérbios 21,20" },
       { day: 261, verse: "Ensina a criança no caminho em que deve andar, e mesmo quando for velha não se desviará dele.", ref: "Provérbios 22,6" },
       { day: 262, verse: "Onde não há visão, o povo perece; mas bem-aventurado é aquele que guarda a lei.", ref: "Provérbios 29,18" },
       { day: 263, verse: "O temor do Senhor é o princípio da sabedoria; bom entendimento têm todos os que praticam os seus mandamentos.", ref: "Salmo 111,10" },
@@ -643,26 +775,26 @@
       { day: 269, verse: "Não temerás o terror da noite, nem a flecha que voa de dia.", ref: "Salmo 91,5" },
       { day: 270, verse: "Porque tu, Senhor, és o meu refúgio; fizeste do Altíssimo a tua habitação.", ref: "Salmo 91,9" },
       { day: 271, verse: "Somente com os teus olhos contemplarás e verás o castigo dos ímpios.", ref: "Salmo 91,8" },
-      { day: 272, verse: "Nenhum mal te sucederá, praga nenhuma chegará à tua tenda.", ref: "Salmo 91,10" },
+      { day: 272, verse: "Nenhum mal te sucederá; praga nenhuma chegará à tua tenda.", ref: "Salmo 91,10" },
       { day: 273, verse: "Feliz aquele que lê e os que ouvem as palavras desta profecia e guardam as coisas nela escritas.", ref: "Apocalipse 1,3" },
       { day: 274, verse: "Aquele que vencer sentar-se-á comigo no meu trono, assim como eu venci.", ref: "Apocalipse 3,21" },
       { day: 275, verse: "Eis que estou à porta e bato; se alguém ouvir a minha voz e abrir a porta, entrarei.", ref: "Apocalipse 3,20" },
-      { day: 276, verse: "Venci o mundo — disse Jesus. Esta é a nossa vitória: a fé.", ref: "João 16,33 / 1 João 5,4" },
+      { day: 276, verse: "No mundo tendes tribulações; mas tende bom ânimo. Eu venci o mundo e esta é a nossa vitória: a fé.", ref: "João 16,33 / 1 João 5,4" },
       { day: 277, verse: "Não sejais vencido pelo mal, mas vencei o mal com o bem.", ref: "Romanos 12,21" },
       { day: 278, verse: "Por isso, encorajai uns aos outros e edificai-vos mutuamente.", ref: "1 Tessalonicenses 5,11" },
       { day: 279, verse: "Alegrando-vos na esperança, perseverando na tribulação, perseverando na oração.", ref: "Romanos 12,12" },
       { day: 280, verse: "A caridade suporta tudo, crê tudo, espera tudo, aguenta tudo.", ref: "1 Coríntios 13,7" },
-      { day: 281, verse: "Agora, vejo como em espelho e de forma confusa; depois, verei face a face. Agora, conheço de modo imperfeito; depois, conhecerei como sou conhecido.", ref: "1 Coríntios 13,12" },
+      { day: 281, verse: "Agora vejo como em espelho e de forma confusa; depois, verei face a face. Agora conheço de modo imperfeito; depois conhecerei como sou conhecido.", ref: "1 Coríntios 13,12" },
       { day: 282, verse: "Deus escolheu o que é fraco no mundo para confundir o que é forte.", ref: "1 Coríntios 1,27" },
       { day: 283, verse: "Não me envergonho do Evangelho, pois ele é poder de Deus para a salvação de todo aquele que crê.", ref: "Romanos 1,16" },
-      { day: 284, verse: "Nada me separa do amor de Cristo — nem tribulação, nem angústia, nem perseguição, nem fome, nem nudez, nem perigo, nem espada.", ref: "Romanos 8,35" },
+      { day: 284, verse: "Nada me separa do amor de Cristo — nem tribulação, nem angústia, nem perseguição, nem fome, nem perigo.", ref: "Romanos 8,35" },
 
       // ════════════════════════════════════════════════════════
-      //  DIA 285 — 12 de OUTUBRO — NOSSA SENHORA APARECIDA
+      //  DIA 285 — 12 de OUTUBRO — NOSSA SENHORA APARECIDA ✨
       // ════════════════════════════════════════════════════════
       { day: 285, verse: "Mãe Aparecida, cobre-nos com o teu manto sagrado. Tu, que foste encontrada nas águas do Paraíba, mostra ao Brasil inteiro que és nossa Mãe e que teu Filho nos ama sem medida. Que a tua intercessão nos livre de todo o mal e que a tua ternura nos conduza sempre ao coração de Jesus.", ref: "Nossa Senhora Aparecida — Padroeira do Brasil" },
 
-      { day: 286, verse: "Magnificat — A minha alma glorifica o Senhor, o meu espírito se alegra em Deus, meu Salvador.", ref: "Lucas 1,46-47" },
+      { day: 286, verse: "A minha alma glorifica o Senhor, o meu espírito se alegra em Deus, meu Salvador.", ref: "Lucas 1,46-47" },
       { day: 287, verse: "Eu sou a serva do Senhor; faça-se em mim segundo a tua palavra.", ref: "Lucas 1,38" },
       { day: 288, verse: "Bem-aventurada és tu entre as mulheres, e bendito é o fruto do teu ventre!", ref: "Lucas 1,42" },
       { day: 289, verse: "Todas as gerações me chamarão bem-aventurada; porque o Poderoso me fez grandes coisas.", ref: "Lucas 1,48-49" },
@@ -690,15 +822,15 @@
       { day: 311, verse: "Tu és meu servo; não te desampararei. Não temas, porque és meu.", ref: "Isaías 43,1" },
       { day: 312, verse: "Eu sou o Senhor, teu Deus, que te ensina o que é útil, que te guia pelo caminho que deves seguir.", ref: "Isaías 48,17" },
       { day: 313, verse: "Se tu permaneceres em mim e as minhas palavras permanecerem em vós, pedireis o que quiserdes e isso vos será dado.", ref: "João 15,7" },
-      { day: 314, verse: "A glória de Deus é o homem plenamente vivo — Glória Dei vivens homo.", ref: "Santo Ireneu de Lião" },
+      { day: 314, verse: "A glória de Deus é o homem plenamente vivo.", ref: "Santo Ireneu de Lião" },
       { day: 315, verse: "Sois templo de Deus e o Espírito de Deus habita em vós.", ref: "1 Coríntios 3,16" },
       { day: 316, verse: "O corpo não é para a imoralidade, mas para o Senhor, e o Senhor é para o corpo.", ref: "1 Coríntios 6,13" },
       { day: 317, verse: "Glorificai, pois, a Deus no vosso corpo.", ref: "1 Coríntios 6,20" },
       { day: 318, verse: "Pois a sabedoria deste mundo é loucura para Deus.", ref: "1 Coríntios 3,19" },
-      { day: 319, verse: "Ninguém se engane: se alguém pensa ser sábio neste século, torne-se louco para que se faça sábio.", ref: "1 Coríntios 3,18" },
-      { day: 320, verse: "Porque da fraqueza ele me deu força, da covardia me deu ousadia, da morte ele me deu a vida.", ref: "Inspirado em 2 Coríntios 12,9" },
+      { day: 319, verse: "Se alguém pensa ser sábio neste século, torne-se louco para que se faça sábio em Cristo.", ref: "1 Coríntios 3,18" },
+      { day: 320, verse: "Da fraqueza ele me deu força, da covardia me deu ousadia, da morte ele me deu a vida.", ref: "Inspirado em 2 Coríntios 12,9" },
       { day: 321, verse: "A minha graça te basta, porque é na fraqueza que o poder se manifesta em toda a sua plenitude.", ref: "2 Coríntios 12,9" },
-      { day: 322, verse: "De bom grado, portanto, me gloriarei nas minhas fraquezas, para que o poder de Cristo repouse sobre mim.", ref: "2 Coríntios 12,9" },
+      { day: 322, verse: "De bom grado me gloriarei nas minhas fraquezas, para que o poder de Cristo repouse sobre mim.", ref: "2 Coríntios 12,9" },
       { day: 323, verse: "Ele que começou em vós esta boa obra a levará a cabo até ao Dia de Cristo Jesus.", ref: "Filipenses 1,6" },
       { day: 324, verse: "Para mim, viver é Cristo e morrer é lucro.", ref: "Filipenses 1,21" },
       { day: 325, verse: "Humilhou-se a si mesmo e foi obediente até à morte, e morte de cruz. Por isso Deus o exaltou.", ref: "Filipenses 2,8-9" },
@@ -714,12 +846,12 @@
       { day: 335, verse: "Que a vossa palavra seja sempre agradável, temperada com sal, para saberdes responder a cada um.", ref: "Colossenses 4,6" },
       { day: 336, verse: "Pois nele vivemos, nos movemos e existimos; somos também da sua raça.", ref: "Atos 17,28" },
       { day: 337, verse: "Não existe outro nome debaixo do céu dado aos homens pelo qual devamos ser salvos.", ref: "Atos 4,12" },
-      { day: 338, verse: "Mas todos quantos o receberam deu-lhes o poder de se tornarem filhos de Deus.", ref: "João 1,12" },
+      { day: 338, verse: "Todos quantos o receberam, deu-lhes o poder de se tornarem filhos de Deus.", ref: "João 1,12" },
       { day: 339, verse: "O Verbo se fez carne e habitou entre nós, e nós vimos a sua glória.", ref: "João 1,14" },
       { day: 340, verse: "Eis o Cordeiro de Deus, que tira o pecado do mundo!", ref: "João 1,29" },
       { day: 341, verse: "Que buscais? Vinde e vede.", ref: "João 1,38-39" },
       { day: 342, verse: "Raboni — que significa Mestre. Alegrou-se Maria quando o viu ressuscitado.", ref: "João 20,16" },
-      { day: 343, verse: "Jesus disse: Paz a vós! Assim como o Pai me enviou, também eu vos envio.", ref: "João 20,21" },
+      { day: 343, verse: "Paz a vós! Assim como o Pai me enviou, também eu vos envio.", ref: "João 20,21" },
       { day: 344, verse: "Bem-aventurados os que não viram e creram.", ref: "João 20,29" },
       { day: 345, verse: "Pedro respondeu: Senhor, a quem iremos? Tu tens palavras de vida eterna.", ref: "João 6,68" },
       { day: 346, verse: "Meu alimento é fazer a vontade daquele que me enviou e realizar a sua obra.", ref: "João 4,34" },
@@ -745,104 +877,171 @@
     ];
 
     // ══════════════════════════════════════════════════════════════════
-    //  LÓGICA — Cálculo do dia do ano com suporte a ano bissexto
+    //  UTILITÁRIOS DE DATA
     // ══════════════════════════════════════════════════════════════════
-    function getDayOfYear(date) {
-      const start = new Date(date.getFullYear(), 0, 0);
-      const diff = date - start;
-      const oneDay = 1000 * 60 * 60 * 24;
-      return Math.floor(diff / oneDay);
-    }
-
     function isLeapYear(year) {
       return (year % 4 === 0 && year % 100 !== 0) || (year % 400 === 0);
     }
 
-    function getVersiculo() {
-      const today = new Date();
-      let dayOfYear = getDayOfYear(today);
+    function getDayOfYear(date) {
+      const start = new Date(date.getFullYear(), 0, 0);
+      const diff  = date - start;
+      return Math.floor(diff / 86400000);
+    }
 
-      // Ano bissexto: dia 366 é mapeado para o dia 365
-      if (isLeapYear(today.getFullYear()) && dayOfYear === 366) {
-        dayOfYear = 365;
+    function getCurrentDay() {
+      const today = new Date();
+      let day = getDayOfYear(today);
+      if (isLeapYear(today.getFullYear()) && day === 366) day = 365;
+      return Math.max(1, Math.min(day, 365));
+    }
+
+    function formatFullDate(date) {
+      return date.toLocaleDateString('pt-BR', {
+        weekday: 'long', day: 'numeric',
+        month: 'long',   year: 'numeric',
+        timeZone: 'America/Sao_Paulo'
+      });
+    }
+
+    // ══════════════════════════════════════════════════════════════════
+    //  WEB SPEECH API
+    // ══════════════════════════════════════════════════════════════════
+    let isSpeaking = false;
+    let currentUtterance = null;
+
+    function speakVerse(text, ref) {
+      if (!('speechSynthesis' in window)) {
+        showToast('Áudio não suportado neste navegador.');
+        return;
       }
 
-      // Garante o intervalo [1, 365]
-      dayOfYear = Math.max(1, Math.min(dayOfYear, 365));
+      // Se já está falando, para
+      if (isSpeaking) {
+        window.speechSynthesis.cancel();
+        setSpeakingState(false);
+        return;
+      }
 
-      return versiculos.find(v => v.day === dayOfYear) || versiculos[0];
+      // Monta texto completo para leitura
+      const fullText = `${text}. — ${ref}`;
+
+      const utter = new SpeechSynthesisUtterance(fullText);
+      utter.lang  = 'pt-BR';
+      utter.rate  = 0.9;   // ligeiramente mais lento para idosos
+      utter.pitch = 1.0;
+      utter.volume = 1.0;
+
+      // Tenta selecionar voz pt-BR
+      const voices = window.speechSynthesis.getVoices();
+      const ptBR   = voices.find(v => v.lang === 'pt-BR') ||
+                     voices.find(v => v.lang.startsWith('pt'));
+      if (ptBR) utter.voice = ptBR;
+
+      utter.onstart = () => setSpeakingState(true);
+      utter.onend   = () => setSpeakingState(false);
+      utter.onerror = () => { setSpeakingState(false); showToast('Erro ao reproduzir.'); };
+
+      currentUtterance = utter;
+      window.speechSynthesis.speak(utter);
     }
 
-    function formatDate(date) {
-      const options = {
-        weekday: 'long',
-        day: 'numeric',
-        month: 'long',
-        year: 'numeric',
-        timeZone: 'America/Sao_Paulo'
-      };
-      return date.toLocaleDateString('pt-BR', options);
+    function setSpeakingState(speaking) {
+      isSpeaking = speaking;
+      const btn   = document.getElementById('btnAudio');
+      const label = document.getElementById('btnLabel');
+      const icon  = document.getElementById('btnIcon');
+
+      if (speaking) {
+        btn.classList.add('playing');
+        btn.setAttribute('aria-label', 'Parar leitura');
+        label.textContent = 'Parar';
+        // Ícone mute / stop
+        icon.innerHTML = `
+          <rect x="2" y="2" width="20" height="20" rx="4" ry="4" fill="currentColor" opacity=".15"/>
+          <rect x="7" y="7" width="10" height="10" rx="2" ry="2" fill="currentColor"/>
+        `;
+      } else {
+        btn.classList.remove('playing');
+        btn.setAttribute('aria-label', 'Ouvir mensagem em voz alta');
+        label.textContent = 'Ouvir Mensagem';
+        // Ícone speaker original
+        icon.innerHTML = `
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+          <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+          <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+        `;
+      }
     }
 
-    function isFeast(dayOfYear) {
-      return dayOfYear === 285;
+    // ══════════════════════════════════════════════════════════════════
+    //  TOAST
+    // ══════════════════════════════════════════════════════════════════
+    let toastTimer = null;
+    function showToast(msg, duration = 3000) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), duration);
     }
 
     // ══════════════════════════════════════════════════════════════════
     //  RENDER
     // ══════════════════════════════════════════════════════════════════
     function render() {
-      const today = new Date();
-      let dayOfYear = getDayOfYear(today);
-      if (isLeapYear(today.getFullYear()) && dayOfYear === 366) dayOfYear = 365;
-      dayOfYear = Math.max(1, Math.min(dayOfYear, 365));
+      const today   = new Date();
+      const dayNum  = getCurrentDay();
+      const versiculo = versiculos.find(v => v.day === dayNum) || versiculos[0];
+      const isFeast   = dayNum === 285;
 
-      const versiculo = getVersiculo();
-      const feast = isFeast(dayOfYear);
+      document.getElementById('dayNumber').textContent  = dayNum;
+      document.getElementById('verseText').textContent  = `"${versiculo.verse}"`;
+      document.getElementById('verseRef').textContent   = versiculo.ref;
+      document.getElementById('dateDisplay').textContent = formatFullDate(today);
 
-      // Atualiza DOM
-      document.getElementById('dayNumber').textContent = dayOfYear;
-      document.getElementById('verseText').textContent = `"${versiculo.verse}"`;
-      document.getElementById('verseRef').textContent = versiculo.ref;
-      document.getElementById('dateDisplay').textContent = formatDate(today);
+      const card   = document.getElementById('mainCard');
+      const icon   = document.getElementById('cardIcon');
 
-      // Ícone especial para o dia de Nossa Senhora Aparecida
-      const iconEl = document.getElementById('cardIcon');
-      if (feast) {
-        iconEl.textContent = '🙏';
-        document.getElementById('mainCard').style.borderColor = 'rgba(201,168,76,0.6)';
-        document.getElementById('mainCard').style.boxShadow =
-          '0 8px 48px rgba(201,168,76,0.2), 0 0 0 1px rgba(201,168,76,0.15) inset, 0 1px 0 rgba(201,168,76,0.4) inset';
+      if (isFeast) {
+        icon.textContent = '🙏';
+        card.classList.add('feast-glow');
         document.title = 'Nossa Senhora Aparecida — Padroeira do Brasil';
       } else {
-        iconEl.textContent = '✝';
+        icon.textContent = '✝';
+        card.classList.remove('feast-glow');
       }
+
+      // Evento do botão de áudio
+      document.getElementById('btnAudio').onclick = () => {
+        speakVerse(versiculo.verse, versiculo.ref);
+      };
     }
 
     // ══════════════════════════════════════════════════════════════════
     //  PARTÍCULAS
     // ══════════════════════════════════════════════════════════════════
-    function createParticle() {
-      const el = document.createElement('div');
+    function spawnParticle() {
+      const el   = document.createElement('div');
       el.className = 'particle';
-      const size = Math.random() * 2.5 + 0.8;
+      const size = Math.random() * 2.4 + 0.7;
       el.style.cssText = `
-        width:${size}px;
-        height:${size}px;
+        width:${size}px; height:${size}px;
         left:${Math.random() * 100}vw;
-        animation-duration:${Math.random() * 16 + 10}s;
-        animation-delay:${Math.random() * 10}s;
-        opacity:0;
+        animation-duration:${Math.random() * 14 + 9}s;
+        animation-delay:${Math.random() * 8}s;
       `;
       document.body.appendChild(el);
-      setTimeout(() => el.remove(), 28000);
+      setTimeout(() => el.remove(), 26000);
     }
 
-    // Cria partículas suavemente
-    for (let i = 0; i < 18; i++) {
-      setTimeout(createParticle, i * 500);
+    for (let i = 0; i < 16; i++) setTimeout(spawnParticle, i * 450);
+    setInterval(spawnParticle, 3200);
+
+    // Aguarda vozes carregarem (iOS / Android)
+    if (window.speechSynthesis) {
+      window.speechSynthesis.onvoiceschanged = () => {};
     }
-    setInterval(createParticle, 3000);
 
     // Inicializa
     render();
