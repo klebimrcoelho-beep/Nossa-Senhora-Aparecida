@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0a0e1a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Palavra do Dia | Nossa Senhora Aparecida</title>
+  <meta name="description" content="Receba a palavra de Deus para o seu dia. Versículos católicos diários de esperança e conforto." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --navy:       #07091a;
+      --navy-mid:   #0d1230;
+      --navy-light: #161d45;
+      --gold:       #c9a84c;
+      --gold-light: #e8c97a;
+      --gold-glow:  rgba(201,168,76,0.18);
+      --glass-bg:   rgba(255,255,255,0.04);
+      --glass-border: rgba(201,168,76,0.25);
+      --text-primary: #f0e8d0;
+      --text-muted:   rgba(240,232,208,0.55);
+      --text-dim:     rgba(240,232,208,0.35);
+    }
+
+    html, body {
+      height: 100%;
+      overflow: hidden;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--navy);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      min-height: 100dvh;
+      padding: 1rem;
+      position: relative;
+    }
+
+    /* ── Background decorativo ── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 50% 0%, rgba(201,168,76,0.08) 0%, transparent 70%),
+        radial-gradient(ellipse 60% 50% at 80% 100%, rgba(13,18,48,0.9) 0%, transparent 70%),
+        linear-gradient(160deg, #0d1230 0%, #07091a 50%, #0a0f24 100%);
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    body::after {
+      content: '';
+      position: fixed;
+      top: -120px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 340px;
+      height: 340px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(201,168,76,0.07) 0%, transparent 70%);
+      filter: blur(40px);
+      z-index: 0;
+      pointer-events: none;
+      animation: breathe 8s ease-in-out infinite;
+    }
+
+    @keyframes breathe {
+      0%, 100% { opacity: 0.6; transform: translateX(-50%) scale(1); }
+      50%       { opacity: 1;   transform: translateX(-50%) scale(1.15); }
+    }
+
+    /* ── Cruz decorativa sutil ── */
+    .cross-deco {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 2px;
+      height: 80px;
+      background: linear-gradient(to bottom, transparent, rgba(201,168,76,0.06), transparent);
+      z-index: 0;
+      pointer-events: none;
+    }
+    .cross-deco::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 48px;
+      height: 2px;
+      background: linear-gradient(to right, transparent, rgba(201,168,76,0.06), transparent);
+    }
+
+    /* ── Container principal ── */
+    .container {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 420px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.2rem;
+    }
+
+    /* ── Cabeçalho ── */
+    .header {
+      text-align: center;
+    }
+
+    .header-label {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.62rem;
+      font-weight: 500;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--gold);
+      opacity: 0.8;
+    }
+
+    .header-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.55rem;
+      font-weight: 300;
+      color: var(--text-primary);
+      letter-spacing: 0.04em;
+      line-height: 1.2;
+      margin-top: 0.2rem;
+    }
+
+    /* ── Divider dourado ── */
+    .gold-divider {
+      width: 48px;
+      height: 1px;
+      background: linear-gradient(to right, transparent, var(--gold), transparent);
+      margin: 0 auto;
+    }
+
+    /* ── Card glassmorphism ── */
+    .card {
+      width: 100%;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      border-radius: 20px;
+      padding: 2rem 1.75rem;
+      backdrop-filter: blur(18px) saturate(140%);
+      -webkit-backdrop-filter: blur(18px) saturate(140%);
+      box-shadow:
+        0 8px 32px rgba(0,0,0,0.45),
+        0 0 0 1px rgba(201,168,76,0.06) inset,
+        0 1px 0 rgba(201,168,76,0.15) inset;
+      position: relative;
+      overflow: hidden;
+      animation: cardIn 0.9s cubic-bezier(0.22,1,0.36,1) both;
+    }
+
+    @keyframes cardIn {
+      from { opacity: 0; transform: translateY(18px) scale(0.97); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 1px;
+      background: linear-gradient(to right, transparent, var(--gold-light), transparent);
+      opacity: 0.4;
+    }
+
+    /* ── Ícone de coroa/cruz ── */
+    .icon-wrapper {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.2rem;
+    }
+
+    .icon-circle {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid var(--glass-border);
+      background: var(--gold-glow);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+    }
+
+    /* ── Data ── */
+    .day-badge {
+      text-align: center;
+      margin-bottom: 1.4rem;
+    }
+
+    .day-number {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 3rem;
+      font-weight: 600;
+      color: var(--gold);
+      line-height: 1;
+      letter-spacing: -0.02em;
+    }
+
+    .day-label {
+      font-size: 0.6rem;
+      font-weight: 500;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-top: 0.2rem;
+    }
+
+    /* ── Texto do versículo ── */
+    .verse-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.22rem;
+      font-weight: 400;
+      font-style: italic;
+      color: var(--text-primary);
+      line-height: 1.75;
+      text-align: center;
+      margin-bottom: 1.5rem;
+      letter-spacing: 0.01em;
+      animation: fadeVerse 0.7s ease both;
+    }
+
+    @keyframes fadeVerse {
+      from { opacity: 0; transform: translateY(6px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── Referência ── */
+    .verse-ref {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+    }
+
+    .ref-line {
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(to right, transparent, var(--glass-border));
+    }
+
+    .ref-line.right {
+      background: linear-gradient(to left, transparent, var(--glass-border));
+    }
+
+    .ref-text {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.68rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold);
+      opacity: 0.75;
+      white-space: nowrap;
+    }
+
+    /* ── Data por extenso ── */
+    .date-display {
+      text-align: center;
+      font-size: 0.7rem;
+      font-weight: 300;
+      letter-spacing: 0.1em;
+      color: var(--text-dim);
+      text-transform: uppercase;
+    }
+
+    /* ── Footer ── */
+    footer {
+      position: fixed;
+      bottom: 1.2rem;
+      left: 0; right: 0;
+      text-align: center;
+      z-index: 1;
+    }
+
+    footer p {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.8rem;
+      font-style: italic;
+      color: var(--text-dim);
+      letter-spacing: 0.06em;
+    }
+
+    /* ── Partículas douradas ── */
+    .particle {
+      position: fixed;
+      border-radius: 50%;
+      background: var(--gold);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 0;
+      animation: floatParticle linear infinite;
+    }
+
+    @keyframes floatParticle {
+      0%   { transform: translateY(100vh) scale(0); opacity: 0; }
+      10%  { opacity: 0.4; }
+      90%  { opacity: 0.15; }
+      100% { transform: translateY(-10vh) scale(1); opacity: 0; }
+    }
+
+    /* ── Responsivo tablets ── */
+    @media (min-width: 480px) {
+      .card { padding: 2.5rem 2.2rem; }
+      .verse-text { font-size: 1.32rem; }
+      .header-title { font-size: 1.8rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="cross-deco"></div>
+
+  <div class="container">
+    <header class="header">
+      <p class="header-label">Palavra do Dia</p>
+      <h1 class="header-title">Nossa Senhora Aparecida</h1>
+      <div class="gold-divider" style="margin-top:0.6rem;"></div>
+    </header>
+
+    <main class="card" id="mainCard">
+      <div class="icon-wrapper">
+        <div class="icon-circle" id="cardIcon">✝</div>
+      </div>
+
+      <div class="day-badge">
+        <div class="day-number" id="dayNumber">—</div>
+        <div class="day-label">dia do ano</div>
+      </div>
+
+      <p class="verse-text" id="verseText">Carregando a palavra do dia...</p>
+
+      <div class="verse-ref">
+        <span class="ref-line"></span>
+        <span class="ref-text" id="verseRef">...</span>
+        <span class="ref-line right"></span>
+      </div>
+    </main>
+
+    <p class="date-display" id="dateDisplay"></p>
+  </div>
+
+  <footer>
+    <p>Aproximou, leu, sentiu.</p>
+  </footer>
+
+  <script>
+    // ══════════════════════════════════════════════════════════════════
+    //  BASE DE DADOS — 365 Versículos Católicos em Português Brasileiro
+    // ══════════════════════════════════════════════════════════════════
+    const versiculos = [
+      { day: 1,   verse: "No princípio era o Verbo, e o Verbo estava com Deus, e o Verbo era Deus. Nele estava a vida, e a vida era a luz dos homens.", ref: "João 1,1.4" },
+      { day: 2,   verse: "O Senhor é o meu pastor; nada me faltará. Deitar-me faz em verdes prados; guia-me mansamente a águas tranquilas.", ref: "Salmo 23,1-2" },
+      { day: 3,   verse: "Confia no Senhor de todo o teu coração e não te estribes no teu próprio entendimento. Reconhece-o em todos os teus caminhos, e ele endireitará as tuas veredas.", ref: "Provérbios 3,5-6" },
+      { day: 4,   verse: "Pedi e dar-se-vos-á; buscai e achareis; batei e abrir-se-vos-á. Porque todo aquele que pede recebe; e o que busca acha.", ref: "Mateus 7,7-8" },
+      { day: 5,   verse: "Sede fortes e corajosos! Não temais nem vos assusteis com eles, porque o Senhor, vosso Deus, vai com vós; não vos deixará, nem vos abandonará.", ref: "Deuteronômio 31,6" },
+      { day: 6,   verse: "Bem-aventurados os pobres de espírito, porque deles é o reino dos céus. Bem-aventurados os que choram, porque eles serão consolados.", ref: "Mateus 5,3-4" },
+      { day: 7,   verse: "Tudo posso naquele que me fortalece.", ref: "Filipenses 4,13" },
+      { day: 8,   verse: "Porque Deus amou o mundo de tal maneira que deu o seu Filho unigênito, para que todo aquele que nele crê não pereça, mas tenha a vida eterna.", ref: "João 3,16" },
+      { day: 9,   verse: "O Senhor é a minha luz e a minha salvação; a quem temerei? O Senhor é a força da minha vida; de quem me recearei?", ref: "Salmo 27,1" },
+      { day: 10,  verse: "Não andeis ansiosos por coisa alguma; antes em tudo apresentai as vossas petições a Deus em oração e súplica, com ação de graças.", ref: "Filipenses 4,6" },
+      { day: 11,  verse: "Vinde a mim, todos os que estais cansados e oprimidos, e eu vos aliviarei. Tomai sobre vós o meu jugo e aprendei de mim.", ref: "Mateus 11,28-29" },
+      { day: 12,  verse: "A paz de Deus, que excede todo o entendimento, guardará os vossos corações e os vossos pensamentos em Cristo Jesus.", ref: "Filipenses 4,7" },
+      { day: 13,  verse: "Eu sou a ressurreição e a vida; quem crê em mim, ainda que esteja morto, viverá.", ref: "João 11,25" },
+      { day: 14,  verse: "Acende uma lâmpada para os meus pés a tua palavra e uma luz para o meu caminho.", ref: "Salmo 119,105" },
+      { day: 15,  verse: "Aguardai o Senhor; sede forte e corajoso o vosso coração. Aguardai, pois, o Senhor.", ref: "Salmo 27,14" },
+      { day: 16,  verse: "Mas os que esperam no Senhor renovarão as suas forças; subirão com asas como águias; correrão e não se cansarão; caminharão e não se fatigarão.", ref: "Isaías 40,31" },
+      { day: 17,  verse: "Porque eu, o Senhor teu Deus, te seguro pela tua mão direita; e te digo: Não temas; eu te ajudo.", ref: "Isaías 41,13" },
+      { day: 18,  verse: "O Senhor te guardará de todo mal; guardará a tua alma. O Senhor guardará a tua saída e a tua entrada, desde agora e para sempre.", ref: "Salmo 121,7-8" },
+      { day: 19,  verse: "Buscai primeiro o reino de Deus e a sua justiça, e todas estas coisas vos serão acrescentadas.", ref: "Mateus 6,33" },
+      { day: 20,  verse: "Alegrai-vos sempre no Senhor. Outra vez digo: alegrai-vos!", ref: "Filipenses 4,4" },
+      { day: 21,  verse: "Não se turbe o vosso coração. Credes em Deus; crede também em mim.", ref: "João 14,1" },
+      { day: 22,  verse: "Eu sou a videira, vós sois os ramos. Quem fica em mim e eu nele, esse dá muito fruto.", ref: "João 15,5" },
+      { day: 23,  verse: "Amai-vos uns aos outros, como eu vos amei. Ninguém tem amor maior do que este: de dar a própria vida por seus amigos.", ref: "João 15,12-13" },
+      { day: 24,  verse: "O amor é paciente; o amor é benigno; o amor não é invejoso; o amor não se vangloria, não se ensoberbece.", ref: "1 Coríntios 13,4" },
+      { day: 25,  verse: "Agora, pois, permanecem a fé, a esperança e o amor — estes três. O maior deles, porém, é o amor.", ref: "1 Coríntios 13,13" },
+      { day: 26,  verse: "Não tenhas medo, porque eu sou contigo; não te assombres, porque eu sou o teu Deus; eu te fortaleço, e te ajudo.", ref: "Isaías 41,10" },
+      { day: 27,  verse: "Porque os meus pensamentos não são os vossos pensamentos, nem os vossos caminhos os meus caminhos, diz o Senhor.", ref: "Isaías 55,8" },
+      { day: 28,  verse: "Assim como a chuva e a neve descem dos céus... assim será a minha palavra que sair da minha boca; não voltará para mim em vão.", ref: "Isaías 55,10-11" },
+      { day: 29,  verse: "Bento o homem que confia no Senhor, e cuja esperança é o Senhor. Porque será como a árvore plantada junto às águas.", ref: "Jeremias 17,7-8" },
+      { day: 30,  verse: "Porque eu sei os pensamentos que tenho a vosso respeito, diz o Senhor; pensamentos de paz e não de mal, para vos dar um futuro e uma esperança.", ref: "Jeremias 29,11" },
+      { day: 31,  verse: "Clama a mim, e eu te responderei, e te anunciarei grandes e firmes coisas, que não sabes.", ref: "Jeremias 33,3" },
+      { day: 32,  verse: "O Senhor é bom para os que esperam por ele, para a alma que o busca. Bom é aguardar em silêncio a salvação do Senhor.", ref: "Lamentações 3,25-26" },
+      { day: 33,  verse: "Cria em mim, ó Deus, um coração puro, e renova em mim um espírito resoluto.", ref: "Salmo 51,12" },
+      { day: 34,  verse: "Deus é o nosso refúgio e fortaleza, socorro bem presente na angústia. Portanto, não temeremos.", ref: "Salmo 46,1-2" },
+      { day: 35,  verse: "Esperai no Senhor e sede corajosos; que o vosso coração se fortifique! Esperai, pois, no Senhor.", ref: "Salmo 31,24" },
+      { day: 36,  verse: "O Senhor está perto dos que têm o coração quebrantado, e salva os de espírito abatido.", ref: "Salmo 34,18" },
+      { day: 37,  verse: "Entrega o teu caminho ao Senhor; confia nele, e ele tudo fará. Ele fará sobressair a tua justiça como a luz.", ref: "Salmo 37,5-6" },
+      { day: 38,  verse: "Louvarei o Senhor em todo o tempo; o seu louvor estará sempre na minha boca.", ref: "Salmo 34,1" },
+      { day: 39,  verse: "Experimentai e vede que o Senhor é bom. Bem-aventurado o homem que nele se refugia!", ref: "Salmo 34,8" },
+      { day: 40,  verse: "Muitas são as aflições do justo, mas o Senhor o livra de todas elas.", ref: "Salmo 34,19" },
+      { day: 41,  verse: "A misericórdia do Senhor dura desde a eternidade até a eternidade sobre aqueles que o temem.", ref: "Salmo 103,17" },
+      { day: 42,  verse: "Abençoa o Senhor, ó minha alma, e não te esqueças de nenhum de seus benefícios.", ref: "Salmo 103,2" },
+      { day: 43,  verse: "Ele sana os que têm o coração quebrantado e lhes cura as feridas.", ref: "Salmo 147,3" },
+      { day: 44,  verse: "Se eu subir ao céu, tu lá estás; se eu fizer a minha cama no além, lá estás também.", ref: "Salmo 139,8" },
+      { day: 45,  verse: "Tu me formaste as entranhas, tu me teceste no ventre de minha mãe. Graças te dou, visto que por modo assombroso e maravilhoso me formaste.", ref: "Salmo 139,13-14" },
+      { day: 46,  verse: "Porque o Senhor, vosso Deus, é Deus misericordioso; não vos abandonará, nem vos destruirá.", ref: "Deuteronômio 4,31" },
+      { day: 47,  verse: "Honra ao Senhor com os teus bens e com as primícias de todos os teus frutos; e os teus celeiros se encherão com abundância.", ref: "Provérbios 3,9-10" },
+      { day: 48,  verse: "O coração do homem traça o seu caminho, mas o Senhor lhe dirige os passos.", ref: "Provérbios 16,9" },
+      { day: 49,  verse: "A esperança diferida enferma o coração; mas o desejo cumprido é árvore de vida.", ref: "Provérbios 13,12" },
+      { day: 50,  verse: "Feliz o homem que acha a sabedoria, e o homem que adquire o entendimento; porque é melhor do que a prata e dá mais proveito do que o ouro.", ref: "Provérbios 3,13-14" },
+      { day: 51,  verse: "Pois a minha misericórdia é grande até aos céus, e a minha fidelidade até às nuvens.", ref: "Salmo 57,10" },
+      { day: 52,  verse: "Louvai ao Senhor, porque ele é bom, porque a sua misericórdia dura para sempre.", ref: "Salmo 136,1" },
+      { day: 53,  verse: "Este é o dia que o Senhor fez; alegremo-nos e nos regozijemos nele.", ref: "Salmo 118,24" },
+      { day: 54,  verse: "Bendito seja o Senhor, que dia após dia nos sobrecarrega com benefícios — o Deus que é a nossa salvação.", ref: "Salmo 68,19" },
+      { day: 55,  verse: "Deleita-te no Senhor, e ele te concederá os desejos do teu coração.", ref: "Salmo 37,4" },
+      { day: 56,  verse: "Aguarda quieto a Deus só, ó minha alma, porque dele vem a minha esperança.", ref: "Salmo 62,5" },
+      { day: 57,  verse: "Lança sobre o Senhor o teu fardo, e ele te susterá; jamais permitirá que o justo seja abalado.", ref: "Salmo 55,22" },
+      { day: 58,  verse: "Os que confiam no Senhor são como o monte Sião, que não se abala, mas permanece para sempre.", ref: "Salmo 125,1" },
+      { day: 59,  verse: "Quando atravessares as águas, eu estarei contigo; quando passares pelos rios, eles não te submergirão.", ref: "Isaías 43,2" },
+      { day: 60,  verse: "Não te lembres das coisas passadas, nem consideres as antigas. Eis que faço nova coisa; ela está despontando.", ref: "Isaías 43,18-19" },
+      { day: 61,  verse: "Eu te redimi, chamei-te pelo teu nome; tu és meu.", ref: "Isaías 43,1" },
+      { day: 62,  verse: "O Senhor edificará a tua casa; em vão trabalha quem a edifica. O Senhor guardará a cidade; em vão vigia quem a guarda.", ref: "Salmo 127,1" },
+      { day: 63,  verse: "Bem-aventurado o homem que teme ao Senhor; que acha grande prazer nos seus mandamentos.", ref: "Salmo 112,1" },
+      { day: 64,  verse: "Glorifica o Senhor, ó Jerusalém! Louva o teu Deus, ó Sião!", ref: "Salmo 147,12" },
+      { day: 65,  verse: "O Senhor é minha força e meu escudo; nele o meu coração confia, e sou socorrido.", ref: "Salmo 28,7" },
+      { day: 66,  verse: "Eis que gravo-te nas palmas das minhas mãos; os teus muros estão continuamente perante mim.", ref: "Isaías 49,16" },
+      { day: 67,  verse: "Poderia uma mulher esquecer-se do filho que ainda mama? Mas, ainda que ela se esquecesse, eu não me esqueceria de ti.", ref: "Isaías 49,15" },
+      { day: 68,  verse: "O Senhor teu Deus está no meio de ti, guerreiro poderoso que salva; alegrar-se-á por ti com alegria; renovar-te-á no seu amor.", ref: "Sofonias 3,17" },
+      { day: 69,  verse: "Se Deus é por nós, quem será contra nós?", ref: "Romanos 8,31" },
+      { day: 70,  verse: "Nada nos poderá separar do amor de Deus, que está em Cristo Jesus, nosso Senhor.", ref: "Romanos 8,39" },
+      { day: 71,  verse: "E sabemos que todas as coisas contribuem juntamente para o bem daqueles que amam a Deus.", ref: "Romanos 8,28" },
+      { day: 72,  verse: "Não vos conformeis com este século, mas transformai-vos pela renovação da vossa mente.", ref: "Romanos 12,2" },
+      { day: 73,  verse: "Sede solícitos em não faltar com amor fraternal; precedei-vos uns aos outros na honra.", ref: "Romanos 12,10" },
+      { day: 74,  verse: "A graça do Senhor Jesus Cristo, e o amor de Deus, e a comunhão do Espírito Santo sejam com todos vós.", ref: "2 Coríntios 13,13" },
+      { day: 75,  verse: "Porque em Cristo habitam corporalmente toda a plenitude da divindade.", ref: "Colossenses 2,9" },
+      { day: 76,  verse: "E que a paz de Deus reine nos vossos corações, para a qual também fostes chamados em um só corpo; e sede agradecidos.", ref: "Colossenses 3,15" },
+      { day: 77,  verse: "Tudo quanto fizerdes, fazei-o de todo o coração, como ao Senhor, e não aos homens.", ref: "Colossenses 3,23" },
+      { day: 78,  verse: "Sede sóbrios e vigilantes. O diabo, vosso adversário, anda em derredor, como leão que ruge, procurando alguém para devorar.", ref: "1 Pedro 5,8" },
+      { day: 79,  verse: "Lançando sobre ele toda a vossa ansiedade, porque ele tem cuidado de vós.", ref: "1 Pedro 5,7" },
+      { day: 80,  verse: "Mas vós sois a geração eleita, o sacerdócio real, a nação santa, o povo adquirido por Deus.", ref: "1 Pedro 2,9" },
+      { day: 81,  verse: "Porque Cristo também padeceu pelos pecados uma vez, o justo pelos injustos, para nos apresentar a Deus.", ref: "1 Pedro 3,18" },
+      { day: 82,  verse: "O amor de Deus foi derramado em nossos corações pelo Espírito Santo que nos foi dado.", ref: "Romanos 5,5" },
+      { day: 83,  verse: "Quando orardes, dizei: Pai nosso, que estás nos céus, santificado seja o teu nome; venha o teu reino.", ref: "Lucas 11,2" },
+      { day: 84,  verse: "Pois o Senhor, vosso Deus, combate por vós.", ref: "Josué 23,10" },
+      { day: 85,  verse: "Não apagueis o Espírito. Examinai tudo. Retende o bem. Abstende-vos de toda a aparência do mal.", ref: "1 Tessalonicenses 5,19-22" },
+      { day: 86,  verse: "Que o próprio Deus de paz vos santifique em tudo; e o vosso espírito, alma e corpo sejam conservados irrepreensíveis.", ref: "1 Tessalonicenses 5,23" },
+      { day: 87,  verse: "Deus não nos deu espírito de covardia, mas de poder, de amor e de moderação.", ref: "2 Timóteo 1,7" },
+      { day: 88,  verse: "Permanece firme na graça que há em Cristo Jesus.", ref: "2 Timóteo 2,1" },
+      { day: 89,  verse: "Suportamos tudo por amor dos eleitos, para que também eles alcancem a salvação que há em Cristo Jesus.", ref: "2 Timóteo 2,10" },
+      { day: 90,  verse: "Toda Escritura é divinamente inspirada e proveitosa para ensinar, para repreender, para corrigir, para instruir em justiça.", ref: "2 Timóteo 3,16" },
+      { day: 91,  verse: "Eis que estou à porta e bato; se alguém ouvir a minha voz e abrir a porta, entrarei e cearei com ele, e ele comigo.", ref: "Apocalipse 3,20" },
+      { day: 92,  verse: "Ao que vencer dar-lhe-ei que se assente comigo no meu trono, como eu venci.", ref: "Apocalipse 3,21" },
+      { day: 93,  verse: "Depois destas coisas, vi, e eis uma grande multidão que ninguém podia contar, de todas as nações e tribos e povos e línguas, em pé diante do trono.", ref: "Apocalipse 7,9" },
+      { day: 94,  verse: "E Deus limpará deles toda a lágrima, e não haverá mais morte, nem pranto, nem grito, nem dor.", ref: "Apocalipse 21,4" },
+      { day: 95,  verse: "Aquele que dá testemunho destas coisas diz: Certamente venho sem demora. Amém. Vem, Senhor Jesus.", ref: "Apocalipse 22,20" },
+      { day: 96,  verse: "Espera pelo Senhor; sê forte, e ele fortalecerá o teu coração; espera, pois, pelo Senhor.", ref: "Salmo 27,14" },
+      { day: 97,  verse: "Pois tu, Senhor, és bom e perdoador, e grande em misericórdia para com todos os que te invocam.", ref: "Salmo 86,5" },
+      { day: 98,  verse: "Mas a misericórdia do Senhor é desde a eternidade e até a eternidade sobre os que o temem, e a sua justiça para os filhos dos filhos.", ref: "Salmo 103,17" },
+      { day: 99,  verse: "Como um pai se compadece dos filhos, assim o Senhor se compadece dos que o temem.", ref: "Salmo 103,13" },
+      { day: 100, verse: "O teu amor, Senhor, chega aos céus; a tua fidelidade, até às nuvens. A tua justiça é como as montanhas de Deus.", ref: "Salmo 36,5-6" },
+      { day: 101, verse: "Porque tu, Senhor, és a minha esperança, a minha confiança desde a minha juventude.", ref: "Salmo 71,5" },
+      { day: 102, verse: "Envias o teu Espírito, e eles são criados; assim renovas a face da terra.", ref: "Salmo 104,30" },
+      { day: 103, verse: "Que eu ouça de manhã a tua graça, pois confio em ti; mostra-me o caminho que devo seguir.", ref: "Salmo 143,8" },
+      { day: 104, verse: "Ensina-me a fazer a tua vontade, pois és o meu Deus; o teu bom Espírito me conduza à terra plana.", ref: "Salmo 143,10" },
+      { day: 105, verse: "O Senhor é fiel em todas as suas palavras e bondoso em todas as suas obras.", ref: "Salmo 145,13" },
+      { day: 106, verse: "Perto está o Senhor de todos os que o invocam, de todos os que o invocam com sinceridade.", ref: "Salmo 145,18" },
+      { day: 107, verse: "O Senhor sustenta todos os que caem e levanta todos os curvados.", ref: "Salmo 145,14" },
+      { day: 108, verse: "Os olhos do Senhor estão sobre os justos, e os seus ouvidos atentos ao seu clamor.", ref: "Salmo 34,15" },
+      { day: 109, verse: "Em que dia eu tiver medo, confiarei em ti. Em Deus — cujas promessas louvarei — confiei; não temerei.", ref: "Salmo 56,3-4" },
+      { day: 110, verse: "Porque és tu que acendes a minha lâmpada; o Senhor, meu Deus, ilumina a minha escuridão.", ref: "Salmo 18,28" },
+      { day: 111, verse: "Com ele está a sabedoria e a força; ele tem o conselho e o entendimento.", ref: "Jó 12,13" },
+      { day: 112, verse: "Mas eu sei que o meu Redentor vive, e que por último ele se levantará sobre o pó.", ref: "Jó 19,25" },
+      { day: 113, verse: "Eu sou o caminho, a verdade e a vida; ninguém vem ao Pai senão por mim.", ref: "João 14,6" },
+      { day: 114, verse: "Eu sou a luz do mundo; quem me segue não andará em trevas, mas terá a luz da vida.", ref: "João 8,12" },
+      { day: 115, verse: "Eu sou o pão da vida; o que vem a mim nunca terá fome, e o que crê em mim nunca terá sede.", ref: "João 6,35" },
+      { day: 116, verse: "Eu sou o bom pastor. O bom pastor dá a sua vida pelas ovelhas.", ref: "João 10,11" },
+      { day: 117, verse: "As minhas ovelhas ouvem a minha voz, eu as conheço, e elas me seguem.", ref: "João 10,27" },
+      { day: 118, verse: "Eu vim para que tenham vida e a tenham em abundância.", ref: "João 10,10" },
+      { day: 119, verse: "Faze resplandecer a tua face sobre o teu servo; salva-me pela tua graça.", ref: "Salmo 31,16" },
+      { day: 120, verse: "Cantai ao Senhor um cântico novo, cantai ao Senhor toda a terra!", ref: "Salmo 96,1" },
+      { day: 121, verse: "Servide ao Senhor com alegria; entrai na sua presença com júbilo.", ref: "Salmo 100,2" },
+      { day: 122, verse: "Sabei que o Senhor é Deus. Foi ele que nos fez, e somos seus; somos o seu povo e ovelhas do seu pasto.", ref: "Salmo 100,3" },
+      { day: 123, verse: "Entrai pelos seus portões com ações de graças, e pelos seus átrios com louvor; louvai-o, bendizei o seu nome.", ref: "Salmo 100,4" },
+      { day: 124, verse: "O Senhor é bom e a sua misericórdia dura para sempre; a sua fidelidade permanece de geração em geração.", ref: "Salmo 100,5" },
+      { day: 125, verse: "A palavra do Senhor é reta, e toda a sua obra feita com fidelidade.", ref: "Salmo 33,4" },
+      { day: 126, verse: "Bem-aventurada a nação cujo Deus é o Senhor, o povo que ele escolheu para herança sua.", ref: "Salmo 33,12" },
+      { day: 127, verse: "Eis que o olho do Senhor está sobre os que o temem, sobre os que esperam na sua graça.", ref: "Salmo 33,18" },
+      { day: 128, verse: "A nossa alma espera no Senhor; ele é o nosso socorro e o nosso escudo.", ref: "Salmo 33,20" },
+      { day: 129, verse: "Seja a tua misericórdia, Senhor, sobre nós, como esperamos em ti.", ref: "Salmo 33,22" },
+      { day: 130, verse: "Do profundo te clamo, Senhor. Senhor, ouve a minha voz; atentos sejam os teus ouvidos.", ref: "Salmo 130,1-2" },
+      { day: 131, verse: "Espera em Deus, ó minha alma, pois ainda o louvarei, pois ele é a salvação do meu semblante, meu Deus.", ref: "Salmo 43,5" },
+      { day: 132, verse: "Como o cervo suspira pelas correntes das águas, assim a minha alma suspira por ti, ó Deus.", ref: "Salmo 42,1" },
+      { day: 133, verse: "Por que te abates, ó minha alma? Por que te perturbas dentro de mim? Espera em Deus, pois ainda o louvarei.", ref: "Salmo 42,11" },
+      { day: 134, verse: "A minha carne e o meu coração desfalecerão; mas Deus é a força do meu coração e a minha porção para sempre.", ref: "Salmo 73,26" },
+      { day: 135, verse: "Mas quanto a mim, é bom para mim chegar perto de Deus; pus a minha confiança no Senhor Deus.", ref: "Salmo 73,28" },
+      { day: 136, verse: "Habitarei na casa do Senhor para todo o sempre.", ref: "Salmo 23,6" },
+      { day: 137, verse: "Ainda que eu ande pelo vale da sombra da morte, não temerei mal nenhum, porque tu estás comigo.", ref: "Salmo 23,4" },
+      { day: 138, verse: "O Senhor é o meu pastor; nada me faltará. Deitar-me faz em verdes prados.", ref: "Salmo 23,1-2" },
+      { day: 139, verse: "A bondade e a misericórdia certamente me seguirão todos os dias da minha vida.", ref: "Salmo 23,6" },
+      { day: 140, verse: "Tu preparas uma mesa perante mim na presença dos meus adversários; unges a minha cabeça com óleo; o meu cálice transborda.", ref: "Salmo 23,5" },
+      { day: 141, verse: "Levantarei os meus olhos para os montes; de onde me virá o socorro? O meu socorro vem do Senhor.", ref: "Salmo 121,1-2" },
+      { day: 142, verse: "O Senhor não deixará vacilar o teu pé; aquele que te guarda não dormitará.", ref: "Salmo 121,3" },
+      { day: 143, verse: "O Senhor te guardará de todo mal; guardará a tua alma.", ref: "Salmo 121,7" },
+      { day: 144, verse: "Se não fosse o Senhor, que estava do nosso lado, quando os homens se levantaram contra nós, então eles nos teriam engolido vivos.", ref: "Salmo 124,2-3" },
+      { day: 145, verse: "O nosso socorro está no nome do Senhor, que fez o céu e a terra.", ref: "Salmo 124,8" },
+      { day: 146, verse: "Regozijai-vos no Senhor sempre; e outra vez digo, regozijai-vos!", ref: "Filipenses 4,4" },
+      { day: 147, verse: "Deus é amor, e quem permanece no amor permanece em Deus, e Deus nele.", ref: "1 João 4,16" },
+      { day: 148, verse: "Amados, amemo-nos uns aos outros, porque o amor é de Deus. Todo aquele que ama é nascido de Deus e conhece a Deus.", ref: "1 João 4,7" },
+      { day: 149, verse: "Nisto está o amor: não que nós tenhamos amado a Deus, mas que ele nos amou e enviou o seu Filho.", ref: "1 João 4,10" },
+      { day: 150, verse: "Não há medo no amor, mas o perfeito amor lança fora o medo.", ref: "1 João 4,18" },
+      { day: 151, verse: "Tudo o que é nascido de Deus vence o mundo; e esta é a vitória que vence o mundo: a nossa fé.", ref: "1 João 5,4" },
+      { day: 152, verse: "E esta é a confiança que temos nele: que se pedirmos alguma coisa segundo a sua vontade, ele nos ouve.", ref: "1 João 5,14" },
+      { day: 153, verse: "A graça e a paz de Deus Pai e de Jesus Cristo, seu Filho, sejam convosco, em verdade e amor.", ref: "2 João 1,3" },
+      { day: 154, verse: "Amado, rogo que sejas próspero em tudo e que tenhas saúde, assim como prospera a tua alma.", ref: "3 João 1,2" },
+      { day: 155, verse: "Agora, àquele que é poderoso para guardar-vos sem queda e apresentar-vos irrepreensíveis perante a sua glória com grande alegria.", ref: "Judas 1,24" },
+      { day: 156, verse: "Sede misericordiosos, como também vosso Pai é misericordioso.", ref: "Lucas 6,36" },
+      { day: 157, verse: "Dai e ser-vos-á dado; boa medida, recalcada e transbordante vos darão no vosso regaço.", ref: "Lucas 6,38" },
+      { day: 158, verse: "Bem-aventurados os misericordiosos, porque eles alcançarão misericórdia.", ref: "Mateus 5,7" },
+      { day: 159, verse: "Bem-aventurados os pacificadores, porque serão chamados filhos de Deus.", ref: "Mateus 5,9" },
+      { day: 160, verse: "Bem-aventurados os puros de coração, porque eles verão a Deus.", ref: "Mateus 5,8" },
+      { day: 161, verse: "Vós sois a luz do mundo. Uma cidade edificada sobre um monte não se pode esconder.", ref: "Mateus 5,14" },
+      { day: 162, verse: "Assim resplandeça a vossa luz diante dos homens, para que vejam as vossas boas obras e glorifiquem o vosso Pai que está nos céus.", ref: "Mateus 5,16" },
+      { day: 163, verse: "Vós sois o sal da terra; ora, se o sal for insípido, com que se há de salgar?", ref: "Mateus 5,13" },
+      { day: 164, verse: "Portanto, não vos preocupeis com o dia de amanhã, pois o dia de amanhã terá seus próprios problemas.", ref: "Mateus 6,34" },
+      { day: 165, verse: "Não julgueis, para que não sejais julgados.", ref: "Mateus 7,1" },
+      { day: 166, verse: "Tudo o que quereis que os homens vos façam, fazei-o também a eles; porque esta é a lei e os profetas.", ref: "Mateus 7,12" },
+      { day: 167, verse: "O que permanece em mim e eu nele, esse dá muito fruto; porque sem mim nada podeis fazer.", ref: "João 15,5" },
+      { day: 168, verse: "A vossa alegria ficará completa. Pedi e recebereis.", ref: "João 16,24" },
+      { day: 169, verse: "No mundo tendes tribulações; mas tende bom ânimo; eu venci o mundo.", ref: "João 16,33" },
+      { day: 170, verse: "Pai, quero que os que me deste estejam também comigo onde eu estou.", ref: "João 17,24" },
+      { day: 171, verse: "Recebereis poder, ao descer sobre vós o Espírito Santo.", ref: "Atos 1,8" },
+      { day: 172, verse: "Em tudo o que faço é para o louvor da glória de Deus, que nos abençoou com toda sorte de bênçãos espirituais.", ref: "Efésios 1,3" },
+      { day: 173, verse: "Porque pela graça sois salvos, mediante a fé; e isso não vem de vós, é dom de Deus.", ref: "Efésios 2,8" },
+      { day: 174, verse: "Somos feitura sua, criados em Cristo Jesus para as boas obras.", ref: "Efésios 2,10" },
+      { day: 175, verse: "Que o amor de Cristo, que excede todo o conhecimento, vos seja dado a conhecer.", ref: "Efésios 3,19" },
+      { day: 176, verse: "Podemos fazer muito mais do que tudo o que pedimos ou pensamos, segundo o poder que opera em nós.", ref: "Efésios 3,20" },
+      { day: 177, verse: "Andai em amor, como também Cristo nos amou e se entregou a si mesmo por nós.", ref: "Efésios 5,2" },
+      { day: 178, verse: "Tomai toda a armadura de Deus, para que possais resistir no dia mau.", ref: "Efésios 6,13" },
+      { day: 179, verse: "Acima de tudo, tomai o escudo da fé, com o qual podereis apagar todos os dardos inflamados do maligno.", ref: "Efésios 6,16" },
+      { day: 180, verse: "Tomai o capacete da salvação, e a espada do Espírito, que é a palavra de Deus.", ref: "Efésios 6,17" },
+      { day: 181, verse: "O fruto do Espírito é amor, alegria, paz, paciência, benignidade, bondade, fidelidade, mansidão, domínio próprio.", ref: "Gálatas 5,22-23" },
+      { day: 182, verse: "Levai os fardos uns dos outros e assim cumprireis a lei de Cristo.", ref: "Gálatas 6,2" },
+      { day: 183, verse: "Não nos cansemos de fazer o bem, pois, se não desanimarmos, ceifaremos no tempo próprio.", ref: "Gálatas 6,9" },
+      { day: 184, verse: "Já não sou eu que vivo, mas Cristo vive em mim.", ref: "Gálatas 2,20" },
+      { day: 185, verse: "Cristo nos libertou para sermos livres. Permanecei, pois, firmes.", ref: "Gálatas 5,1" },
+      { day: 186, verse: "E é o Espírito quem nos dá o testemunho, porque o Espírito é a verdade.", ref: "1 João 5,6" },
+      { day: 187, verse: "O Senhor é fiel; ele os fortalecerá e os guardará do mal.", ref: "2 Tessalonicenses 3,3" },
+      { day: 188, verse: "Que o Senhor da paz vos dê paz em todo o tempo e de toda a maneira.", ref: "2 Tessalonicenses 3,16" },
+      { day: 189, verse: "Porque a palavra de Deus é viva e eficaz, e mais afiada do que qualquer espada de dois gumes.", ref: "Hebreus 4,12" },
+      { day: 190, verse: "Aproximemo-nos, pois, com confiança do trono da graça, para alcançar misericórdia e achar graça.", ref: "Hebreus 4,16" },
+      { day: 191, verse: "Guardemos firmes a confissão da esperança, porque aquele que prometeu é fiel.", ref: "Hebreus 10,23" },
+      { day: 192, verse: "A fé é a certeza daquilo que esperamos e a prova das coisas que não vemos.", ref: "Hebreus 11,1" },
+      { day: 193, verse: "Sem fé é impossível agradar a Deus; porque é necessário que aquele que se aproxima de Deus creia que ele existe.", ref: "Hebreus 11,6" },
+      { day: 194, verse: "Corramos com perseverança a corrida que nos está proposta, olhando para Jesus, o autor e consumador da fé.", ref: "Hebreus 12,1-2" },
+      { day: 195, verse: "O Senhor é o meu auxílio, não temerei; que me fará o homem?", ref: "Hebreus 13,6" },
+      { day: 196, verse: "Jesus Cristo é o mesmo, ontem, hoje e para sempre.", ref: "Hebreus 13,8" },
+      { day: 197, verse: "Se algum de vós tem falta de sabedoria, peça-a a Deus, que a todos dá liberalmente e não faz reprovação.", ref: "Tiago 1,5" },
+      { day: 198, verse: "Bem-aventurado o homem que suporta a tentação; porque depois de aprovado receberá a coroa da vida.", ref: "Tiago 1,12" },
+      { day: 199, verse: "Toda a boa dádiva e todo o dom perfeito são lá do alto e descem do Pai das luzes.", ref: "Tiago 1,17" },
+      { day: 200, verse: "Sede cumpridores da palavra e não somente ouvintes.", ref: "Tiago 1,22" },
+      { day: 201, verse: "Assim também a fé, se não tiver obras, é morta em si mesma.", ref: "Tiago 2,17" },
+      { day: 202, verse: "Sujeitai-vos, pois, a Deus; resisti ao diabo, e ele fugirá de vós. Chegai-vos a Deus, e ele se chegará a vós.", ref: "Tiago 4,7-8" },
+      { day: 203, verse: "Sede humildes diante do Senhor, e ele vos exaltará.", ref: "Tiago 4,10" },
+      { day: 204, verse: "Tem muita força a oração fervorosa do justo.", ref: "Tiago 5,16" },
+      { day: 205, verse: "Rogo-vos que vos porteis bem entre os gentios, para que, naquilo em que falam mal de vós, vejam as vossas boas obras.", ref: "1 Pedro 2,12" },
+      { day: 206, verse: "Finalmente, sede todos de um mesmo sentir, compassivos, amando os irmãos, misericordiosos e humildes.", ref: "1 Pedro 3,8" },
+      { day: 207, verse: "Não devolveis mal por mal, nem insulto por insulto; antes, pelo contrário, bendizei.", ref: "1 Pedro 3,9" },
+      { day: 208, verse: "Estai sempre prontos para responder a todo o que vos pedir a razão da esperança que há em vós.", ref: "1 Pedro 3,15" },
+      { day: 209, verse: "Acima de tudo, tende amor intenso uns para com os outros, porque o amor cobre uma multidão de pecados.", ref: "1 Pedro 4,8" },
+      { day: 210, verse: "Sede sóbrios e vigilantes. Resistindo firmes na fé, sabendo que a mesma espécie de sofrimentos é imposta aos vossos irmãos no mundo.", ref: "1 Pedro 5,8-9" },
+      { day: 211, verse: "O Deus de toda a graça, que vos chamou para a sua eterna glória em Cristo Jesus, depois de haverdes sofrido um pouco, vos restaurará, firmará, fortalecerá.", ref: "1 Pedro 5,10" },
+      { day: 212, verse: "A graça e a paz vos sejam multiplicadas pelo pleno conhecimento de Deus e de Jesus, nosso Senhor.", ref: "2 Pedro 1,2" },
+      { day: 213, verse: "O Senhor não atrasa a sua promessa, como alguns a julgam demorada; pelo contrário, ele é longânimo para convosco.", ref: "2 Pedro 3,9" },
+      { day: 214, verse: "Crescei na graça e no conhecimento de nosso Senhor e Salvador Jesus Cristo.", ref: "2 Pedro 3,18" },
+      { day: 215, verse: "A cada manhã se renovam as misericórdias do Senhor. Grande é a tua fidelidade!", ref: "Lamentações 3,23" },
+      { day: 216, verse: "Busca a paz e a persegue.", ref: "Salmo 34,14" },
+      { day: 217, verse: "Ele renova as minhas forças como as da águia.", ref: "Salmo 103,5" },
+      { day: 218, verse: "As misericórdias do Senhor são desde a eternidade e até a eternidade sobre os que o temem.", ref: "Salmo 103,17" },
+      { day: 219, verse: "Quanto o oriente está afastado do ocidente, assim afastou de nós as nossas transgressões.", ref: "Salmo 103,12" },
+      { day: 220, verse: "Que a beleza do Senhor, nosso Deus, seja sobre nós; confirma sobre nós a obra das nossas mãos.", ref: "Salmo 90,17" },
+      { day: 221, verse: "Satisfaz-nos de manhã com a tua misericórdia, para que nos alegremos e nos gloriemos todos os nossos dias.", ref: "Salmo 90,14" },
+      { day: 222, verse: "Antes que os montes nascessem, ou que tu formasses a terra e o mundo, mesmo de eternidade a eternidade, tu és Deus.", ref: "Salmo 90,2" },
+      { day: 223, verse: "Não vos conformeis com este século, mas transformai-vos pela renovação do vosso entendimento.", ref: "Romanos 12,2" },
+      { day: 224, verse: "O amor não faz mal ao próximo. Portanto, o cumprimento da lei é o amor.", ref: "Romanos 13,10" },
+      { day: 225, verse: "Que o Deus de esperança vos encha de todo o gozo e paz no credes, para que abundeis em esperança.", ref: "Romanos 15,13" },
+      { day: 226, verse: "Mas graças a Deus, que nos dá a vitória por meio de nosso Senhor Jesus Cristo.", ref: "1 Coríntios 15,57" },
+      { day: 227, verse: "Mais do que vencedores somos por aquele que nos amou.", ref: "Romanos 8,37" },
+      { day: 228, verse: "Nada facade por partidarismo ou vanglória, mas por humildade, considerando cada um os outros superiores a si mesmo.", ref: "Filipenses 2,3" },
+      { day: 229, verse: "Buscai as coisas que são de cima, onde Cristo está, assentado à direita de Deus.", ref: "Colossenses 3,1" },
+      { day: 230, verse: "E tudo o que fizerdes, em palavra ou em obra, fazei-o tudo em nome do Senhor Jesus.", ref: "Colossenses 3,17" },
+      { day: 231, verse: "Perseverai na oração, estando nela vigilantes e agradecidos.", ref: "Colossenses 4,2" },
+      { day: 232, verse: "Que a palavra de Cristo habite em vós ricamente, em toda a sabedoria, ensinando-vos uns aos outros.", ref: "Colossenses 3,16" },
+      { day: 233, verse: "Deu-me o poder para que eu suporte tudo em Cristo que me fortalece.", ref: "Filipenses 4,13" },
+      { day: 234, verse: "O meu Deus suprirá todas as vossas necessidades segundo as suas riquezas em glória em Cristo Jesus.", ref: "Filipenses 4,19" },
+      { day: 235, verse: "Tudo é possível para aquele que crê.", ref: "Marcos 9,23" },
+      { day: 236, verse: "Ide por todo o mundo e pregai o evangelho a toda criatura.", ref: "Marcos 16,15" },
+      { day: 237, verse: "Eis que faço novas todas as coisas. Escreve, porque estas palavras são fiéis e verdadeiras.", ref: "Apocalipse 21,5" },
+      { day: 238, verse: "Eu sou o Alfa e o Ômega, o início e o fim. Ao sedento darei da fonte da água da vida gratuitamente.", ref: "Apocalipse 21,6" },
+      { day: 239, verse: "O Espírito e a noiva dizem: Vem. Aquele que tem sede venha; quem quiser receba de graça a água da vida.", ref: "Apocalipse 22,17" },
+      { day: 240, verse: "Maravilhosas são as tuas obras, e a minha alma o sabe muito bem.", ref: "Salmo 139,14" },
+      { day: 241, verse: "Que grande amor nos concedeu o Pai, que fôssemos chamados filhos de Deus, e somos!", ref: "1 João 3,1" },
+      { day: 242, verse: "Amados, se Deus nos amou de tal maneira, nós devemos amar uns aos outros.", ref: "1 João 4,11" },
+      { day: 243, verse: "Olhai como é bom e agradável os irmãos viverem juntos em harmonia.", ref: "Salmo 133,1" },
+      { day: 244, verse: "Que cada um ponha seus dons à disposição dos outros, como bons administradores da graça de Deus.", ref: "1 Pedro 4,10" },
+      { day: 245, verse: "O Senhor cumprirá o seu propósito em mim. Senhor, a tua bondade dura para sempre; não abandones a obra das tuas mãos.", ref: "Salmo 138,8" },
+      { day: 246, verse: "Inclina o teu ouvido e vem socorrer-me; salva-me por amor do teu nome.", ref: "Salmo 31,2" },
+      { day: 247, verse: "Nas tuas mãos entrego o meu espírito; tu me resgataste, Senhor, Deus fiel.", ref: "Salmo 31,5" },
+      { day: 248, verse: "Louvai o Senhor, todas as nações! Celebrai-o, todos os povos! Pois grande é o seu amor para conosco.", ref: "Salmo 117,1-2" },
+      { day: 249, verse: "Abençoado o homem que persevera na provação, porque quando for aprovado receberá a coroa da vida.", ref: "Tiago 1,12" },
+      { day: 250, verse: "Resisti ao diabo, e ele fugirá de vós. Chegai-vos a Deus, e ele se chegará a vós.", ref: "Tiago 4,7-8" },
+      { day: 251, verse: "Todo bom dom e toda dádiva perfeita vêm do alto, descendo do Pai das luzes.", ref: "Tiago 1,17" },
+      { day: 252, verse: "Sede, pois, pacientes, irmãos, até à vinda do Senhor. Eis que o lavrador espera o precioso fruto da terra.", ref: "Tiago 5,7" },
+      { day: 253, verse: "A oração feita com fé salvará o enfermo, e o Senhor o levantará.", ref: "Tiago 5,15" },
+      { day: 254, verse: "Deus resiste aos soberbos, mas dá graça aos humildes.", ref: "Tiago 4,6" },
+      { day: 255, verse: "Sujeitai-vos, portanto, a Deus. Resisti ao diabo, e ele fugirá de vós.", ref: "Tiago 4,7" },
+      { day: 256, verse: "A bendição do Senhor enriquece, e não acrescenta trabalho.", ref: "Provérbios 10,22" },
+      { day: 257, verse: "O nome do Senhor é uma torre forte; o justo corre para ela e está seguro.", ref: "Provérbios 18,10" },
+      { day: 258, verse: "A língua tem poder de vida e de morte; os que a amam comerão o seu fruto.", ref: "Provérbios 18,21" },
+      { day: 259, verse: "O coração humano concebe o caminho, mas é o Senhor quem dirige os seus passos.", ref: "Provérbios 16,9" },
+      { day: 260, verse: "A casa dos justos é um lugar de tesouro precioso e azeite; mas o homem tolo destrói tudo.", ref: "Provérbios 21,20" },
+      { day: 261, verse: "Ensina a criança no caminho em que deve andar, e mesmo quando for velha não se desviará dele.", ref: "Provérbios 22,6" },
+      { day: 262, verse: "Onde não há visão, o povo perece; mas bem-aventurado é aquele que guarda a lei.", ref: "Provérbios 29,18" },
+      { day: 263, verse: "O temor do Senhor é o princípio da sabedoria; bom entendimento têm todos os que praticam os seus mandamentos.", ref: "Salmo 111,10" },
+      { day: 264, verse: "Aquele que habita no esconderijo do Altíssimo, à sombra do Onipotente descansará.", ref: "Salmo 91,1" },
+      { day: 265, verse: "Porque aos seus anjos dará ordens a teu respeito, para que te guardem em todos os teus caminhos.", ref: "Salmo 91,11" },
+      { day: 266, verse: "Chamar-me-á, e eu lhe responderei; na angústia estarei com ele; livrar-lo-ei e o glorificarei.", ref: "Salmo 91,15" },
+      { day: 267, verse: "Com longa vida o satisfarei e lhe mostrarei a minha salvação.", ref: "Salmo 91,16" },
+      { day: 268, verse: "Sob as suas asas te abrigarás; o seu amor é escudo e amparo.", ref: "Salmo 91,4" },
+      { day: 269, verse: "Não temerás o terror da noite, nem a flecha que voa de dia.", ref: "Salmo 91,5" },
+      { day: 270, verse: "Porque tu, Senhor, és o meu refúgio; fizeste do Altíssimo a tua habitação.", ref: "Salmo 91,9" },
+      { day: 271, verse: "Somente com os teus olhos contemplarás e verás o castigo dos ímpios.", ref: "Salmo 91,8" },
+      { day: 272, verse: "Nenhum mal te sucederá, praga nenhuma chegará à tua tenda.", ref: "Salmo 91,10" },
+      { day: 273, verse: "Feliz aquele que lê e os que ouvem as palavras desta profecia e guardam as coisas nela escritas.", ref: "Apocalipse 1,3" },
+      { day: 274, verse: "Aquele que vencer sentar-se-á comigo no meu trono, assim como eu venci.", ref: "Apocalipse 3,21" },
+      { day: 275, verse: "Eis que estou à porta e bato; se alguém ouvir a minha voz e abrir a porta, entrarei.", ref: "Apocalipse 3,20" },
+      { day: 276, verse: "Venci o mundo — disse Jesus. Esta é a nossa vitória: a fé.", ref: "João 16,33 / 1 João 5,4" },
+      { day: 277, verse: "Não sejais vencido pelo mal, mas vencei o mal com o bem.", ref: "Romanos 12,21" },
+      { day: 278, verse: "Por isso, encorajai uns aos outros e edificai-vos mutuamente.", ref: "1 Tessalonicenses 5,11" },
+      { day: 279, verse: "Alegrando-vos na esperança, perseverando na tribulação, perseverando na oração.", ref: "Romanos 12,12" },
+      { day: 280, verse: "A caridade suporta tudo, crê tudo, espera tudo, aguenta tudo.", ref: "1 Coríntios 13,7" },
+      { day: 281, verse: "Agora, vejo como em espelho e de forma confusa; depois, verei face a face. Agora, conheço de modo imperfeito; depois, conhecerei como sou conhecido.", ref: "1 Coríntios 13,12" },
+      { day: 282, verse: "Deus escolheu o que é fraco no mundo para confundir o que é forte.", ref: "1 Coríntios 1,27" },
+      { day: 283, verse: "Não me envergonho do Evangelho, pois ele é poder de Deus para a salvação de todo aquele que crê.", ref: "Romanos 1,16" },
+      { day: 284, verse: "Nada me separa do amor de Cristo — nem tribulação, nem angústia, nem perseguição, nem fome, nem nudez, nem perigo, nem espada.", ref: "Romanos 8,35" },
+
+      // ════════════════════════════════════════════════════════
+      //  DIA 285 — 12 de OUTUBRO — NOSSA SENHORA APARECIDA
+      // ════════════════════════════════════════════════════════
+      { day: 285, verse: "Mãe Aparecida, cobre-nos com o teu manto sagrado. Tu, que foste encontrada nas águas do Paraíba, mostra ao Brasil inteiro que és nossa Mãe e que teu Filho nos ama sem medida. Que a tua intercessão nos livre de todo o mal e que a tua ternura nos conduza sempre ao coração de Jesus.", ref: "Nossa Senhora Aparecida — Padroeira do Brasil" },
+
+      { day: 286, verse: "Magnificat — A minha alma glorifica o Senhor, o meu espírito se alegra em Deus, meu Salvador.", ref: "Lucas 1,46-47" },
+      { day: 287, verse: "Eu sou a serva do Senhor; faça-se em mim segundo a tua palavra.", ref: "Lucas 1,38" },
+      { day: 288, verse: "Bem-aventurada és tu entre as mulheres, e bendito é o fruto do teu ventre!", ref: "Lucas 1,42" },
+      { day: 289, verse: "Todas as gerações me chamarão bem-aventurada; porque o Poderoso me fez grandes coisas.", ref: "Lucas 1,48-49" },
+      { day: 290, verse: "Ele socorreu Israel, seu servo, lembrando-se da sua misericórdia, como prometera a nossos pais.", ref: "Lucas 1,54-55" },
+      { day: 291, verse: "O que é impossível aos homens é possível a Deus.", ref: "Lucas 18,27" },
+      { day: 292, verse: "Assim como o Pai me amou, também eu vos amei; permanecei no meu amor.", ref: "João 15,9" },
+      { day: 293, verse: "Isto vos digo para que a minha alegria permaneça em vós e a vossa alegria seja completa.", ref: "João 15,11" },
+      { day: 294, verse: "Não sois mais servos, mas amigos, porque vos dei a conhecer tudo o que ouvi de meu Pai.", ref: "João 15,15" },
+      { day: 295, verse: "Não fostes vós que me escolhestes, mas eu é que vos escolhi e vos designei.", ref: "João 15,16" },
+      { day: 296, verse: "Envio-vos como cordeiros no meio de lobos. Sede prudentes como serpentes e simples como pombas.", ref: "Mateus 10,16" },
+      { day: 297, verse: "Até os cabelos da vossa cabeça estão todos contados. Não tenhais medo; valeis mais do que muitos pardais.", ref: "Mateus 10,30-31" },
+      { day: 298, verse: "Eis que estou convosco todos os dias, até à consumação dos séculos.", ref: "Mateus 28,20" },
+      { day: 299, verse: "Ide, portanto, e fazei discípulos de todas as nações, batizando-os em nome do Pai, do Filho e do Espírito Santo.", ref: "Mateus 28,19" },
+      { day: 300, verse: "Com efeito, a lei foi dada por intermédio de Moisés; a graça e a verdade vieram por Jesus Cristo.", ref: "João 1,17" },
+      { day: 301, verse: "O Senhor é minha força e meu escudo. Nele confiou meu coração, e fui socorrido.", ref: "Salmo 28,7" },
+      { day: 302, verse: "Minha boca louvará o Senhor, e toda a carne bendirá o seu santo nome.", ref: "Salmo 145,21" },
+      { day: 303, verse: "Louvai o Senhor, porque é bom cantar louvores ao nosso Deus.", ref: "Salmo 147,1" },
+      { day: 304, verse: "O Senhor sara os de coração partido e cuida das suas feridas.", ref: "Salmo 147,3" },
+      { day: 305, verse: "Grande é o nosso Senhor e muito poderoso; o seu entendimento é incomensurável.", ref: "Salmo 147,5" },
+      { day: 306, verse: "Cantai ao Senhor um cântico novo; louvai-o na assembleia dos santos.", ref: "Salmo 149,1" },
+      { day: 307, verse: "Louvai a Deus no seu santuário; louvai-o no firmamento do seu poder!", ref: "Salmo 150,1" },
+      { day: 308, verse: "Que tudo o que respira louve ao Senhor! Aleluia!", ref: "Salmo 150,6" },
+      { day: 309, verse: "Eis que estou para realizar algo novo; já está brotando — não o percebeis?", ref: "Isaías 43,19" },
+      { day: 310, verse: "Abrirei rios em lugares áridos e fontes no meio dos desertos.", ref: "Isaías 43,19-20" },
+      { day: 311, verse: "Tu és meu servo; não te desampararei. Não temas, porque és meu.", ref: "Isaías 43,1" },
+      { day: 312, verse: "Eu sou o Senhor, teu Deus, que te ensina o que é útil, que te guia pelo caminho que deves seguir.", ref: "Isaías 48,17" },
+      { day: 313, verse: "Se tu permaneceres em mim e as minhas palavras permanecerem em vós, pedireis o que quiserdes e isso vos será dado.", ref: "João 15,7" },
+      { day: 314, verse: "A glória de Deus é o homem plenamente vivo — Glória Dei vivens homo.", ref: "Santo Ireneu de Lião" },
+      { day: 315, verse: "Sois templo de Deus e o Espírito de Deus habita em vós.", ref: "1 Coríntios 3,16" },
+      { day: 316, verse: "O corpo não é para a imoralidade, mas para o Senhor, e o Senhor é para o corpo.", ref: "1 Coríntios 6,13" },
+      { day: 317, verse: "Glorificai, pois, a Deus no vosso corpo.", ref: "1 Coríntios 6,20" },
+      { day: 318, verse: "Pois a sabedoria deste mundo é loucura para Deus.", ref: "1 Coríntios 3,19" },
+      { day: 319, verse: "Ninguém se engane: se alguém pensa ser sábio neste século, torne-se louco para que se faça sábio.", ref: "1 Coríntios 3,18" },
+      { day: 320, verse: "Porque da fraqueza ele me deu força, da covardia me deu ousadia, da morte ele me deu a vida.", ref: "Inspirado em 2 Coríntios 12,9" },
+      { day: 321, verse: "A minha graça te basta, porque é na fraqueza que o poder se manifesta em toda a sua plenitude.", ref: "2 Coríntios 12,9" },
+      { day: 322, verse: "De bom grado, portanto, me gloriarei nas minhas fraquezas, para que o poder de Cristo repouse sobre mim.", ref: "2 Coríntios 12,9" },
+      { day: 323, verse: "Ele que começou em vós esta boa obra a levará a cabo até ao Dia de Cristo Jesus.", ref: "Filipenses 1,6" },
+      { day: 324, verse: "Para mim, viver é Cristo e morrer é lucro.", ref: "Filipenses 1,21" },
+      { day: 325, verse: "Humilhou-se a si mesmo e foi obediente até à morte, e morte de cruz. Por isso Deus o exaltou.", ref: "Filipenses 2,8-9" },
+      { day: 326, verse: "Quanto ao mais, irmãos, tudo o que é verdadeiro, tudo o que é honesto, tudo o que é justo, tudo o que é puro — pensai nestas coisas.", ref: "Filipenses 4,8" },
+      { day: 327, verse: "Aprendi a estar contente em qualquer situação em que me encontre.", ref: "Filipenses 4,11" },
+      { day: 328, verse: "Seja a vossa moderação conhecida de todos os homens. O Senhor está próximo.", ref: "Filipenses 4,5" },
+      { day: 329, verse: "O meu Deus suprirá todas as vossas necessidades segundo as suas riquezas em glória.", ref: "Filipenses 4,19" },
+      { day: 330, verse: "Colocai nas mãos de Deus todas as vossas preocupações, porque ele tem cuidado de vós.", ref: "1 Pedro 5,7" },
+      { day: 331, verse: "Sede sempre humildes, dóceis e pacientes, suportando-vos uns aos outros com amor.", ref: "Efésios 4,2" },
+      { day: 332, verse: "Não deixeis que o sol se ponha sobre o vosso estado de ira.", ref: "Efésios 4,26" },
+      { day: 333, verse: "Sede bondosos uns para com os outros, misericordiosos, perdoando-vos mutuamente.", ref: "Efésios 4,32" },
+      { day: 334, verse: "Andai com sabedoria para com os de fora, aproveitando bem o tempo.", ref: "Colossenses 4,5" },
+      { day: 335, verse: "Que a vossa palavra seja sempre agradável, temperada com sal, para saberdes responder a cada um.", ref: "Colossenses 4,6" },
+      { day: 336, verse: "Pois nele vivemos, nos movemos e existimos; somos também da sua raça.", ref: "Atos 17,28" },
+      { day: 337, verse: "Não existe outro nome debaixo do céu dado aos homens pelo qual devamos ser salvos.", ref: "Atos 4,12" },
+      { day: 338, verse: "Mas todos quantos o receberam deu-lhes o poder de se tornarem filhos de Deus.", ref: "João 1,12" },
+      { day: 339, verse: "O Verbo se fez carne e habitou entre nós, e nós vimos a sua glória.", ref: "João 1,14" },
+      { day: 340, verse: "Eis o Cordeiro de Deus, que tira o pecado do mundo!", ref: "João 1,29" },
+      { day: 341, verse: "Que buscais? Vinde e vede.", ref: "João 1,38-39" },
+      { day: 342, verse: "Raboni — que significa Mestre. Alegrou-se Maria quando o viu ressuscitado.", ref: "João 20,16" },
+      { day: 343, verse: "Jesus disse: Paz a vós! Assim como o Pai me enviou, também eu vos envio.", ref: "João 20,21" },
+      { day: 344, verse: "Bem-aventurados os que não viram e creram.", ref: "João 20,29" },
+      { day: 345, verse: "Pedro respondeu: Senhor, a quem iremos? Tu tens palavras de vida eterna.", ref: "João 6,68" },
+      { day: 346, verse: "Meu alimento é fazer a vontade daquele que me enviou e realizar a sua obra.", ref: "João 4,34" },
+      { day: 347, verse: "Eu vim para que todos tenham vida e a tenham em abundância.", ref: "João 10,10" },
+      { day: 348, verse: "Ninguém tira a minha vida; sou eu que a entrego livremente.", ref: "João 10,18" },
+      { day: 349, verse: "Conhecereis a verdade e a verdade vos libertará.", ref: "João 8,32" },
+      { day: 350, verse: "Antes que Abraão existisse, eu sou.", ref: "João 8,58" },
+      { day: 351, verse: "Filho, vai, a tua fé te salvou. E no mesmo momento o cego recobrou a vista.", ref: "Marcos 10,52" },
+      { day: 352, verse: "Mulher, grande é a tua fé! Que te aconteça como desejas.", ref: "Mateus 15,28" },
+      { day: 353, verse: "Tua fé te salvou; vai em paz!", ref: "Lucas 7,50" },
+      { day: 354, verse: "Que a vossa fé não se apoie na sabedoria dos homens, mas no poder de Deus.", ref: "1 Coríntios 2,5" },
+      { day: 355, verse: "Andamos por fé, e não por visão.", ref: "2 Coríntios 5,7" },
+      { day: 356, verse: "Aquele que acredita no Filho tem a vida eterna.", ref: "João 3,36" },
+      { day: 357, verse: "A paz eu vos deixo, a minha paz eu vos dou; não a dou como o mundo a dá.", ref: "João 14,27" },
+      { day: 358, verse: "Consolai, consolai o meu povo — diz o vosso Deus. Falai ao coração de Jerusalém.", ref: "Isaías 40,1-2" },
+      { day: 359, verse: "Uma voz clama no deserto: Preparai o caminho do Senhor, endireitai as suas veredas.", ref: "Isaías 40,3" },
+      { day: 360, verse: "Ele apascenta o seu rebanho como um pastor; reúne os cordeiros nos seus braços e os carrega junto ao peito.", ref: "Isaías 40,11" },
+      { day: 361, verse: "Os que esperam no Senhor renovam as forças; sobem nos ares com asas como de águias.", ref: "Isaías 40,31" },
+      { day: 362, verse: "Eis que venho logo; a minha recompensa está comigo, para dar a cada um segundo as suas obras.", ref: "Apocalipse 22,12" },
+      { day: 363, verse: "Louvado sejas, Senhor, por nossa irmã água, tão útil, humilde, preciosa e pura.", ref: "São Francisco de Assis — Cântico das Criaturas" },
+      { day: 364, verse: "Ensinai-me, Senhor, os teus caminhos; guiai-me nas vossas veredas, por causa dos meus inimigos.", ref: "Salmo 25,4-5" },
+      { day: 365, verse: "Eis que eu estou convosco todos os dias até à consumação dos séculos. A graça do Senhor Jesus seja com todos vós. Amém.", ref: "Mateus 28,20 / Apocalipse 22,21" }
+    ];
+
+    // ══════════════════════════════════════════════════════════════════
+    //  LÓGICA — Cálculo do dia do ano com suporte a ano bissexto
+    // ══════════════════════════════════════════════════════════════════
+    function getDayOfYear(date) {
+      const start = new Date(date.getFullYear(), 0, 0);
+      const diff = date - start;
+      const oneDay = 1000 * 60 * 60 * 24;
+      return Math.floor(diff / oneDay);
+    }
+
+    function isLeapYear(year) {
+      return (year % 4 === 0 && year % 100 !== 0) || (year % 400 === 0);
+    }
+
+    function getVersiculo() {
+      const today = new Date();
+      let dayOfYear = getDayOfYear(today);
+
+      // Ano bissexto: dia 366 é mapeado para o dia 365
+      if (isLeapYear(today.getFullYear()) && dayOfYear === 366) {
+        dayOfYear = 365;
+      }
+
+      // Garante o intervalo [1, 365]
+      dayOfYear = Math.max(1, Math.min(dayOfYear, 365));
+
+      return versiculos.find(v => v.day === dayOfYear) || versiculos[0];
+    }
+
+    function formatDate(date) {
+      const options = {
+        weekday: 'long',
+        day: 'numeric',
+        month: 'long',
+        year: 'numeric',
+        timeZone: 'America/Sao_Paulo'
+      };
+      return date.toLocaleDateString('pt-BR', options);
+    }
+
+    function isFeast(dayOfYear) {
+      return dayOfYear === 285;
+    }
+
+    // ══════════════════════════════════════════════════════════════════
+    //  RENDER
+    // ══════════════════════════════════════════════════════════════════
+    function render() {
+      const today = new Date();
+      let dayOfYear = getDayOfYear(today);
+      if (isLeapYear(today.getFullYear()) && dayOfYear === 366) dayOfYear = 365;
+      dayOfYear = Math.max(1, Math.min(dayOfYear, 365));
+
+      const versiculo = getVersiculo();
+      const feast = isFeast(dayOfYear);
+
+      // Atualiza DOM
+      document.getElementById('dayNumber').textContent = dayOfYear;
+      document.getElementById('verseText').textContent = `"${versiculo.verse}"`;
+      document.getElementById('verseRef').textContent = versiculo.ref;
+      document.getElementById('dateDisplay').textContent = formatDate(today);
+
+      // Ícone especial para o dia de Nossa Senhora Aparecida
+      const iconEl = document.getElementById('cardIcon');
+      if (feast) {
+        iconEl.textContent = '🙏';
+        document.getElementById('mainCard').style.borderColor = 'rgba(201,168,76,0.6)';
+        document.getElementById('mainCard').style.boxShadow =
+          '0 8px 48px rgba(201,168,76,0.2), 0 0 0 1px rgba(201,168,76,0.15) inset, 0 1px 0 rgba(201,168,76,0.4) inset';
+        document.title = 'Nossa Senhora Aparecida — Padroeira do Brasil';
+      } else {
+        iconEl.textContent = '✝';
+      }
+    }
+
+    // ══════════════════════════════════════════════════════════════════
+    //  PARTÍCULAS
+    // ══════════════════════════════════════════════════════════════════
+    function createParticle() {
+      const el = document.createElement('div');
+      el.className = 'particle';
+      const size = Math.random() * 2.5 + 0.8;
+      el.style.cssText = `
+        width:${size}px;
+        height:${size}px;
+        left:${Math.random() * 100}vw;
+        animation-duration:${Math.random() * 16 + 10}s;
+        animation-delay:${Math.random() * 10}s;
+        opacity:0;
+      `;
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 28000);
+    }
+
+    // Cria partículas suavemente
+    for (let i = 0; i < 18; i++) {
+      setTimeout(createParticle, i * 500);
+    }
+    setInterval(createParticle, 3000);
+
+    // Inicializa
+    render();
+  </script>
+</body>
+</html>
