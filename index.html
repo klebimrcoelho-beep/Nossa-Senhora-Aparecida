@@ -11,7 +11,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
 
   <style>
     /* ─────────────────────────────────────────
@@ -30,10 +30,7 @@
       --text-main:    #f1ece0;
       --text-sub:     rgba(241,236,224,0.65);
       --text-dim:     rgba(241,236,224,0.38);
-      --btn-bg:       rgba(212,175,55,0.14);
-      --btn-hover:    rgba(212,175,55,0.28);
       --radius-card:  22px;
-      --radius-btn:   50px;
     }
 
     html, body {
@@ -133,13 +130,13 @@
     }
 
     .site-header h1 {
-      font-family: 'Playfair Display', serif;
-      font-size: 1.65rem;
-      font-weight: 600;
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 1.55rem;
+      font-weight: 700;
       color: var(--text-main);
-      line-height: 1.18;
+      line-height: 1.25;
       margin-top: 0.3rem;
-      letter-spacing: 0.01em;
+      letter-spacing: -0.01em;
     }
 
     .header-rule {
@@ -211,12 +208,12 @@
       margin-bottom: 1.5rem;
     }
     .day-number {
-      font-family: 'Playfair Display', serif;
+      font-family: 'Inter', system-ui, sans-serif;
       font-size: 3.2rem;
       font-weight: 700;
       color: var(--gold);
       line-height: 1;
-      letter-spacing: -0.02em;
+      letter-spacing: -0.03em;
     }
     .day-label {
       font-size: 0.58rem;
@@ -237,15 +234,15 @@
 
     /* ─── Texto do versículo ─── */
     .verse-text {
-      font-family: 'Playfair Display', serif;
-      font-size: 1.18rem;
-      font-weight: 400;
-      font-style: italic;
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 1.5rem;
+      font-weight: 500;
+      font-style: normal;        /* sem itálico — legibilidade máxima para idosos */
       color: var(--text-main);
-      line-height: 1.82;
+      line-height: 1.7;
       text-align: center;
       margin-bottom: 1.5rem;
-      letter-spacing: 0.015em;
+      letter-spacing: 0em;
       animation: fadeIn .6s ease both .15s;
     }
     @keyframes fadeIn {
@@ -258,7 +255,7 @@
       display: flex;
       align-items: center;
       gap: .6rem;
-      margin-bottom: 1.75rem;
+      margin-bottom: 0;
     }
     .ref-line { flex:1; height:1px; background: var(--gold-border); opacity:.5; }
     .verse-ref {
@@ -272,77 +269,7 @@
       white-space: nowrap;
     }
 
-    /* ─────────────────────────────────────────
-       BOTÃO OUVIR MENSAGEM
-    ───────────────────────────────────────── */
-    .btn-audio {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: .65rem;
-      width: 100%;
-      padding: 1rem 1.5rem;
-      background: var(--btn-bg);
-      border: 1.5px solid var(--gold-border);
-      border-radius: var(--radius-btn);
-      cursor: pointer;
-      transition: background .25s ease, transform .18s ease, box-shadow .25s ease;
-      position: relative;
-      overflow: hidden;
-      -webkit-tap-highlight-color: transparent;
-      user-select: none;
-    }
 
-    .btn-audio::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(135deg, rgba(212,175,55,.12), transparent 60%);
-      opacity: 0;
-      transition: opacity .3s;
-    }
-
-    .btn-audio:hover::before,
-    .btn-audio:focus::before  { opacity: 1; }
-    .btn-audio:hover  { background: var(--btn-hover); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(212,175,55,0.15); }
-    .btn-audio:active { transform: scale(.97); }
-    .btn-audio:focus  { outline: 2px solid var(--gold); outline-offset: 3px; }
-
-    /* ícone SVG speaker */
-    .btn-icon {
-      flex-shrink: 0;
-      width: 26px;
-      height: 26px;
-      color: var(--gold);
-      transition: transform .3s ease;
-    }
-    .btn-audio:hover .btn-icon { transform: scale(1.15); }
-
-    .btn-label {
-      font-family: 'Inter', sans-serif;
-      font-size: 0.88rem;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--gold-light);
-    }
-
-    /* Estado: reproduzindo */
-    .btn-audio.playing {
-      background: rgba(212,175,55,0.22);
-      border-color: var(--gold);
-      box-shadow: 0 0 0 3px rgba(212,175,55,0.12);
-    }
-    .btn-audio.playing .btn-label::after {
-      content: '...';
-      animation: dots 1.4s steps(4, end) infinite;
-    }
-    @keyframes dots {
-      0%  { content: '.';   }
-      33% { content: '..';  }
-      66% { content: '...'; }
-      99% { content: '';    }
-    }
 
     /* ─────────────────────────────────────────
        DATA POR EXTENSO
@@ -369,40 +296,15 @@
       pointer-events: none;
     }
     footer p {
-      font-family: 'Playfair Display', serif;
+      font-family: 'Inter', system-ui, sans-serif;
       font-size: .78rem;
-      font-style: italic;
+      font-weight: 400;
+      font-style: normal;
       color: var(--text-dim);
-      letter-spacing: .06em;
+      letter-spacing: .08em;
     }
 
-    /* ─────────────────────────────────────────
-       TOAST (feedback de acessibilidade)
-    ───────────────────────────────────────── */
-    .toast {
-      position: fixed;
-      bottom: 4rem;
-      left: 50%;
-      transform: translateX(-50%) translateY(10px);
-      background: rgba(30,42,69,.95);
-      border: 1px solid var(--gold-border);
-      border-radius: 50px;
-      padding: .55rem 1.3rem;
-      font-size: .75rem;
-      font-weight: 500;
-      color: var(--gold-light);
-      letter-spacing: .06em;
-      white-space: nowrap;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity .3s ease, transform .3s ease;
-      z-index: 100;
-      backdrop-filter: blur(8px);
-    }
-    .toast.show {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
-    }
+
 
     /* ─────────────────────────────────────────
        FESTA ESPECIAL — DIA 285
@@ -421,8 +323,8 @@
     ───────────────────────────────────────── */
     @media (min-width: 480px) {
       .card { padding: 2.4rem 2.2rem 2rem; }
-      .verse-text { font-size: 1.28rem; }
-      .site-header h1 { font-size: 1.85rem; }
+      .verse-text { font-size: 1.6rem; }
+      .site-header h1 { font-size: 1.75rem; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -436,8 +338,7 @@
   <div class="bg-orb bg-orb-1" aria-hidden="true"></div>
   <div class="bg-orb bg-orb-2" aria-hidden="true"></div>
 
-  <!-- Toast de feedback -->
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
 
   <!-- Conteúdo principal -->
   <div class="wrapper">
@@ -470,25 +371,7 @@
         <span class="ref-line"></span>
       </div>
 
-      <!-- Botão de áudio -->
-      <button
-        class="btn-audio"
-        id="btnAudio"
-        type="button"
-        aria-label="Ouvir mensagem em voz alta"
-        title="Ouvir Mensagem"
-      >
-        <!-- Ícone speaker -->
-        <svg class="btn-icon" id="btnIcon" xmlns="http://www.w3.org/2000/svg"
-          viewBox="0 0 24 24" fill="none" stroke="currentColor"
-          stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
-          aria-hidden="true">
-          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
-          <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
-          <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
-        </svg>
-        <span class="btn-label" id="btnLabel">Ouvir Mensagem</span>
-      </button>
+
     </main>
 
     <p class="date-display" id="dateDisplay" aria-label="Data de hoje"></p>
@@ -904,87 +787,10 @@
       });
     }
 
-    // ══════════════════════════════════════════════════════════════════
-    //  WEB SPEECH API
-    // ══════════════════════════════════════════════════════════════════
-    let isSpeaking = false;
-    let currentUtterance = null;
 
-    function speakVerse(text, ref) {
-      if (!('speechSynthesis' in window)) {
-        showToast('Áudio não suportado neste navegador.');
-        return;
-      }
 
-      // Se já está falando, para
-      if (isSpeaking) {
-        window.speechSynthesis.cancel();
-        setSpeakingState(false);
-        return;
-      }
 
-      // Monta texto completo para leitura
-      const fullText = `${text}. — ${ref}`;
 
-      const utter = new SpeechSynthesisUtterance(fullText);
-      utter.lang  = 'pt-BR';
-      utter.rate  = 0.9;   // ligeiramente mais lento para idosos
-      utter.pitch = 1.0;
-      utter.volume = 1.0;
-
-      // Tenta selecionar voz pt-BR
-      const voices = window.speechSynthesis.getVoices();
-      const ptBR   = voices.find(v => v.lang === 'pt-BR') ||
-                     voices.find(v => v.lang.startsWith('pt'));
-      if (ptBR) utter.voice = ptBR;
-
-      utter.onstart = () => setSpeakingState(true);
-      utter.onend   = () => setSpeakingState(false);
-      utter.onerror = () => { setSpeakingState(false); showToast('Erro ao reproduzir.'); };
-
-      currentUtterance = utter;
-      window.speechSynthesis.speak(utter);
-    }
-
-    function setSpeakingState(speaking) {
-      isSpeaking = speaking;
-      const btn   = document.getElementById('btnAudio');
-      const label = document.getElementById('btnLabel');
-      const icon  = document.getElementById('btnIcon');
-
-      if (speaking) {
-        btn.classList.add('playing');
-        btn.setAttribute('aria-label', 'Parar leitura');
-        label.textContent = 'Parar';
-        // Ícone mute / stop
-        icon.innerHTML = `
-          <rect x="2" y="2" width="20" height="20" rx="4" ry="4" fill="currentColor" opacity=".15"/>
-          <rect x="7" y="7" width="10" height="10" rx="2" ry="2" fill="currentColor"/>
-        `;
-      } else {
-        btn.classList.remove('playing');
-        btn.setAttribute('aria-label', 'Ouvir mensagem em voz alta');
-        label.textContent = 'Ouvir Mensagem';
-        // Ícone speaker original
-        icon.innerHTML = `
-          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
-          <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
-          <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
-        `;
-      }
-    }
-
-    // ══════════════════════════════════════════════════════════════════
-    //  TOAST
-    // ══════════════════════════════════════════════════════════════════
-    let toastTimer = null;
-    function showToast(msg, duration = 3000) {
-      const el = document.getElementById('toast');
-      el.textContent = msg;
-      el.classList.add('show');
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => el.classList.remove('show'), duration);
-    }
 
     // ══════════════════════════════════════════════════════════════════
     //  RENDER
@@ -1012,10 +818,7 @@
         card.classList.remove('feast-glow');
       }
 
-      // Evento do botão de áudio
-      document.getElementById('btnAudio').onclick = () => {
-        speakVerse(versiculo.verse, versiculo.ref);
-      };
+
     }
 
     // ══════════════════════════════════════════════════════════════════
@@ -1038,10 +841,7 @@
     for (let i = 0; i < 16; i++) setTimeout(spawnParticle, i * 450);
     setInterval(spawnParticle, 3200);
 
-    // Aguarda vozes carregarem (iOS / Android)
-    if (window.speechSynthesis) {
-      window.speechSynthesis.onvoiceschanged = () => {};
-    }
+
 
     // Inicializa
     render();
