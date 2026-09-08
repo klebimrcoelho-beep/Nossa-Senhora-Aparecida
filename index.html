@@ -1,41 +1,53 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#0f172a" />
+  <meta name="theme-color" content="#0a0f1e" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="description" content="Mensagem diária de Nossa Senhora — versículo católico do dia para sua fé e esperança." />
+  <meta name="description"
+    content="Mensagem diária de Nossa Senhora — versículo e oração católica do dia para sua fé e esperança." />
   <title>Mensagem de Nossa Senhora</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
 
   <style>
     /* ─────────────────────────────────────────
        RESET & TOKENS
     ───────────────────────────────────────── */
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
     :root {
-      --navy:         #0f172a;
-      --navy-mid:     #1e2a45;
-      --gold:         #d4af37;
-      --gold-light:   #f0d060;
-      --gold-dim:     rgba(212,175,55,0.20);
-      --gold-border:  rgba(212,175,55,0.35);
-      --glass-bg:     rgba(255,255,255,0.05);
-      --text-main:    #f1ece0;
-      --text-sub:     rgba(241,236,224,0.65);
-      --text-dim:     rgba(241,236,224,0.38);
-      --radius-card:  22px;
+      --navy: #0a0f1e;
+      --navy-mid: #111827;
+      --navy-card: rgba(15, 20, 40, 0.85);
+      --gold: #d4a843;
+      --gold-light: #f0cc70;
+      --gold-dim: rgba(212, 168, 67, 0.18);
+      --gold-border: rgba(212, 168, 67, 0.30);
+      --gold-glow: rgba(212, 168, 67, 0.08);
+      --glass-bg: rgba(255, 255, 255, 0.04);
+      --text-main: #f5efe0;
+      --text-sub: rgba(245, 239, 224, 0.65);
+      --text-dim: rgba(245, 239, 224, 0.35);
+      --prayer-bg: rgba(212, 168, 67, 0.06);
+      --prayer-border: rgba(212, 168, 67, 0.22);
+      --radius-card: 24px;
+      --radius-prayer: 16px;
     }
 
     html, body {
       height: 100%;
-      overflow: hidden;
     }
 
     body {
@@ -44,39 +56,63 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
+      justify-content: flex-start;
       min-height: 100vh;
       min-height: 100dvh;
-      padding: 1rem 1rem 4.5rem;
+      padding: 1.5rem 1rem 5rem;
       position: relative;
+      overflow-x: hidden;
+      overflow-y: auto;
     }
 
     /* ─────────────────────────────────────────
        BACKGROUND
     ───────────────────────────────────────── */
-    .bg-orb {
+    .bg-layer {
       position: fixed;
-      border-radius: 50%;
-      pointer-events: none;
+      inset: 0;
       z-index: 0;
-      filter: blur(70px);
-    }
-    .bg-orb-1 {
-      width: 420px; height: 420px;
-      top: -120px; left: 50%;
-      transform: translateX(-50%);
-      background: radial-gradient(circle, rgba(212,175,55,0.10) 0%, transparent 70%);
-      animation: pulse 9s ease-in-out infinite;
-    }
-    .bg-orb-2 {
-      width: 300px; height: 300px;
-      bottom: -80px; right: -60px;
-      background: radial-gradient(circle, rgba(30,42,69,0.8) 0%, transparent 70%);
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 80% 50% at 50% -10%, rgba(212, 168, 67, 0.07) 0%, transparent 60%),
+        radial-gradient(ellipse 60% 40% at 80% 90%, rgba(99, 60, 180, 0.05) 0%, transparent 50%),
+        linear-gradient(180deg, #0a0f1e 0%, #080c18 100%);
     }
 
-    @keyframes pulse {
-      0%,100% { transform: translateX(-50%) scale(1);    opacity: .7; }
-      50%      { transform: translateX(-50%) scale(1.18); opacity: 1; }
+    .bg-cross {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 500px;
+      height: 500px;
+      opacity: 0.018;
+      pointer-events: none;
+      z-index: 0;
+      background:
+        linear-gradient(to bottom, transparent 40%, var(--gold) 40%, var(--gold) 60%, transparent 60%),
+        linear-gradient(to right, transparent 40%, var(--gold) 40%, var(--gold) 60%, transparent 60%);
+    }
+
+    /* Stars */
+    .stars {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .star {
+      position: absolute;
+      border-radius: 50%;
+      background: var(--gold-light);
+      animation: twinkle linear infinite;
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0; transform: scale(0.5); }
+      50% { opacity: 0.6; transform: scale(1); }
     }
 
     /* ─────────────────────────────────────────
@@ -91,11 +127,12 @@
       opacity: 0;
       animation: floatUp linear infinite;
     }
+
     @keyframes floatUp {
-      0%   { transform: translateY(105vh) scale(0); opacity: 0; }
-      8%   { opacity: .35; }
-      92%  { opacity: .12; }
-      100% { transform: translateY(-8vh) scale(1);  opacity: 0; }
+      0% { transform: translateY(105vh) scale(0); opacity: 0; }
+      8% { opacity: .28; }
+      92% { opacity: .08; }
+      100% { transform: translateY(-8vh) scale(1); opacity: 0; }
     }
 
     /* ─────────────────────────────────────────
@@ -105,11 +142,12 @@
       position: relative;
       z-index: 1;
       width: 100%;
-      max-width: 430px;
+      max-width: 460px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 1.25rem;
+      gap: 1.5rem;
+      padding-top: 0.5rem;
     }
 
     /* ─────────────────────────────────────────
@@ -117,59 +155,85 @@
     ───────────────────────────────────────── */
     .site-header {
       text-align: center;
+      animation: fadeDown 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-14px); }
+      to { opacity: 1; transform: none; }
     }
 
     .site-header .eyebrow {
       font-family: 'Inter', sans-serif;
-      font-size: 0.6rem;
+      font-size: 0.58rem;
       font-weight: 600;
-      letter-spacing: 0.3em;
+      letter-spacing: 0.32em;
       text-transform: uppercase;
       color: var(--gold);
-      opacity: .85;
+      opacity: .9;
     }
 
     .site-header h1 {
-      font-family: 'Inter', system-ui, sans-serif;
-      font-size: 1.55rem;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.1rem;
       font-weight: 700;
       color: var(--text-main);
-      line-height: 1.25;
-      margin-top: 0.3rem;
-      letter-spacing: -0.01em;
+      line-height: 1.15;
+      margin-top: 0.35rem;
+      letter-spacing: 0.01em;
     }
 
-    .header-rule {
-      width: 52px;
-      height: 1.5px;
-      background: linear-gradient(90deg, transparent, var(--gold), transparent);
-      margin: 0.65rem auto 0;
-      border-radius: 2px;
+    .header-ornament {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.8rem;
+      margin-top: 0.7rem;
+    }
+
+    .header-ornament .line {
+      width: 40px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold));
+      opacity: .5;
+    }
+
+    .header-ornament .line:last-child {
+      background: linear-gradient(90deg, var(--gold), transparent);
+    }
+
+    .header-ornament .diamond {
+      width: 5px;
+      height: 5px;
+      background: var(--gold);
+      transform: rotate(45deg);
+      opacity: .8;
     }
 
     /* ─────────────────────────────────────────
-       CARD GLASSMORPHISM
+       CARD PRINCIPAL
     ───────────────────────────────────────── */
     .card {
       width: 100%;
-      background: var(--glass-bg);
+      background: var(--navy-card);
       border: 1px solid var(--gold-border);
       border-radius: var(--radius-card);
-      padding: 2rem 1.8rem 1.8rem;
-      backdrop-filter: blur(20px) saturate(150%);
-      -webkit-backdrop-filter: blur(20px) saturate(150%);
+      padding: 2rem 1.8rem 2rem;
+      backdrop-filter: blur(28px) saturate(160%);
+      -webkit-backdrop-filter: blur(28px) saturate(160%);
       box-shadow:
-        0 10px 40px rgba(0,0,0,0.5),
-        0 0 0 1px rgba(212,175,55,0.07) inset,
-        0 1px 0 rgba(212,175,55,0.18) inset;
+        0 20px 60px rgba(0, 0, 0, 0.6),
+        0 0 0 1px rgba(212, 168, 67, 0.06) inset,
+        0 1px 0 rgba(212, 168, 67, 0.22) inset,
+        0 0 80px var(--gold-glow);
       position: relative;
       overflow: hidden;
-      animation: cardReveal 0.8s cubic-bezier(0.22,1,0.36,1) both;
+      animation: cardReveal 0.9s cubic-bezier(0.22, 1, 0.36, 1) both 0.1s;
     }
 
     @keyframes cardReveal {
-      from { opacity: 0; transform: translateY(20px) scale(.97); }
-      to   { opacity: 1; transform: none; }
+      from { opacity: 0; transform: translateY(24px) scale(.97); }
+      to { opacity: 1; transform: none; }
     }
 
     .card::before {
@@ -178,7 +242,16 @@
       top: 0; left: 0; right: 0;
       height: 1px;
       background: linear-gradient(90deg, transparent, var(--gold-light), transparent);
-      opacity: .35;
+      opacity: .4;
+    }
+
+    .card::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: var(--radius-card);
+      background: radial-gradient(ellipse 70% 30% at 50% 0%, rgba(212,168,67,0.04) 0%, transparent 60%);
+      pointer-events: none;
     }
 
     /* ─── Ícone topo do card ─── */
@@ -186,68 +259,91 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      margin-bottom: 1.1rem;
+      margin-bottom: 1.25rem;
     }
+
     .card-icon-circle {
-      width: 48px;
-      height: 48px;
+      width: 54px;
+      height: 54px;
       border-radius: 50%;
       border: 1px solid var(--gold-border);
-      background: var(--gold-dim);
+      background: radial-gradient(circle, rgba(212,168,67,0.15) 0%, rgba(212,168,67,0.04) 100%);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.4rem;
-      transition: transform .3s ease;
+      font-size: 1.5rem;
+      transition: transform .3s ease, box-shadow .3s ease;
+      box-shadow: 0 0 20px rgba(212,168,67,0.1), 0 0 0 4px rgba(212,168,67,0.04);
     }
-    .card-icon-circle:hover { transform: scale(1.08); }
+
+    .card-icon-circle:hover {
+      transform: scale(1.08);
+      box-shadow: 0 0 30px rgba(212,168,67,0.2), 0 0 0 6px rgba(212,168,67,0.06);
+    }
 
     /* ─── Badge do dia ─── */
     .day-badge {
       text-align: center;
       margin-bottom: 1.5rem;
     }
+
     .day-number {
-      font-family: 'Inter', system-ui, sans-serif;
-      font-size: 3.2rem;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 3.5rem;
       font-weight: 700;
       color: var(--gold);
       line-height: 1;
-      letter-spacing: -0.03em;
+      letter-spacing: -0.02em;
+      text-shadow: 0 0 30px rgba(212,168,67,0.35);
     }
+
     .day-label {
-      font-size: 0.58rem;
+      font-size: 0.57rem;
       font-weight: 600;
-      letter-spacing: 0.24em;
+      letter-spacing: 0.26em;
       text-transform: uppercase;
       color: var(--text-sub);
-      margin-top: 0.25rem;
+      margin-top: 0.3rem;
     }
 
     /* ─── Divisor interno ─── */
     .card-divider {
-      width: 36px;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      margin: 0 auto 1.5rem;
+      width: 80%;
+    }
+
+    .card-divider .div-line {
+      flex: 1;
       height: 1px;
       background: linear-gradient(90deg, transparent, var(--gold-border), transparent);
-      margin: 0 auto 1.4rem;
+    }
+
+    .card-divider .div-cross {
+      font-size: 0.7rem;
+      color: var(--gold);
+      opacity: 0.6;
     }
 
     /* ─── Texto do versículo ─── */
     .verse-text {
-      font-family: 'Inter', system-ui, sans-serif;
-      font-size: 1.5rem;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.45rem;
       font-weight: 500;
-      font-style: normal;        /* sem itálico — legibilidade máxima para idosos */
+      font-style: italic;
       color: var(--text-main);
-      line-height: 1.7;
+      line-height: 1.75;
       text-align: center;
       margin-bottom: 1.5rem;
-      letter-spacing: 0em;
-      animation: fadeIn .6s ease both .15s;
+      letter-spacing: 0.01em;
+      animation: fadeIn .7s ease both .25s;
     }
+
     @keyframes fadeIn {
-      from { opacity:0; transform:translateY(6px); }
-      to   { opacity:1; transform:none; }
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: none; }
     }
 
     /* ─── Referência ─── */
@@ -257,28 +353,123 @@
       gap: .6rem;
       margin-bottom: 0;
     }
-    .ref-line { flex:1; height:1px; background: var(--gold-border); opacity:.5; }
+
+    .ref-line {
+      flex: 1;
+      height: 1px;
+      background: var(--gold-border);
+      opacity: .4;
+    }
+
     .verse-ref {
       font-family: 'Inter', sans-serif;
-      font-size: 0.65rem;
+      font-size: 0.62rem;
       font-weight: 600;
-      letter-spacing: 0.18em;
+      letter-spacing: 0.2em;
       text-transform: uppercase;
       color: var(--gold);
-      opacity: .8;
+      opacity: .85;
       white-space: nowrap;
     }
 
+    /* ─────────────────────────────────────────
+       CARD DE ORAÇÃO
+    ───────────────────────────────────────── */
+    .prayer-card {
+      width: 100%;
+      background: var(--prayer-bg);
+      border: 1px solid var(--prayer-border);
+      border-radius: var(--radius-prayer);
+      padding: 1.5rem 1.6rem;
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      position: relative;
+      overflow: hidden;
+      animation: cardReveal 0.9s cubic-bezier(0.22, 1, 0.36, 1) both 0.25s;
+    }
 
+    .prayer-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold-border), transparent);
+      opacity: .6;
+    }
+
+    .prayer-header {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      margin-bottom: 1rem;
+    }
+
+    .prayer-header .prayer-icon {
+      font-size: 1rem;
+      opacity: 0.8;
+    }
+
+    .prayer-header .prayer-title {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.6rem;
+      font-weight: 700;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gold);
+      opacity: .9;
+    }
+
+    .prayer-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.2rem;
+      font-weight: 400;
+      font-style: italic;
+      color: var(--text-sub);
+      line-height: 1.8;
+      text-align: center;
+      margin-bottom: 1.2rem;
+    }
+
+    .ave-maria-divider {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      margin-bottom: 1rem;
+    }
+
+    .ave-maria-divider .av-line {
+      flex: 1;
+      height: 1px;
+      background: var(--prayer-border);
+    }
+
+    .ave-maria-divider span {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.55rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+    }
+
+    .ave-maria-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.05rem;
+      font-weight: 400;
+      color: var(--text-dim);
+      line-height: 1.85;
+      text-align: center;
+      font-style: italic;
+    }
 
     /* ─────────────────────────────────────────
        DATA POR EXTENSO
     ───────────────────────────────────────── */
     .date-display {
       font-family: 'Inter', sans-serif;
-      font-size: 0.67rem;
+      font-size: 0.65rem;
       font-weight: 300;
-      letter-spacing: 0.12em;
+      letter-spacing: 0.14em;
       text-transform: uppercase;
       color: var(--text-dim);
       text-align: center;
@@ -289,56 +480,77 @@
     ───────────────────────────────────────── */
     footer {
       position: fixed;
-      bottom: 1rem;
-      left: 0; right: 0;
+      bottom: 0;
+      left: 0;
+      right: 0;
       text-align: center;
-      z-index: 1;
+      z-index: 10;
       pointer-events: none;
+      padding: 0.9rem 1rem;
+      background: linear-gradient(to top, rgba(10,15,30,0.95) 0%, transparent 100%);
     }
+
     footer p {
-      font-family: 'Inter', system-ui, sans-serif;
-      font-size: .78rem;
+      font-family: 'Inter', sans-serif;
+      font-size: .72rem;
       font-weight: 400;
-      font-style: normal;
       color: var(--text-dim);
-      letter-spacing: .08em;
+      letter-spacing: .1em;
     }
-
-
 
     /* ─────────────────────────────────────────
        FESTA ESPECIAL — DIA 285
     ───────────────────────────────────────── */
     .feast-glow {
-      border-color: rgba(212,175,55,0.65) !important;
+      border-color: rgba(212, 168, 67, 0.65) !important;
       box-shadow:
-        0 10px 40px rgba(0,0,0,0.5),
-        0 0 30px rgba(212,175,55,0.12),
-        0 0 0 1px rgba(212,175,55,0.15) inset,
-        0 1px 0 rgba(212,175,55,0.5) inset !important;
+        0 20px 60px rgba(0, 0, 0, 0.6),
+        0 0 50px rgba(212, 168, 67, 0.18),
+        0 0 0 1px rgba(212, 168, 67, 0.18) inset,
+        0 1px 0 rgba(212, 168, 67, 0.55) inset !important;
+    }
+
+    .feast-badge {
+      display: inline-block;
+      background: linear-gradient(135deg, rgba(212,168,67,0.2), rgba(212,168,67,0.08));
+      border: 1px solid rgba(212,168,67,0.4);
+      border-radius: 100px;
+      padding: 0.3rem 0.9rem;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.58rem;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      margin-bottom: 1.2rem;
+      text-align: center;
     }
 
     /* ─────────────────────────────────────────
        RESPONSIVO
     ───────────────────────────────────────── */
     @media (min-width: 480px) {
-      .card { padding: 2.4rem 2.2rem 2rem; }
+      .card { padding: 2.5rem 2.3rem 2.2rem; }
       .verse-text { font-size: 1.6rem; }
-      .site-header h1 { font-size: 1.75rem; }
+      .prayer-text { font-size: 1.3rem; }
+      .site-header h1 { font-size: 2.4rem; }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { animation: none !important; transition: none !important; }
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+      }
     }
   </style>
 </head>
+
 <body>
 
   <!-- Fundo decorativo -->
-  <div class="bg-orb bg-orb-1" aria-hidden="true"></div>
-  <div class="bg-orb bg-orb-2" aria-hidden="true"></div>
-
-
+  <div class="bg-layer" aria-hidden="true"></div>
+  <div class="bg-cross" aria-hidden="true"></div>
+  <div class="stars" id="starsContainer" aria-hidden="true"></div>
 
   <!-- Conteúdo principal -->
   <div class="wrapper">
@@ -346,7 +558,11 @@
     <header class="site-header">
       <p class="eyebrow">Palavra do Dia</p>
       <h1>Mensagem de<br>Nossa Senhora</h1>
-      <div class="header-rule" aria-hidden="true"></div>
+      <div class="header-ornament" aria-hidden="true">
+        <div class="line"></div>
+        <div class="diamond"></div>
+        <div class="line"></div>
+      </div>
     </header>
 
     <main class="card" id="mainCard" role="main">
@@ -354,409 +570,443 @@
         <div class="card-icon-circle" id="cardIcon">✝</div>
       </div>
 
+      <div id="feastBadge" style="display:none; text-align:center;">
+        <div class="feast-badge">🙏 Padroeira do Brasil</div>
+      </div>
+
       <div class="day-badge">
         <div class="day-number" id="dayNumber" aria-label="Dia do ano">—</div>
         <div class="day-label">dia do ano</div>
       </div>
 
-      <div class="card-divider" aria-hidden="true"></div>
+      <div class="card-divider" aria-hidden="true">
+        <div class="div-line"></div>
+        <div class="div-cross">✦</div>
+        <div class="div-line"></div>
+      </div>
 
       <p class="verse-text" id="verseText" lang="pt-BR">
         Carregando a mensagem do dia...
       </p>
 
-      <div class="verse-ref-row" aria-hidden="true">
+      <div class="verse-ref-row" aria-hidden="false">
         <span class="ref-line"></span>
         <span class="verse-ref" id="verseRef">...</span>
         <span class="ref-line"></span>
       </div>
 
-
     </main>
+
+    <!-- Card de Oração -->
+    <section class="prayer-card" aria-label="Oração do dia">
+      <div class="prayer-header">
+        <span class="prayer-icon">🕊️</span>
+        <span class="prayer-title">Oração do Dia</span>
+      </div>
+
+      <p class="prayer-text" id="prayerText" lang="pt-BR">
+        Carregando a oração...
+      </p>
+
+      <div class="ave-maria-divider" aria-hidden="true">
+        <div class="av-line"></div>
+        <span>Ave Maria</span>
+        <div class="av-line"></div>
+      </div>
+
+      <p class="ave-maria-text">
+        Ave Maria, cheia de graça, o Senhor é convosco;<br>
+        bendita sois vós entre as mulheres<br>
+        e bendito é o fruto do vosso ventre, Jesus.<br>
+        Santa Maria, Mãe de Deus,<br>
+        rogai por nós, pecadores,<br>
+        agora e na hora da nossa morte. Amém.
+      </p>
+    </section>
 
     <p class="date-display" id="dateDisplay" aria-label="Data de hoje"></p>
 
   </div>
 
   <footer>
-    <p>Aproximou, leu, sentiu.</p>
+    <p>Aproximou, leu, sentiu. ✝</p>
   </footer>
 
   <script>
     // ══════════════════════════════════════════════════════════════════
-    //  BASE DE DADOS — 365 Versículos Católicos em Português Brasileiro
+    //  BASE DE DADOS — 365 Versículos + Orações (Verificados)
     // ══════════════════════════════════════════════════════════════════
     const versiculos = [
-      { day: 1,   verse: "No princípio era o Verbo, e o Verbo estava com Deus, e o Verbo era Deus. Nele estava a vida, e a vida era a luz dos homens.", ref: "João 1,1.4" },
-      { day: 2,   verse: "O Senhor é o meu pastor; nada me faltará. Deitar-me faz em verdes prados; guia-me mansamente a águas tranquilas.", ref: "Salmo 23,1-2" },
-      { day: 3,   verse: "Confia no Senhor de todo o teu coração e não te estribes no teu próprio entendimento. Reconhece-o em todos os teus caminhos, e ele endireitará as tuas veredas.", ref: "Provérbios 3,5-6" },
-      { day: 4,   verse: "Pedi e dar-se-vos-á; buscai e achareis; batei e abrir-se-vos-á. Porque todo aquele que pede recebe, e o que busca acha.", ref: "Mateus 7,7-8" },
-      { day: 5,   verse: "Sede fortes e corajosos! Não temais nem vos assusteis, porque o Senhor, vosso Deus, vai com vós; não vos deixará, nem vos abandonará.", ref: "Deuteronômio 31,6" },
-      { day: 6,   verse: "Bem-aventurados os pobres de espírito, porque deles é o reino dos céus. Bem-aventurados os que choram, porque eles serão consolados.", ref: "Mateus 5,3-4" },
-      { day: 7,   verse: "Tudo posso naquele que me fortalece.", ref: "Filipenses 4,13" },
-      { day: 8,   verse: "Porque Deus amou o mundo de tal maneira que deu o seu Filho unigênito, para que todo aquele que nele crê não pereça, mas tenha a vida eterna.", ref: "João 3,16" },
-      { day: 9,   verse: "O Senhor é a minha luz e a minha salvação; a quem temerei? O Senhor é a força da minha vida; de quem me recearei?", ref: "Salmo 27,1" },
-      { day: 10,  verse: "Não andeis ansiosos por coisa alguma; antes, em tudo apresentai as vossas petições a Deus em oração e súplica, com ação de graças.", ref: "Filipenses 4,6" },
-      { day: 11,  verse: "Vinde a mim, todos os que estais cansados e oprimidos, e eu vos aliviarei. Tomai sobre vós o meu jugo e aprendei de mim.", ref: "Mateus 11,28-29" },
-      { day: 12,  verse: "A paz de Deus, que excede todo o entendimento, guardará os vossos corações e os vossos pensamentos em Cristo Jesus.", ref: "Filipenses 4,7" },
-      { day: 13,  verse: "Eu sou a ressurreição e a vida; quem crê em mim, ainda que esteja morto, viverá.", ref: "João 11,25" },
-      { day: 14,  verse: "Acende uma lâmpada para os meus pés a tua palavra, e uma luz para o meu caminho.", ref: "Salmo 119,105" },
-      { day: 15,  verse: "Aguardai o Senhor; sede forte e corajoso o vosso coração. Aguardai, pois, o Senhor.", ref: "Salmo 27,14" },
-      { day: 16,  verse: "Mas os que esperam no Senhor renovarão as suas forças; subirão com asas como águias; correrão e não se cansarão; caminharão e não se fatigarão.", ref: "Isaías 40,31" },
-      { day: 17,  verse: "Porque eu, o Senhor teu Deus, te seguro pela tua mão direita; e te digo: Não temas; eu te ajudo.", ref: "Isaías 41,13" },
-      { day: 18,  verse: "O Senhor te guardará de todo mal; guardará a tua alma. O Senhor guardará a tua saída e a tua entrada, desde agora e para sempre.", ref: "Salmo 121,7-8" },
-      { day: 19,  verse: "Buscai primeiro o reino de Deus e a sua justiça, e todas estas coisas vos serão acrescentadas.", ref: "Mateus 6,33" },
-      { day: 20,  verse: "Alegrai-vos sempre no Senhor. Outra vez digo: alegrai-vos!", ref: "Filipenses 4,4" },
-      { day: 21,  verse: "Não se turbe o vosso coração. Credes em Deus; crede também em mim.", ref: "João 14,1" },
-      { day: 22,  verse: "Eu sou a videira, vós sois os ramos. Quem fica em mim e eu nele, esse dá muito fruto.", ref: "João 15,5" },
-      { day: 23,  verse: "Amai-vos uns aos outros, como eu vos amei. Ninguém tem amor maior do que este: de dar a própria vida por seus amigos.", ref: "João 15,12-13" },
-      { day: 24,  verse: "O amor é paciente; o amor é benigno; o amor não é invejoso; o amor não se vangloria, não se ensoberbece.", ref: "1 Coríntios 13,4" },
-      { day: 25,  verse: "Agora, pois, permanecem a fé, a esperança e o amor — estes três. O maior deles, porém, é o amor.", ref: "1 Coríntios 13,13" },
-      { day: 26,  verse: "Não tenhas medo, porque eu sou contigo; não te assombres, porque eu sou o teu Deus; eu te fortaleço, e te ajudo.", ref: "Isaías 41,10" },
-      { day: 27,  verse: "Porque os meus pensamentos não são os vossos pensamentos, nem os vossos caminhos os meus caminhos, diz o Senhor.", ref: "Isaías 55,8" },
-      { day: 28,  verse: "Assim como a chuva e a neve descem dos céus, assim será a minha palavra que sair da minha boca; não voltará para mim em vão.", ref: "Isaías 55,10-11" },
-      { day: 29,  verse: "Bento o homem que confia no Senhor, e cuja esperança é o Senhor. Porque será como a árvore plantada junto às águas.", ref: "Jeremias 17,7-8" },
-      { day: 30,  verse: "Porque eu sei os pensamentos que tenho a vosso respeito, diz o Senhor; pensamentos de paz e não de mal, para vos dar um futuro e uma esperança.", ref: "Jeremias 29,11" },
-      { day: 31,  verse: "Clama a mim, e eu te responderei, e te anunciarei grandes e firmes coisas, que não sabes.", ref: "Jeremias 33,3" },
-      { day: 32,  verse: "O Senhor é bom para os que esperam por ele, para a alma que o busca. Bom é aguardar em silêncio a salvação do Senhor.", ref: "Lamentações 3,25-26" },
-      { day: 33,  verse: "Cria em mim, ó Deus, um coração puro, e renova em mim um espírito resoluto.", ref: "Salmo 51,12" },
-      { day: 34,  verse: "Deus é o nosso refúgio e fortaleza, socorro bem presente na angústia. Portanto, não temeremos.", ref: "Salmo 46,1-2" },
-      { day: 35,  verse: "Esperai no Senhor e sede corajosos; que o vosso coração se fortifique! Esperai, pois, no Senhor.", ref: "Salmo 31,24" },
-      { day: 36,  verse: "O Senhor está perto dos que têm o coração quebrantado, e salva os de espírito abatido.", ref: "Salmo 34,18" },
-      { day: 37,  verse: "Entrega o teu caminho ao Senhor; confia nele, e ele tudo fará. Ele fará sobressair a tua justiça como a luz.", ref: "Salmo 37,5-6" },
-      { day: 38,  verse: "Louvarei o Senhor em todo o tempo; o seu louvor estará sempre na minha boca.", ref: "Salmo 34,1" },
-      { day: 39,  verse: "Experimentai e vede que o Senhor é bom. Bem-aventurado o homem que nele se refugia!", ref: "Salmo 34,8" },
-      { day: 40,  verse: "Muitas são as aflições do justo, mas o Senhor o livra de todas elas.", ref: "Salmo 34,19" },
-      { day: 41,  verse: "A misericórdia do Senhor dura desde a eternidade até a eternidade sobre aqueles que o temem.", ref: "Salmo 103,17" },
-      { day: 42,  verse: "Abençoa o Senhor, ó minha alma, e não te esqueças de nenhum de seus benefícios.", ref: "Salmo 103,2" },
-      { day: 43,  verse: "Ele sara os que têm o coração quebrantado e lhes cura as feridas.", ref: "Salmo 147,3" },
-      { day: 44,  verse: "Se eu subir ao céu, tu lá estás; se eu fizer a minha cama no além, lá estás também.", ref: "Salmo 139,8" },
-      { day: 45,  verse: "Tu me formaste as entranhas, tu me teceste no ventre de minha mãe. Graças te dou, visto que por modo assombroso e maravilhoso me formaste.", ref: "Salmo 139,13-14" },
-      { day: 46,  verse: "Porque o Senhor, vosso Deus, é Deus misericordioso; não vos abandonará, nem vos destruirá.", ref: "Deuteronômio 4,31" },
-      { day: 47,  verse: "Honra ao Senhor com os teus bens e com as primícias de todos os teus frutos; e os teus celeiros se encherão com abundância.", ref: "Provérbios 3,9-10" },
-      { day: 48,  verse: "O coração do homem traça o seu caminho, mas o Senhor lhe dirige os passos.", ref: "Provérbios 16,9" },
-      { day: 49,  verse: "A esperança diferida enferma o coração; mas o desejo cumprido é árvore de vida.", ref: "Provérbios 13,12" },
-      { day: 50,  verse: "Feliz o homem que acha a sabedoria e o homem que adquire o entendimento; porque é melhor do que a prata e dá mais proveito do que o ouro.", ref: "Provérbios 3,13-14" },
-      { day: 51,  verse: "Pois a minha misericórdia é grande até aos céus, e a minha fidelidade até às nuvens.", ref: "Salmo 57,10" },
-      { day: 52,  verse: "Louvai ao Senhor, porque ele é bom, porque a sua misericórdia dura para sempre.", ref: "Salmo 136,1" },
-      { day: 53,  verse: "Este é o dia que o Senhor fez; alegremo-nos e nos regozijemos nele.", ref: "Salmo 118,24" },
-      { day: 54,  verse: "Bendito seja o Senhor, que dia após dia nos sobrecarrega com benefícios — o Deus que é a nossa salvação.", ref: "Salmo 68,19" },
-      { day: 55,  verse: "Deleita-te no Senhor, e ele te concederá os desejos do teu coração.", ref: "Salmo 37,4" },
-      { day: 56,  verse: "Aguarda quieto a Deus só, ó minha alma, porque dele vem a minha esperança.", ref: "Salmo 62,5" },
-      { day: 57,  verse: "Lança sobre o Senhor o teu fardo, e ele te susterá; jamais permitirá que o justo seja abalado.", ref: "Salmo 55,22" },
-      { day: 58,  verse: "Os que confiam no Senhor são como o monte Sião, que não se abala, mas permanece para sempre.", ref: "Salmo 125,1" },
-      { day: 59,  verse: "Quando atravessares as águas, eu estarei contigo; quando passares pelos rios, eles não te submergirão.", ref: "Isaías 43,2" },
-      { day: 60,  verse: "Não te lembres das coisas passadas, nem consideres as antigas. Eis que faço nova coisa; ela está despontando.", ref: "Isaías 43,18-19" },
-      { day: 61,  verse: "Eu te redimi, chamei-te pelo teu nome; tu és meu.", ref: "Isaías 43,1" },
-      { day: 62,  verse: "O Senhor edificará a tua casa; em vão trabalha quem a edifica. O Senhor guardará a cidade; em vão vigia quem a guarda.", ref: "Salmo 127,1" },
-      { day: 63,  verse: "Bem-aventurado o homem que teme ao Senhor; que acha grande prazer nos seus mandamentos.", ref: "Salmo 112,1" },
-      { day: 64,  verse: "Glorifica o Senhor, ó Jerusalém! Louva o teu Deus, ó Sião!", ref: "Salmo 147,12" },
-      { day: 65,  verse: "O Senhor é minha força e meu escudo; nele o meu coração confia, e sou socorrido.", ref: "Salmo 28,7" },
-      { day: 66,  verse: "Eis que gravo-te nas palmas das minhas mãos; os teus muros estão continuamente perante mim.", ref: "Isaías 49,16" },
-      { day: 67,  verse: "Poderia uma mulher esquecer-se do filho que ainda mama? Mas, ainda que ela se esquecesse, eu não me esqueceria de ti.", ref: "Isaías 49,15" },
-      { day: 68,  verse: "O Senhor teu Deus está no meio de ti, guerreiro poderoso que salva; alegrar-se-á por ti com alegria; renovar-te-á no seu amor.", ref: "Sofonias 3,17" },
-      { day: 69,  verse: "Se Deus é por nós, quem será contra nós?", ref: "Romanos 8,31" },
-      { day: 70,  verse: "Nada nos poderá separar do amor de Deus, que está em Cristo Jesus, nosso Senhor.", ref: "Romanos 8,39" },
-      { day: 71,  verse: "E sabemos que todas as coisas contribuem juntamente para o bem daqueles que amam a Deus.", ref: "Romanos 8,28" },
-      { day: 72,  verse: "Não vos conformeis com este século, mas transformai-vos pela renovação da vossa mente.", ref: "Romanos 12,2" },
-      { day: 73,  verse: "Sede solícitos em não faltar com amor fraternal; precedei-vos uns aos outros na honra.", ref: "Romanos 12,10" },
-      { day: 74,  verse: "A graça do Senhor Jesus Cristo, e o amor de Deus, e a comunhão do Espírito Santo sejam com todos vós.", ref: "2 Coríntios 13,13" },
-      { day: 75,  verse: "Em Cristo habitam corporalmente toda a plenitude da divindade.", ref: "Colossenses 2,9" },
-      { day: 76,  verse: "Que a paz de Deus reine nos vossos corações, para a qual também fostes chamados em um só corpo; e sede agradecidos.", ref: "Colossenses 3,15" },
-      { day: 77,  verse: "Tudo quanto fizerdes, fazei-o de todo o coração, como ao Senhor, e não aos homens.", ref: "Colossenses 3,23" },
-      { day: 78,  verse: "Sede sóbrios e vigilantes. O diabo, vosso adversário, anda em derredor, como leão que ruge, procurando alguém para devorar.", ref: "1 Pedro 5,8" },
-      { day: 79,  verse: "Lançando sobre ele toda a vossa ansiedade, porque ele tem cuidado de vós.", ref: "1 Pedro 5,7" },
-      { day: 80,  verse: "Mas vós sois a geração eleita, o sacerdócio real, a nação santa, o povo adquirido por Deus.", ref: "1 Pedro 2,9" },
-      { day: 81,  verse: "Cristo também padeceu pelos pecados uma vez, o justo pelos injustos, para nos apresentar a Deus.", ref: "1 Pedro 3,18" },
-      { day: 82,  verse: "O amor de Deus foi derramado em nossos corações pelo Espírito Santo que nos foi dado.", ref: "Romanos 5,5" },
-      { day: 83,  verse: "Quando orardes, dizei: Pai nosso, que estás nos céus, santificado seja o teu nome; venha o teu reino.", ref: "Lucas 11,2" },
-      { day: 84,  verse: "Pois o Senhor, vosso Deus, combate por vós.", ref: "Josué 23,10" },
-      { day: 85,  verse: "Não apagueis o Espírito. Examinai tudo. Retende o bem. Abstende-vos de toda aparência do mal.", ref: "1 Tessalonicenses 5,19-22" },
-      { day: 86,  verse: "Que o próprio Deus de paz vos santifique em tudo; e o vosso espírito, alma e corpo sejam conservados irrepreensíveis.", ref: "1 Tessalonicenses 5,23" },
-      { day: 87,  verse: "Deus não nos deu espírito de covardia, mas de poder, de amor e de moderação.", ref: "2 Timóteo 1,7" },
-      { day: 88,  verse: "Permanece firme na graça que há em Cristo Jesus.", ref: "2 Timóteo 2,1" },
-      { day: 89,  verse: "Suportamos tudo por amor dos eleitos, para que também eles alcancem a salvação que há em Cristo Jesus.", ref: "2 Timóteo 2,10" },
-      { day: 90,  verse: "Toda Escritura é divinamente inspirada e proveitosa para ensinar, para repreender, para corrigir, para instruir em justiça.", ref: "2 Timóteo 3,16" },
-      { day: 91,  verse: "Eis que estou à porta e bato; se alguém ouvir a minha voz e abrir a porta, entrarei e cearei com ele, e ele comigo.", ref: "Apocalipse 3,20" },
-      { day: 92,  verse: "Ao que vencer, dar-lhe-ei que se assente comigo no meu trono, como eu venci.", ref: "Apocalipse 3,21" },
-      { day: 93,  verse: "Vi uma grande multidão que ninguém podia contar, de todas as nações e tribos e povos e línguas, em pé diante do trono.", ref: "Apocalipse 7,9" },
-      { day: 94,  verse: "Deus limpará deles toda a lágrima, e não haverá mais morte, nem pranto, nem grito, nem dor.", ref: "Apocalipse 21,4" },
-      { day: 95,  verse: "Aquele que dá testemunho destas coisas diz: Certamente venho sem demora. Amém. Vem, Senhor Jesus.", ref: "Apocalipse 22,20" },
-      { day: 96,  verse: "Espera pelo Senhor; sê forte, e ele fortalecerá o teu coração; espera, pois, pelo Senhor.", ref: "Salmo 27,14" },
-      { day: 97,  verse: "Pois tu, Senhor, és bom e perdoador, e grande em misericórdia para com todos os que te invocam.", ref: "Salmo 86,5" },
-      { day: 98,  verse: "A misericórdia do Senhor é desde a eternidade até a eternidade sobre os que o temem.", ref: "Salmo 103,17" },
-      { day: 99,  verse: "Como um pai se compadece dos filhos, assim o Senhor se compadece dos que o temem.", ref: "Salmo 103,13" },
-      { day: 100, verse: "O teu amor, Senhor, chega aos céus; a tua fidelidade, até às nuvens. A tua justiça é como as montanhas de Deus.", ref: "Salmo 36,5-6" },
-      { day: 101, verse: "Tu, Senhor, és a minha esperança, a minha confiança desde a minha juventude.", ref: "Salmo 71,5" },
-      { day: 102, verse: "Envias o teu Espírito, e eles são criados; assim renovas a face da terra.", ref: "Salmo 104,30" },
-      { day: 103, verse: "Que eu ouça de manhã a tua graça, pois confio em ti; mostra-me o caminho que devo seguir.", ref: "Salmo 143,8" },
-      { day: 104, verse: "Ensina-me a fazer a tua vontade, pois és o meu Deus; o teu bom Espírito me conduza à terra plana.", ref: "Salmo 143,10" },
-      { day: 105, verse: "O Senhor é fiel em todas as suas palavras e bondoso em todas as suas obras.", ref: "Salmo 145,13" },
-      { day: 106, verse: "Perto está o Senhor de todos os que o invocam, de todos os que o invocam com sinceridade.", ref: "Salmo 145,18" },
-      { day: 107, verse: "O Senhor sustenta todos os que caem e levanta todos os curvados.", ref: "Salmo 145,14" },
-      { day: 108, verse: "Os olhos do Senhor estão sobre os justos, e os seus ouvidos atentos ao seu clamor.", ref: "Salmo 34,15" },
-      { day: 109, verse: "Em que dia eu tiver medo, confiarei em ti. Em Deus — cujas promessas louvarei — confiei; não temerei.", ref: "Salmo 56,3-4" },
-      { day: 110, verse: "Porque és tu que acendes a minha lâmpada; o Senhor, meu Deus, ilumina a minha escuridão.", ref: "Salmo 18,28" },
-      { day: 111, verse: "Com ele está a sabedoria e a força; ele tem o conselho e o entendimento.", ref: "Jó 12,13" },
-      { day: 112, verse: "Eu sei que o meu Redentor vive, e que por último ele se levantará sobre o pó.", ref: "Jó 19,25" },
-      { day: 113, verse: "Eu sou o caminho, a verdade e a vida; ninguém vem ao Pai senão por mim.", ref: "João 14,6" },
-      { day: 114, verse: "Eu sou a luz do mundo; quem me segue não andará em trevas, mas terá a luz da vida.", ref: "João 8,12" },
-      { day: 115, verse: "Eu sou o pão da vida; o que vem a mim nunca terá fome, e o que crê em mim nunca terá sede.", ref: "João 6,35" },
-      { day: 116, verse: "Eu sou o bom pastor. O bom pastor dá a sua vida pelas ovelhas.", ref: "João 10,11" },
-      { day: 117, verse: "As minhas ovelhas ouvem a minha voz, eu as conheço, e elas me seguem.", ref: "João 10,27" },
-      { day: 118, verse: "Eu vim para que tenham vida e a tenham em abundância.", ref: "João 10,10" },
-      { day: 119, verse: "Faze resplandecer a tua face sobre o teu servo; salva-me pela tua graça.", ref: "Salmo 31,16" },
-      { day: 120, verse: "Cantai ao Senhor um cântico novo, cantai ao Senhor toda a terra!", ref: "Salmo 96,1" },
-      { day: 121, verse: "Servi ao Senhor com alegria; entrai na sua presença com júbilo.", ref: "Salmo 100,2" },
-      { day: 122, verse: "Sabei que o Senhor é Deus. Foi ele que nos fez, e somos seus; somos o seu povo e ovelhas do seu pasto.", ref: "Salmo 100,3" },
-      { day: 123, verse: "Entrai pelos seus portões com ações de graças, e pelos seus átrios com louvor; louvai-o, bendizei o seu nome.", ref: "Salmo 100,4" },
-      { day: 124, verse: "O Senhor é bom e a sua misericórdia dura para sempre; a sua fidelidade permanece de geração em geração.", ref: "Salmo 100,5" },
-      { day: 125, verse: "A palavra do Senhor é reta, e toda a sua obra feita com fidelidade.", ref: "Salmo 33,4" },
-      { day: 126, verse: "Bem-aventurada a nação cujo Deus é o Senhor, o povo que ele escolheu para herança sua.", ref: "Salmo 33,12" },
-      { day: 127, verse: "Eis que o olho do Senhor está sobre os que o temem, sobre os que esperam na sua graça.", ref: "Salmo 33,18" },
-      { day: 128, verse: "A nossa alma espera no Senhor; ele é o nosso socorro e o nosso escudo.", ref: "Salmo 33,20" },
-      { day: 129, verse: "Seja a tua misericórdia, Senhor, sobre nós, como esperamos em ti.", ref: "Salmo 33,22" },
-      { day: 130, verse: "Do profundo te clamo, Senhor. Senhor, ouve a minha voz; atentos sejam os teus ouvidos.", ref: "Salmo 130,1-2" },
-      { day: 131, verse: "Espera em Deus, ó minha alma, pois ainda o louvarei, pois ele é a salvação do meu semblante, meu Deus.", ref: "Salmo 43,5" },
-      { day: 132, verse: "Como o cervo suspira pelas correntes das águas, assim a minha alma suspira por ti, ó Deus.", ref: "Salmo 42,1" },
-      { day: 133, verse: "Por que te abates, ó minha alma? Por que te perturbas dentro de mim? Espera em Deus, pois ainda o louvarei.", ref: "Salmo 42,11" },
-      { day: 134, verse: "A minha carne e o meu coração desfalecerão; mas Deus é a força do meu coração e a minha porção para sempre.", ref: "Salmo 73,26" },
-      { day: 135, verse: "Quanto a mim, é bom para mim chegar perto de Deus; pus a minha confiança no Senhor Deus.", ref: "Salmo 73,28" },
-      { day: 136, verse: "Habitarei na casa do Senhor para todo o sempre.", ref: "Salmo 23,6" },
-      { day: 137, verse: "Ainda que eu ande pelo vale da sombra da morte, não temerei mal nenhum, porque tu estás comigo.", ref: "Salmo 23,4" },
-      { day: 138, verse: "O Senhor é o meu pastor; nada me faltará. Deitar-me faz em verdes prados, guia-me mansamente a águas tranquilas.", ref: "Salmo 23,1-2" },
-      { day: 139, verse: "A bondade e a misericórdia certamente me seguirão todos os dias da minha vida.", ref: "Salmo 23,6" },
-      { day: 140, verse: "Tu preparas uma mesa perante mim na presença dos meus adversários; unges a minha cabeça com óleo; o meu cálice transborda.", ref: "Salmo 23,5" },
-      { day: 141, verse: "Levantarei os meus olhos para os montes; de onde me virá o socorro? O meu socorro vem do Senhor.", ref: "Salmo 121,1-2" },
-      { day: 142, verse: "O Senhor não deixará vacilar o teu pé; aquele que te guarda não dormitará.", ref: "Salmo 121,3" },
-      { day: 143, verse: "O Senhor te guardará de todo mal; guardará a tua alma.", ref: "Salmo 121,7" },
-      { day: 144, verse: "Se não fosse o Senhor, que estava do nosso lado, quando os homens se levantaram contra nós, então eles nos teriam engolido vivos.", ref: "Salmo 124,2-3" },
-      { day: 145, verse: "O nosso socorro está no nome do Senhor, que fez o céu e a terra.", ref: "Salmo 124,8" },
-      { day: 146, verse: "Regozijai-vos no Senhor sempre; e outra vez digo, regozijai-vos!", ref: "Filipenses 4,4" },
-      { day: 147, verse: "Deus é amor, e quem permanece no amor permanece em Deus, e Deus nele.", ref: "1 João 4,16" },
-      { day: 148, verse: "Amados, amemo-nos uns aos outros, porque o amor é de Deus. Todo aquele que ama é nascido de Deus e conhece a Deus.", ref: "1 João 4,7" },
-      { day: 149, verse: "Nisto está o amor: não que nós tenhamos amado a Deus, mas que ele nos amou e enviou o seu Filho.", ref: "1 João 4,10" },
-      { day: 150, verse: "Não há medo no amor, mas o perfeito amor lança fora o medo.", ref: "1 João 4,18" },
-      { day: 151, verse: "Tudo o que é nascido de Deus vence o mundo; e esta é a vitória que vence o mundo: a nossa fé.", ref: "1 João 5,4" },
-      { day: 152, verse: "Esta é a confiança que temos nele: que se pedirmos alguma coisa segundo a sua vontade, ele nos ouve.", ref: "1 João 5,14" },
-      { day: 153, verse: "A graça e a paz de Deus Pai e de Jesus Cristo, seu Filho, sejam convosco, em verdade e amor.", ref: "2 João 1,3" },
-      { day: 154, verse: "Amado, rogo que sejas próspero em tudo e que tenhas saúde, assim como prospera a tua alma.", ref: "3 João 1,2" },
-      { day: 155, verse: "Àquele que é poderoso para guardar-vos sem queda e apresentar-vos irrepreensíveis perante a sua glória com grande alegria.", ref: "Judas 1,24" },
-      { day: 156, verse: "Sede misericordiosos, como também vosso Pai é misericordioso.", ref: "Lucas 6,36" },
-      { day: 157, verse: "Dai e ser-vos-á dado; boa medida, recalcada e transbordante vos darão no vosso regaço.", ref: "Lucas 6,38" },
-      { day: 158, verse: "Bem-aventurados os misericordiosos, porque eles alcançarão misericórdia.", ref: "Mateus 5,7" },
-      { day: 159, verse: "Bem-aventurados os pacificadores, porque serão chamados filhos de Deus.", ref: "Mateus 5,9" },
-      { day: 160, verse: "Bem-aventurados os puros de coração, porque eles verão a Deus.", ref: "Mateus 5,8" },
-      { day: 161, verse: "Vós sois a luz do mundo. Uma cidade edificada sobre um monte não se pode esconder.", ref: "Mateus 5,14" },
-      { day: 162, verse: "Assim resplandeça a vossa luz diante dos homens, para que vejam as vossas boas obras e glorifiquem o vosso Pai que está nos céus.", ref: "Mateus 5,16" },
-      { day: 163, verse: "Vós sois o sal da terra; ora, se o sal for insípido, com que se há de salgar?", ref: "Mateus 5,13" },
-      { day: 164, verse: "Portanto, não vos preocupeis com o dia de amanhã, pois o dia de amanhã terá seus próprios problemas.", ref: "Mateus 6,34" },
-      { day: 165, verse: "Não julgueis, para que não sejais julgados.", ref: "Mateus 7,1" },
-      { day: 166, verse: "Tudo o que quereis que os homens vos façam, fazei-o também a eles; porque esta é a lei e os profetas.", ref: "Mateus 7,12" },
-      { day: 167, verse: "O que permanece em mim e eu nele, esse dá muito fruto; porque sem mim nada podeis fazer.", ref: "João 15,5" },
-      { day: 168, verse: "A vossa alegria ficará completa. Pedi e recebereis.", ref: "João 16,24" },
-      { day: 169, verse: "No mundo tendes tribulações; mas tende bom ânimo; eu venci o mundo.", ref: "João 16,33" },
-      { day: 170, verse: "Pai, quero que os que me deste estejam também comigo onde eu estou.", ref: "João 17,24" },
-      { day: 171, verse: "Recebereis poder, ao descer sobre vós o Espírito Santo.", ref: "Atos 1,8" },
-      { day: 172, verse: "Em tudo isto é para o louvor da glória de Deus, que nos abençoou com toda sorte de bênçãos espirituais.", ref: "Efésios 1,3" },
-      { day: 173, verse: "Porque pela graça sois salvos, mediante a fé; e isso não vem de vós, é dom de Deus.", ref: "Efésios 2,8" },
-      { day: 174, verse: "Somos feitura sua, criados em Cristo Jesus para as boas obras.", ref: "Efésios 2,10" },
-      { day: 175, verse: "Que o amor de Cristo, que excede todo o conhecimento, vos seja dado a conhecer.", ref: "Efésios 3,19" },
-      { day: 176, verse: "Podemos fazer muito mais do que tudo o que pedimos ou pensamos, segundo o poder que opera em nós.", ref: "Efésios 3,20" },
-      { day: 177, verse: "Andai em amor, como também Cristo nos amou e se entregou a si mesmo por nós.", ref: "Efésios 5,2" },
-      { day: 178, verse: "Tomai toda a armadura de Deus, para que possais resistir no dia mau.", ref: "Efésios 6,13" },
-      { day: 179, verse: "Acima de tudo, tomai o escudo da fé, com o qual podereis apagar todos os dardos inflamados do maligno.", ref: "Efésios 6,16" },
-      { day: 180, verse: "Tomai o capacete da salvação, e a espada do Espírito, que é a palavra de Deus.", ref: "Efésios 6,17" },
-      { day: 181, verse: "O fruto do Espírito é amor, alegria, paz, paciência, benignidade, bondade, fidelidade, mansidão, domínio próprio.", ref: "Gálatas 5,22-23" },
-      { day: 182, verse: "Levai os fardos uns dos outros e assim cumprireis a lei de Cristo.", ref: "Gálatas 6,2" },
-      { day: 183, verse: "Não nos cansemos de fazer o bem, pois, se não desanimarmos, ceifaremos no tempo próprio.", ref: "Gálatas 6,9" },
-      { day: 184, verse: "Já não sou eu que vivo, mas Cristo vive em mim.", ref: "Gálatas 2,20" },
-      { day: 185, verse: "Cristo nos libertou para sermos livres. Permanecei, pois, firmes.", ref: "Gálatas 5,1" },
-      { day: 186, verse: "É o Espírito quem nos dá o testemunho, porque o Espírito é a verdade.", ref: "1 João 5,6" },
-      { day: 187, verse: "O Senhor é fiel; ele os fortalecerá e os guardará do mal.", ref: "2 Tessalonicenses 3,3" },
-      { day: 188, verse: "Que o Senhor da paz vos dê paz em todo o tempo e de toda a maneira.", ref: "2 Tessalonicenses 3,16" },
-      { day: 189, verse: "Porque a palavra de Deus é viva e eficaz, e mais afiada do que qualquer espada de dois gumes.", ref: "Hebreus 4,12" },
-      { day: 190, verse: "Aproximemo-nos com confiança do trono da graça, para alcançar misericórdia e achar graça.", ref: "Hebreus 4,16" },
-      { day: 191, verse: "Guardemos firmes a confissão da esperança, porque aquele que prometeu é fiel.", ref: "Hebreus 10,23" },
-      { day: 192, verse: "A fé é a certeza daquilo que esperamos e a prova das coisas que não vemos.", ref: "Hebreus 11,1" },
-      { day: 193, verse: "Sem fé é impossível agradar a Deus; porque é necessário que aquele que se aproxima de Deus creia que ele existe.", ref: "Hebreus 11,6" },
-      { day: 194, verse: "Corramos com perseverança a corrida que nos está proposta, olhando para Jesus, o autor e consumador da fé.", ref: "Hebreus 12,1-2" },
-      { day: 195, verse: "O Senhor é o meu auxílio, não temerei; que me fará o homem?", ref: "Hebreus 13,6" },
-      { day: 196, verse: "Jesus Cristo é o mesmo, ontem, hoje e para sempre.", ref: "Hebreus 13,8" },
-      { day: 197, verse: "Se algum de vós tem falta de sabedoria, peça-a a Deus, que a todos dá liberalmente e não faz reprovação.", ref: "Tiago 1,5" },
-      { day: 198, verse: "Bem-aventurado o homem que suporta a tentação; porque depois de aprovado receberá a coroa da vida.", ref: "Tiago 1,12" },
-      { day: 199, verse: "Toda a boa dádiva e todo o dom perfeito são lá do alto e descem do Pai das luzes.", ref: "Tiago 1,17" },
-      { day: 200, verse: "Sede cumpridores da palavra e não somente ouvintes.", ref: "Tiago 1,22" },
-      { day: 201, verse: "Assim também a fé, se não tiver obras, é morta em si mesma.", ref: "Tiago 2,17" },
-      { day: 202, verse: "Sujeitai-vos, pois, a Deus; resisti ao diabo, e ele fugirá de vós. Chegai-vos a Deus, e ele se chegará a vós.", ref: "Tiago 4,7-8" },
-      { day: 203, verse: "Sede humildes diante do Senhor, e ele vos exaltará.", ref: "Tiago 4,10" },
-      { day: 204, verse: "Tem muita força a oração fervorosa do justo.", ref: "Tiago 5,16" },
-      { day: 205, verse: "Rogo-vos que vos porteis bem entre os gentios, para que, naquilo em que falam mal de vós, vejam as vossas boas obras.", ref: "1 Pedro 2,12" },
-      { day: 206, verse: "Finalmente, sede todos de um mesmo sentir, compassivos, amando os irmãos, misericordiosos e humildes.", ref: "1 Pedro 3,8" },
-      { day: 207, verse: "Não devolveis mal por mal, nem insulto por insulto; antes, pelo contrário, bendizei.", ref: "1 Pedro 3,9" },
-      { day: 208, verse: "Estai sempre prontos para responder a todo o que vos pedir a razão da esperança que há em vós.", ref: "1 Pedro 3,15" },
-      { day: 209, verse: "Acima de tudo, tende amor intenso uns para com os outros, porque o amor cobre uma multidão de pecados.", ref: "1 Pedro 4,8" },
-      { day: 210, verse: "Sede sóbrios e vigilantes. Resistindo firmes na fé, sabendo que a mesma espécie de sofrimentos é imposta aos vossos irmãos no mundo.", ref: "1 Pedro 5,8-9" },
-      { day: 211, verse: "O Deus de toda a graça, que vos chamou para a sua eterna glória em Cristo Jesus, depois de haverdes sofrido um pouco, vos restaurará, firmará, fortalecerá.", ref: "1 Pedro 5,10" },
-      { day: 212, verse: "A graça e a paz vos sejam multiplicadas pelo pleno conhecimento de Deus e de Jesus, nosso Senhor.", ref: "2 Pedro 1,2" },
-      { day: 213, verse: "O Senhor não atrasa a sua promessa; pelo contrário, ele é longânimo para convosco.", ref: "2 Pedro 3,9" },
-      { day: 214, verse: "Crescei na graça e no conhecimento de nosso Senhor e Salvador Jesus Cristo.", ref: "2 Pedro 3,18" },
-      { day: 215, verse: "A cada manhã se renovam as misericórdias do Senhor. Grande é a tua fidelidade!", ref: "Lamentações 3,23" },
-      { day: 216, verse: "Busca a paz e a persegue.", ref: "Salmo 34,14" },
-      { day: 217, verse: "Ele renova as minhas forças como as da águia.", ref: "Salmo 103,5" },
-      { day: 218, verse: "As misericórdias do Senhor são desde a eternidade até a eternidade sobre os que o temem.", ref: "Salmo 103,17" },
-      { day: 219, verse: "Quanto o oriente está afastado do ocidente, assim afastou de nós as nossas transgressões.", ref: "Salmo 103,12" },
-      { day: 220, verse: "Que a beleza do Senhor, nosso Deus, seja sobre nós; confirma sobre nós a obra das nossas mãos.", ref: "Salmo 90,17" },
-      { day: 221, verse: "Satisfaz-nos de manhã com a tua misericórdia, para que nos alegremos e nos gloriemos todos os nossos dias.", ref: "Salmo 90,14" },
-      { day: 222, verse: "Antes que os montes nascessem, ou que tu formasses a terra e o mundo, mesmo de eternidade a eternidade, tu és Deus.", ref: "Salmo 90,2" },
-      { day: 223, verse: "Não vos conformeis com este século, mas transformai-vos pela renovação do vosso entendimento.", ref: "Romanos 12,2" },
-      { day: 224, verse: "O amor não faz mal ao próximo. Portanto, o cumprimento da lei é o amor.", ref: "Romanos 13,10" },
-      { day: 225, verse: "Que o Deus de esperança vos encha de todo o gozo e paz no crerdes, para que abundeis em esperança.", ref: "Romanos 15,13" },
-      { day: 226, verse: "Mas graças a Deus, que nos dá a vitória por meio de nosso Senhor Jesus Cristo.", ref: "1 Coríntios 15,57" },
-      { day: 227, verse: "Mais do que vencedores somos por aquele que nos amou.", ref: "Romanos 8,37" },
-      { day: 228, verse: "Nada façais por partidarismo ou vanglória, mas por humildade, considerando cada um os outros superiores a si mesmo.", ref: "Filipenses 2,3" },
-      { day: 229, verse: "Buscai as coisas que são de cima, onde Cristo está, assentado à direita de Deus.", ref: "Colossenses 3,1" },
-      { day: 230, verse: "Tudo o que fizerdes, em palavra ou em obra, fazei-o tudo em nome do Senhor Jesus.", ref: "Colossenses 3,17" },
-      { day: 231, verse: "Perseverai na oração, estando nela vigilantes e agradecidos.", ref: "Colossenses 4,2" },
-      { day: 232, verse: "Que a palavra de Cristo habite em vós ricamente, em toda a sabedoria, ensinando-vos uns aos outros.", ref: "Colossenses 3,16" },
-      { day: 233, verse: "Deus me deu o poder para que eu suporte tudo em Cristo que me fortalece.", ref: "Filipenses 4,13" },
-      { day: 234, verse: "O meu Deus suprirá todas as vossas necessidades segundo as suas riquezas em glória em Cristo Jesus.", ref: "Filipenses 4,19" },
-      { day: 235, verse: "Tudo é possível para aquele que crê.", ref: "Marcos 9,23" },
-      { day: 236, verse: "Ide por todo o mundo e pregai o evangelho a toda criatura.", ref: "Marcos 16,15" },
-      { day: 237, verse: "Eis que faço novas todas as coisas. Escreve, porque estas palavras são fiéis e verdadeiras.", ref: "Apocalipse 21,5" },
-      { day: 238, verse: "Eu sou o Alfa e o Ômega, o início e o fim. Ao sedento darei da fonte da água da vida gratuitamente.", ref: "Apocalipse 21,6" },
-      { day: 239, verse: "O Espírito e a noiva dizem: Vem. Aquele que tem sede venha; quem quiser receba de graça a água da vida.", ref: "Apocalipse 22,17" },
-      { day: 240, verse: "Maravilhosas são as tuas obras, e a minha alma o sabe muito bem.", ref: "Salmo 139,14" },
-      { day: 241, verse: "Que grande amor nos concedeu o Pai, que fôssemos chamados filhos de Deus, e somos!", ref: "1 João 3,1" },
-      { day: 242, verse: "Amados, se Deus nos amou de tal maneira, nós devemos amar uns aos outros.", ref: "1 João 4,11" },
-      { day: 243, verse: "Olhai como é bom e agradável os irmãos viverem juntos em harmonia.", ref: "Salmo 133,1" },
-      { day: 244, verse: "Que cada um ponha seus dons à disposição dos outros, como bons administradores da graça de Deus.", ref: "1 Pedro 4,10" },
-      { day: 245, verse: "O Senhor cumprirá o seu propósito em mim. Senhor, a tua bondade dura para sempre; não abandones a obra das tuas mãos.", ref: "Salmo 138,8" },
-      { day: 246, verse: "Inclina o teu ouvido e vem socorrer-me; salva-me por amor do teu nome.", ref: "Salmo 31,2" },
-      { day: 247, verse: "Nas tuas mãos entrego o meu espírito; tu me resgataste, Senhor, Deus fiel.", ref: "Salmo 31,5" },
-      { day: 248, verse: "Louvai o Senhor, todas as nações! Celebrai-o, todos os povos! Pois grande é o seu amor para conosco.", ref: "Salmo 117,1-2" },
-      { day: 249, verse: "Bem-aventurado o homem que persevera na provação, porque quando for aprovado receberá a coroa da vida.", ref: "Tiago 1,12" },
-      { day: 250, verse: "Resisti ao diabo, e ele fugirá de vós. Chegai-vos a Deus, e ele se chegará a vós.", ref: "Tiago 4,7-8" },
-      { day: 251, verse: "Todo bom dom e toda dádiva perfeita vêm do alto, descendo do Pai das luzes.", ref: "Tiago 1,17" },
-      { day: 252, verse: "Sede, pois, pacientes, irmãos, até à vinda do Senhor. Eis que o lavrador espera o precioso fruto da terra.", ref: "Tiago 5,7" },
-      { day: 253, verse: "A oração feita com fé salvará o enfermo, e o Senhor o levantará.", ref: "Tiago 5,15" },
-      { day: 254, verse: "Deus resiste aos soberbos, mas dá graça aos humildes.", ref: "Tiago 4,6" },
-      { day: 255, verse: "Sujeitai-vos, portanto, a Deus. Resisti ao diabo, e ele fugirá de vós.", ref: "Tiago 4,7" },
-      { day: 256, verse: "A bendição do Senhor enriquece, e não acrescenta trabalho.", ref: "Provérbios 10,22" },
-      { day: 257, verse: "O nome do Senhor é uma torre forte; o justo corre para ela e está seguro.", ref: "Provérbios 18,10" },
-      { day: 258, verse: "A língua tem poder de vida e de morte; os que a amam comerão o seu fruto.", ref: "Provérbios 18,21" },
-      { day: 259, verse: "O coração humano concebe o caminho, mas é o Senhor quem dirige os seus passos.", ref: "Provérbios 16,9" },
-      { day: 260, verse: "A casa dos justos é lugar de tesouro precioso; mas o homem tolo destrói tudo.", ref: "Provérbios 21,20" },
-      { day: 261, verse: "Ensina a criança no caminho em que deve andar, e mesmo quando for velha não se desviará dele.", ref: "Provérbios 22,6" },
-      { day: 262, verse: "Onde não há visão, o povo perece; mas bem-aventurado é aquele que guarda a lei.", ref: "Provérbios 29,18" },
-      { day: 263, verse: "O temor do Senhor é o princípio da sabedoria; bom entendimento têm todos os que praticam os seus mandamentos.", ref: "Salmo 111,10" },
-      { day: 264, verse: "Aquele que habita no esconderijo do Altíssimo, à sombra do Onipotente descansará.", ref: "Salmo 91,1" },
-      { day: 265, verse: "Porque aos seus anjos dará ordens a teu respeito, para que te guardem em todos os teus caminhos.", ref: "Salmo 91,11" },
-      { day: 266, verse: "Chamar-me-á, e eu lhe responderei; na angústia estarei com ele; livrar-lo-ei e o glorificarei.", ref: "Salmo 91,15" },
-      { day: 267, verse: "Com longa vida o satisfarei e lhe mostrarei a minha salvação.", ref: "Salmo 91,16" },
-      { day: 268, verse: "Sob as suas asas te abrigarás; o seu amor é escudo e amparo.", ref: "Salmo 91,4" },
-      { day: 269, verse: "Não temerás o terror da noite, nem a flecha que voa de dia.", ref: "Salmo 91,5" },
-      { day: 270, verse: "Porque tu, Senhor, és o meu refúgio; fizeste do Altíssimo a tua habitação.", ref: "Salmo 91,9" },
-      { day: 271, verse: "Somente com os teus olhos contemplarás e verás o castigo dos ímpios.", ref: "Salmo 91,8" },
-      { day: 272, verse: "Nenhum mal te sucederá; praga nenhuma chegará à tua tenda.", ref: "Salmo 91,10" },
-      { day: 273, verse: "Feliz aquele que lê e os que ouvem as palavras desta profecia e guardam as coisas nela escritas.", ref: "Apocalipse 1,3" },
-      { day: 274, verse: "Aquele que vencer sentar-se-á comigo no meu trono, assim como eu venci.", ref: "Apocalipse 3,21" },
-      { day: 275, verse: "Eis que estou à porta e bato; se alguém ouvir a minha voz e abrir a porta, entrarei.", ref: "Apocalipse 3,20" },
-      { day: 276, verse: "No mundo tendes tribulações; mas tende bom ânimo. Eu venci o mundo e esta é a nossa vitória: a fé.", ref: "João 16,33 / 1 João 5,4" },
-      { day: 277, verse: "Não sejais vencido pelo mal, mas vencei o mal com o bem.", ref: "Romanos 12,21" },
-      { day: 278, verse: "Por isso, encorajai uns aos outros e edificai-vos mutuamente.", ref: "1 Tessalonicenses 5,11" },
-      { day: 279, verse: "Alegrando-vos na esperança, perseverando na tribulação, perseverando na oração.", ref: "Romanos 12,12" },
-      { day: 280, verse: "A caridade suporta tudo, crê tudo, espera tudo, aguenta tudo.", ref: "1 Coríntios 13,7" },
-      { day: 281, verse: "Agora vejo como em espelho e de forma confusa; depois, verei face a face. Agora conheço de modo imperfeito; depois conhecerei como sou conhecido.", ref: "1 Coríntios 13,12" },
-      { day: 282, verse: "Deus escolheu o que é fraco no mundo para confundir o que é forte.", ref: "1 Coríntios 1,27" },
-      { day: 283, verse: "Não me envergonho do Evangelho, pois ele é poder de Deus para a salvação de todo aquele que crê.", ref: "Romanos 1,16" },
-      { day: 284, verse: "Nada me separa do amor de Cristo — nem tribulação, nem angústia, nem perseguição, nem fome, nem perigo.", ref: "Romanos 8,35" },
+      { day: 1, verse: "No princípio era o Verbo, e o Verbo estava com Deus, e o Verbo era Deus. Nele estava a vida, e a vida era a luz dos homens.", ref: "João 1,1.4", prayer: "Senhor Jesus, Verbo eterno, que és a luz e a vida, ilumina hoje o meu coração e o meu caminho. Que este novo ano seja vivido sob a tua luz." },
+      { day: 2, verse: "O Senhor é o meu pastor; nada me faltará. Deitar-me faz em verdes prados; guia-me mansamente a águas tranquilas.", ref: "Salmo 23,1-2", prayer: "Bom Pastor, toma conta da minha vida como um pastor cuida de suas ovelhas. Conduz-me às águas tranquilas do teu amor e nunca me deixes sozinho." },
+      { day: 3, verse: "Confia no Senhor de todo o teu coração e não te estribes no teu próprio entendimento. Reconhece-o em todos os teus caminhos, e ele endireitará as tuas veredas.", ref: "Provérbios 3,5-6", prayer: "Senhor, ajuda-me a confiar em Ti acima de tudo. Quando minha mente duvidar, que o meu coração lembre que és Tu quem dirige os meus passos." },
+      { day: 4, verse: "Pedi e dar-se-vos-á; buscai e achareis; batei e abrir-se-vos-á. Porque todo aquele que pede recebe, e o que busca acha.", ref: "Mateus 7,7-8", prayer: "Pai celestial, venho bater à porta do teu coração com toda a minha fé. Ouve as minhas súplicas, pois sei que não desampararás aquele que te busca." },
+      { day: 5, verse: "Sede fortes e corajosos! Não temais nem vos assusteis, porque o Senhor, vosso Deus, vai convosco; não vos deixará, nem vos abandonará.", ref: "Deuteronômio 31,6", prayer: "Deus de poder, fortalece-me hoje para enfrentar qualquer dificuldade. Que a certeza da tua presença seja o meu maior escudo." },
+      { day: 6, verse: "Bem-aventurados os pobres de espírito, porque deles é o reino dos céus. Bem-aventurados os que choram, porque eles serão consolados.", ref: "Mateus 5,3-4", prayer: "Senhor Jesus, ensina-me a ser humilde de coração e a encontrar consolação em Ti nos momentos de tristeza. Que eu nunca busque riquezas acima do teu reino." },
+      { day: 7, verse: "Tudo posso naquele que me fortalece.", ref: "Filipenses 4,13", prayer: "Cristo, minha força, quando me sentir fraco, lembra-me que em Ti posso tudo. Que esta promessa seja o combustível da minha fé hoje e sempre." },
+      { day: 8, verse: "Porque Deus amou o mundo de tal maneira que deu o seu Filho unigênito, para que todo aquele que nele crê não pereça, mas tenha a vida eterna.", ref: "João 3,16", prayer: "Pai misericordioso, obrigado pelo maior presente: teu Filho Jesus. Que eu nunca esqueça o tamanho do teu amor e que viva digno desta graça." },
+      { day: 9, verse: "O Senhor é a minha luz e a minha salvação; a quem temerei? O Senhor é a força da minha vida; de quem me recearei?", ref: "Salmo 27,1", prayer: "Senhor, luz da minha vida, afasta de mim todo o medo e toda a escuridão. Que a tua presença baste para que eu caminhe confiante." },
+      { day: 10, verse: "Não andeis ansiosos por coisa alguma; antes, em tudo apresentai as vossas petições a Deus em oração e súplica, com ação de graças.", ref: "Filipenses 4,6", prayer: "Senhor, coloco diante de Ti todas as minhas ansiedades. Recebe a minha oração com misericórdia e substitui o meu temor pela tua paz." },
+      { day: 11, verse: "Vinde a mim, todos os que estais cansados e oprimidos, e eu vos aliviarei. Tomai sobre vós o meu jugo e aprendei de mim.", ref: "Mateus 11,28-29", prayer: "Jesus manso e humilde, venho a Ti cansado e carregado. Recebe-me nos teus braços e alivia o peso que carrego, pois só em Ti encontro verdadeiro descanso." },
+      { day: 12, verse: "A paz de Deus, que excede todo o entendimento, guardará os vossos corações e os vossos pensamentos em Cristo Jesus.", ref: "Filipenses 4,7", prayer: "Senhor, concede-me a tua paz que ultrapassa qualquer compreensão humana. Que ela guarde meu coração e minha mente neste dia." },
+      { day: 13, verse: "Eu sou a ressurreição e a vida; quem crê em mim, ainda que esteja morto, viverá.", ref: "João 11,25", prayer: "Cristo ressuscitado, que crês em Ti jamais pereça. Renova em mim a esperança da vida eterna e a certeza de que a morte não tem a última palavra." },
+      { day: 14, verse: "Lâmpada para os meus pés é a tua palavra, e luz para o meu caminho.", ref: "Salmo 119,105", prayer: "Senhor, que a tua Palavra ilumine cada passo que eu der hoje. Que eu nunca me afaste da luz das tuas escrituras." },
+      { day: 15, verse: "Aguardai o Senhor; sede fortes e coragem ao vosso coração. Aguardai, pois, o Senhor.", ref: "Salmo 27,14", prayer: "Pai, dá-me paciência para aguardar os teus tempos. Que eu não tome decisões apressadas, mas espere com fé as tuas respostas." },
+      { day: 16, verse: "Mas os que esperam no Senhor renovarão as suas forças; subirão com asas como águias; correrão e não se cansarão; caminharão e não se fatigarão.", ref: "Isaías 40,31", prayer: "Senhor eterno, renova hoje as minhas forças que se esgotaram. Concede-me asas de águia para elevar o meu espírito acima das dificuldades." },
+      { day: 17, verse: "Porque eu, o Senhor teu Deus, te seguro pela tua mão direita; e te digo: Não temas; eu te ajudo.", ref: "Isaías 41,13", prayer: "Meu Deus, sinto a tua mão sustentando a minha. Quando o medo aparecer, que eu lembre que és Tu quem me ampara e jamais me soltarás." },
+      { day: 18, verse: "O Senhor te guardará de todo mal; guardará a tua alma. O Senhor guardará a tua saída e a tua entrada, desde agora e para sempre.", ref: "Salmo 121,7-8", prayer: "Senhor guardião, cobre-me com o teu escudo protetor hoje e sempre. Que eu saia e entre seguro sob a tua guarda amorosa." },
+      { day: 19, verse: "Buscai primeiro o reino de Deus e a sua justiça, e todas estas coisas vos serão acrescentadas.", ref: "Mateus 6,33", prayer: "Pai do céu, guarda meu coração para que eu coloque sempre o teu reino em primeiro lugar. Que as coisas do mundo não me distraiam do que realmente importa." },
+      { day: 20, verse: "Alegrai-vos sempre no Senhor. Outra vez digo: alegrai-vos!", ref: "Filipenses 4,4", prayer: "Senhor da alegria, que a minha alma se alegre em Ti mesmo quando as circunstâncias forem difíceis. A alegria que vem de Ti ninguém pode tirar." },
+      { day: 21, verse: "Não se turbe o vosso coração. Credes em Deus; crede também em mim.", ref: "João 14,1", prayer: "Jesus consolador, quando a turbulência ameaçar o meu coração, que estas tuas palavras ressoem em mim: crê, não se turbe. Sustenta a minha fé." },
+      { day: 22, verse: "Eu sou a videira, vós sois os ramos. Quem fica em mim e eu nele, esse dá muito fruto.", ref: "João 15,5", prayer: "Senhor, que eu permaneça unido a Ti como o ramo está unido à videira. Sem Ti nada posso; em Ti, tudo." },
+      { day: 23, verse: "Amai-vos uns aos outros, como eu vos amei. Ninguém tem amor maior do que este: de dar a própria vida por seus amigos.", ref: "João 15,12-13", prayer: "Jesus, que deste tua vida por nós, ensina-me a amar com generosidade e sem limites. Que o teu amor se manifeste através de mim hoje." },
+      { day: 24, verse: "O amor é paciente; o amor é benigno; o amor não é invejoso; o amor não se vangloria, não se ensoberbece.", ref: "1 Coríntios 13,4", prayer: "Senhor do amor perfeito, purifica o meu amor de qualquer egoísmo, inveja ou soberba. Que eu ame como Tu amas: com paciência e bondade." },
+      { day: 25, verse: "Agora, pois, permanecem a fé, a esperança e o amor — estes três. O maior deles, porém, é o amor.", ref: "1 Coríntios 13,13", prayer: "Pai eterno, que a fé, a esperança e o amor sejam os pilares da minha vida. E que o amor seja sempre o maior de todos eles." },
+      { day: 26, verse: "Não tenhas medo, porque eu sou contigo; não te assombres, porque eu sou o teu Deus; eu te fortaleço, e te ajudo.", ref: "Isaías 41,10", prayer: "Deus fiel, afasta todo o medo do meu coração. A tua presença é minha segurança, a tua mão direita me ampara — em Ti confio." },
+      { day: 27, verse: "Porque os meus pensamentos não são os vossos pensamentos, nem os vossos caminhos os meus caminhos, diz o Senhor.", ref: "Isaías 55,8", prayer: "Senhor eterno e sábio, humilho-me diante da tua sabedoria infinita. Quando não entender os teus caminhos, que eu confie no teu amor que tudo governa." },
+      { day: 28, verse: "Assim como a chuva e a neve descem dos céus, assim será a minha palavra que sair da minha boca; não voltará para mim em vão.", ref: "Isaías 55,10-11", prayer: "Senhor, que a tua Palavra fecunde a minha vida como a chuva fecunda a terra. Que ela realize em mim tudo o que prometeste." },
+      { day: 29, verse: "Bento o homem que confia no Senhor, e cuja esperança é o Senhor. Porque será como a árvore plantada junto às águas.", ref: "Jeremias 17,7-8", prayer: "Meu Senhor e minha esperança, planta-me junto às águas do teu amor para que eu nunca me ressque nas tribulações e dê frutos em todas as estações." },
+      { day: 30, verse: "Porque eu sei os pensamentos que tenho a vosso respeito, diz o Senhor; pensamentos de paz e não de mal, para vos dar um futuro e uma esperança.", ref: "Jeremias 29,11", prayer: "Pai amoroso, obrigado por teres planos de paz e esperança para minha vida. Que eu confie no teu projeto mesmo quando não o vejo claramente." },
+      { day: 31, verse: "Clama a mim, e eu te responderei, e te anunciarei grandes e firmes coisas, que não sabes.", ref: "Jeremias 33,3", prayer: "Senhor que respondes ao clamor, aqui estou a clamor a Ti com toda a minha fé. Revela-me as grandes coisas que tens reservadas." },
+      { day: 32, verse: "O Senhor é bom para os que esperam por ele, para a alma que o busca. Bom é aguardar em silêncio a salvação do Senhor.", ref: "Lamentações 3,25-26", prayer: "Senhor bom, ensina-me a arte do silêncio e da espera. Que eu saiba aguardar a tua salvação sem impaciência nem desânimo." },
+      { day: 33, verse: "Cria em mim, ó Deus, um coração puro, e renova em mim um espírito resoluto.", ref: "Salmo 51,12", prayer: "Deus misericordioso, lava-me das minhas falhas e cria em mim um coração novo, limpo e totalmente devotado a Ti." },
+      { day: 34, verse: "Deus é o nosso refúgio e fortaleza, socorro bem presente na angústia. Portanto, não temeremos.", ref: "Salmo 46,1-2", prayer: "Meu forte refúgio, corro para Ti nos momentos de angústia. Esconde-me sob a sombra das tuas asas e que eu não tema nenhum mal." },
+      { day: 35, verse: "Esperai no Senhor e sede corajosos; que o vosso coração se fortifique! Esperai, pois, no Senhor.", ref: "Salmo 31,24", prayer: "Senhor da força, que o meu coração se fortifique em Ti. Dá-me coragem para esperar sem desistir das tuas promessas." },
+      { day: 36, verse: "O Senhor está perto dos que têm o coração quebrantado, e salva os de espírito abatido.", ref: "Salmo 34,18", prayer: "Senhor próximo, sei que estás perto de mim nos momentos em que meu coração se parte. Obrigado por não me abandonares na dor." },
+      { day: 37, verse: "Entrega o teu caminho ao Senhor; confia nele, e ele tudo fará. Ele fará sobressair a tua justiça como a luz.", ref: "Salmo 37,5-6", prayer: "Pai fiel, entrego-Te hoje o meu caminho com todos os seus desafios. Age Tu por mim e faze resplandecer a tua justiça na minha vida." },
+      { day: 38, verse: "Louvarei o Senhor em todo o tempo; o seu louvor estará sempre na minha boca.", ref: "Salmo 34,1", prayer: "Senhor digno de todo louvor, que o meu louvor a Ti não dependa das circunstâncias. Em todo o tempo, bom ou difícil, que o teu nome seja glorificado." },
+      { day: 39, verse: "Experimentai e vede que o Senhor é bom. Bem-aventurado o homem que nele se refugia!", ref: "Salmo 34,8", prayer: "Senhor bom, que eu nunca pare de experimentar a tua bondade na minha vida. Cada dia é uma nova prova do teu amor e cuidado." },
+      { day: 40, verse: "Muitas são as aflições do justo, mas o Senhor o livra de todas elas.", ref: "Salmo 34,19", prayer: "Libertador, não me deixas só nas aflições. Obrigado pela promessa de que me livrarás de todas elas. Reafirmo hoje a minha fé nesta promessa." },
+      { day: 41, verse: "A misericórdia do Senhor dura desde a eternidade até a eternidade sobre aqueles que o temem.", ref: "Salmo 103,17", prayer: "Deus de eterna misericórdia, que eu nunca esmoreça diante dos meus erros. A tua compaixão é inesgotável e alcança quem Te busca." },
+      { day: 42, verse: "Abençoa o Senhor, ó minha alma, e não te esqueças de nenhum de seus benefícios.", ref: "Salmo 103,2", prayer: "Senhor de toda graça, que eu nunca seja ingrato. Abre meus olhos para contar os teus benefícios e louvar-Te por cada um deles." },
+      { day: 43, verse: "Ele sara os que têm o coração quebrantado e lhes cura as feridas.", ref: "Salmo 147,3", prayer: "Médico do meu coração, cura as feridas que carrego dentro de mim. Toca cada dor com a suavidade do teu amor sanador." },
+      { day: 44, verse: "Se eu subir ao céu, tu lá estás; se eu fizer a minha cama no além, lá estás também.", ref: "Salmo 139,8", prayer: "Deus onipresente, não existe lugar onde tua presença não me alcance. Que eu viva a segurança de saber que nunca estou sozinho." },
+      { day: 45, verse: "Tu me formaste as entranhas, tu me teceste no ventre de minha mãe. Graças te dou, visto que por modo assombroso e maravilhoso me formaste.", ref: "Salmo 139,13-14", prayer: "Criador amoroso, obrigado por me teres feito com tanto cuidado e amor. Que eu reconheça o meu valor diante de Ti e viva com dignidade." },
+      { day: 46, verse: "Porque o Senhor, vosso Deus, é Deus misericordioso; não vos abandonará, nem vos destruirá.", ref: "Deuteronômio 4,31", prayer: "Deus misericordioso, obrigado pela promessa de nunca me abandonares. Que esta certeza seja âncora no meu coração em todos os momentos." },
+      { day: 47, verse: "Honra ao Senhor com os teus bens e com as primícias de todos os teus frutos; e os teus celeiros se encherão com abundância.", ref: "Provérbios 3,9-10", prayer: "Senhor provedor, que eu aprenda a ser generoso e a honrar-Te com o melhor do que tenho. Que a minha oferta seja expressão de amor e gratidão." },
+      { day: 48, verse: "O coração do homem traça o seu caminho, mas o Senhor lhe dirige os passos.", ref: "Provérbios 16,9", prayer: "Senhor que governas os meus passos, que os meus planos estejam alinhados com a tua vontade. Que sejas Tu a dirigir cada decisão da minha vida." },
+      { day: 49, verse: "A esperança diferida enferma o coração; mas o desejo cumprido é árvore de vida.", ref: "Provérbios 13,12", prayer: "Pai eterno, sustenta a minha esperança quando a resposta demora. Que eu não adoeça de desânimo, mas encontre em Ti a força de continuar." },
+      { day: 50, verse: "Feliz o homem que acha a sabedoria e o homem que adquire o entendimento; porque é melhor do que a prata e dá mais proveito do que o ouro.", ref: "Provérbios 3,13-14", prayer: "Deus de toda sabedoria, concede-me entendimento acima de qualquer riqueza material. Que eu busque a sabedoria que vem de Ti acima de tudo." },
+      { day: 51, verse: "Pois a tua misericórdia é grande até aos céus, e a tua fidelidade até às nuvens.", ref: "Salmo 57,10", prayer: "Senhor de infinita misericórdia, eleva o meu coração até Ti. Que eu viva impregnado da tua fidelidade que jamais falha." },
+      { day: 52, verse: "Louvai ao Senhor, porque ele é bom, porque a sua misericórdia dura para sempre.", ref: "Salmo 136,1", prayer: "Senhor eterno, elevo hoje o meu louvor a Ti. A tua bondade e misericórdia que duram para sempre são o motivo do meu canto." },
+      { day: 53, verse: "Este é o dia que o Senhor fez; alegremo-nos e nos regozijemos nele.", ref: "Salmo 118,24", prayer: "Senhor de cada dia, obrigado por este dia que fizeste para mim. Que eu não o desperdice em tristeza, mas o viva com alegria e gratidão." },
+      { day: 54, verse: "Bendito seja o Senhor, que dia após dia nos sobrecarrega com benefícios — o Deus que é a nossa salvação.", ref: "Salmo 68,19", prayer: "Pai generoso, abre meus olhos para todos os benefícios que derramastes sobre mim hoje. Que a gratidão seja a minha primeira resposta." },
+      { day: 55, verse: "Deleita-te no Senhor, e ele te concederá os desejos do teu coração.", ref: "Salmo 37,4", prayer: "Senhor da minha alegria, que eu me deleite primeiro em Ti. Quando o Senhor for o desejo do meu coração, todos os outros desejos serão satisfeitos." },
+      { day: 56, verse: "Aguarda quieto a Deus só, ó minha alma, porque dele vem a minha esperança.", ref: "Salmo 62,5", prayer: "Senhor, ensina a minha alma a repousar quieta em Ti. Que eu não corra atrás de outras fontes, pois só de Ti vem a minha verdadeira esperança." },
+      { day: 57, verse: "Lança sobre o Senhor o teu fardo, e ele te susterá; jamais permitirá que o justo seja abalado.", ref: "Salmo 55,22", prayer: "Pai forte, este fardo que carrego é pesado demais para mim. Lanço-o sobre Ti agora, confiante de que me sustentarás." },
+      { day: 58, verse: "Os que confiam no Senhor são como o monte Sião, que não se abala, mas permanece para sempre.", ref: "Salmo 125,1", prayer: "Deus inabalável, que a minha confiança em Ti me torne firme como o monte Sião. Que nenhuma tempestade me faça vacilar." },
+      { day: 59, verse: "Quando atravessares as águas, eu estarei contigo; quando passares pelos rios, eles não te submergirão.", ref: "Isaías 43,2", prayer: "Senhor que caminhas comigo, não temo as águas profundas porque sei que estás ao meu lado. Que eu atravesse todas as provações seguro na tua mão." },
+      { day: 60, verse: "Não te lembres das coisas passadas, nem consideres as antigas. Eis que faço nova coisa; ela está despontando.", ref: "Isaías 43,18-19", prayer: "Deus que renova todas as coisas, liberta-me do peso do passado. Abre meus olhos para a nova coisa que estás fazendo na minha vida." },
+      { day: 61, verse: "Eu te redimi, chamei-te pelo teu nome; tu és meu.", ref: "Isaías 43,1", prayer: "Senhor, que me chamaste pelo meu nome, que eu nunca esqueça que pertença a Ti. Ser teu é a maior riqueza e o maior privilégio." },
+      { day: 62, verse: "Se o Senhor não edificar a casa, em vão trabalham os que a edificam. Se o Senhor não guardar a cidade, em vão vigia a sentinela.", ref: "Salmo 127,1", prayer: "Senhor de toda obra, que todo o meu trabalho e esforço sejam edificados sobre Ti. Que eu reconheça que sem a tua bênção nada dura." },
+      { day: 63, verse: "Bem-aventurado o homem que teme ao Senhor; que acha grande prazer nos seus mandamentos.", ref: "Salmo 112,1", prayer: "Senhor, que eu encontre prazer genuíno nos teus mandamentos e não os veja como fardos. Que o teu amor me motive a obedecer com alegria." },
+      { day: 64, verse: "Glorifica o Senhor, ó Jerusalém! Louva o teu Deus, ó Sião!", ref: "Salmo 147,12", prayer: "Senhor glorioso, que toda a minha vida seja um cântico de louvor a Ti. Que cada dia seja uma nova oportunidade de glorificar o teu nome." },
+      { day: 65, verse: "O Senhor é minha força e meu escudo; nele o meu coração confia, e sou socorrido.", ref: "Salmo 28,7", prayer: "Meu escudo e minha força, confio em Ti de todo o meu coração. Que o teu socorro chegue sempre a tempo em qualquer necessidade." },
+      { day: 66, verse: "Eis que gravo-te nas palmas das minhas mãos; os teus muros estão continuamente perante mim.", ref: "Isaías 49,16", prayer: "Deus que não me esquece, que maravilha saber que meu nome está gravado nas tuas mãos! Obrigado por pensar em mim continuamente com amor." },
+      { day: 67, verse: "Poderia uma mulher esquecer-se do filho que ainda mama? Mas, ainda que ela se esquecesse, eu não me esqueceria de ti.", ref: "Isaías 49,15", prayer: "Pai de amor infinito, que eu nunca duvide do teu amor. Mesmo que todos me esqueçam, Tu nunca me esquecerás — esta é minha certeza." },
+      { day: 68, verse: "O Senhor teu Deus está no meio de ti, guerreiro poderoso que salva; alegrar-se-á por ti com alegria; renovar-te-á no seu amor.", ref: "Sofonias 3,17", prayer: "Deus que canta sobre mim, que eu ouça a tua voz de amor e alegria sobre a minha vida. Renova-me hoje no teu amor poderoso." },
+      { day: 69, verse: "Se Deus é por nós, quem será contra nós?", ref: "Romanos 8,31", prayer: "Senhor todo-poderoso, com a certeza de que estás do meu lado, não temerei nenhum inimigo. Que a tua proteção seja minha confiança diária." },
+      { day: 70, verse: "Nada nos poderá separar do amor de Deus, que está em Cristo Jesus, nosso Senhor.", ref: "Romanos 8,39", prayer: "Cristo amado, obrigado pela garantia de que nada pode me separar do teu amor. Que eu viva plenamente amado e seguro em Ti." },
+      { day: 71, verse: "E sabemos que todas as coisas contribuem juntamente para o bem daqueles que amam a Deus.", ref: "Romanos 8,28", prayer: "Pai sábio, que eu creia que até as circunstâncias difíceis estão a trabalhar para o meu bem. Dá-me olhos de fé para ver o teu propósito em tudo." },
+      { day: 72, verse: "Não vos conformeis com este século, mas transformai-vos pela renovação da vossa mente.", ref: "Romanos 12,2", prayer: "Senhor que transforma, renova hoje o meu modo de pensar. Que eu não me deixe moldar pelo mundo, mas pela tua Palavra viva e poderosa." },
+      { day: 73, verse: "Sede solícitos em não faltar ao amor fraternal; precedei-vos uns aos outros na honra.", ref: "Romanos 12,10", prayer: "Senhor do amor fraterno, que eu seja diligente em amar e honrar a todos. Que eu antecipe sempre o bem do próximo antes do meu." },
+      { day: 74, verse: "A graça do Senhor Jesus Cristo, e o amor de Deus, e a comunhão do Espírito Santo sejam com todos vós.", ref: "2 Coríntios 13,13", prayer: "Santíssima Trindade, que a tua graça, o teu amor e a tua comunhão sejam a realidade constante da minha vida. Habita em mim plenamente." },
+      { day: 75, verse: "Em Cristo habita corporalmente toda a plenitude da divindade.", ref: "Colossenses 2,9", prayer: "Senhor Jesus, toda a plenitude de Deus habita em Ti. Que eu me alimente dessa plenitude e seja cheio de Ti em tudo." },
+      { day: 76, verse: "Que a paz de Deus reine nos vossos corações, para a qual também fostes chamados em um só corpo; e sede agradecidos.", ref: "Colossenses 3,15", prayer: "Senhor da paz, que a tua paz reine soberana no meu coração hoje. Que a gratidão seja o solo fértil onde essa paz cresce." },
+      { day: 77, verse: "Tudo quanto fizerdes, fazei-o de todo o coração, como ao Senhor, e não aos homens.", ref: "Colossenses 3,23", prayer: "Senhor de tudo, que cada trabalho e tarefa de hoje seja feito como se fosse para Ti. Que minha dedicação seja uma forma de adoração." },
+      { day: 78, verse: "Sede sóbrios e vigilantes. O diabo, vosso adversário, anda em derredor, como leão que ruge, procurando alguém para devorar.", ref: "1 Pedro 5,8", prayer: "Senhor, guarda-me sóbrio e vigilante. Que eu não seja presa fácil do adversário, mas permaneça firme na fé sob a tua proteção." },
+      { day: 79, verse: "Lançando sobre ele toda a vossa ansiedade, porque ele tem cuidado de vós.", ref: "1 Pedro 5,7", prayer: "Pai que cuida de mim, lanço hoje sobre Ti cada preocupação que me pesa o coração. Recebe-as e substitui pelo teu cuidado perfeito." },
+      { day: 80, verse: "Mas vós sois a geração eleita, o sacerdócio real, a nação santa, o povo adquirido por Deus.", ref: "1 Pedro 2,9", prayer: "Senhor, obrigado por me chamares ao teu povo. Que eu viva à altura dessa dignidade de ser escolhido, santo e pertencente a Ti." },
+      { day: 81, verse: "Cristo também padeceu pelos pecados uma vez, o justo pelos injustos, para nos apresentar a Deus.", ref: "1 Pedro 3,18", prayer: "Jesus sofredor, obrigado por teres tomado o meu lugar. Que a tua paixão me mova a viver plenamente para Te glorificar." },
+      { day: 82, verse: "O amor de Deus foi derramado em nossos corações pelo Espírito Santo que nos foi dado.", ref: "Romanos 5,5", prayer: "Espírito Santo, derrama ainda mais o amor de Deus no meu coração hoje. Que eu transborde desse amor para todos ao meu redor." },
+      { day: 83, verse: "Quando orardes, dizei: Pai nosso, que estás nos céus, santificado seja o teu nome; venha o teu reino.", ref: "Lucas 11,2", prayer: "Pai nosso, que ensinastes a orar, ouça a oração que Teu Filho nos deu. Venha o teu reino, seja feita a tua vontade, assim na terra como no céu." },
+      { day: 84, verse: "Pois o Senhor, vosso Deus, combate por vós.", ref: "Josué 23,10", prayer: "Senhor dos exércitos, que eu nunca me esqueça que a batalha é Tua. Quando me sentir fraco, lembra-me que Tu combattes por mim." },
+      { day: 85, verse: "Não apagueis o Espírito. Examinai tudo. Retende o bem. Abstende-vos de toda aparência do mal.", ref: "1 Tessalonicenses 5,19-22", prayer: "Espírito Santo, que eu nunca apague a tua chama em mim. Que eu examine tudo à luz da fé, retenha o bem e me afaste de todo o mal." },
+      { day: 86, verse: "Que o próprio Deus de paz vos santifique em tudo; e o vosso espírito, alma e corpo sejam conservados irrepreensíveis.", ref: "1 Tessalonicenses 5,23", prayer: "Deus de paz, santifica todo o meu ser — espírito, alma e corpo. Que eu seja irrepreensível diante de Ti em toda a minha vida." },
+      { day: 87, verse: "Deus não nos deu espírito de covardia, mas de poder, de amor e de moderação.", ref: "2 Timóteo 1,7", prayer: "Senhor poderoso, afasta de mim todo o espírito de covardia e medo. Que o poder, o amor e o equilíbrio que vieram de Ti guiem os meus passos." },
+      { day: 88, verse: "Permanece firme na graça que há em Cristo Jesus.", ref: "2 Timóteo 2,1", prayer: "Cristo Jesus, que a tua graça seja o chão firme onde planto os meus pés. Que nenhuma dificuldade me faça abandonar o lugar seguro em Ti." },
+      { day: 89, verse: "Suportamos tudo por amor dos eleitos, para que também eles alcancem a salvação que há em Cristo Jesus.", ref: "2 Timóteo 2,10", prayer: "Senhor, ensina-me a suportar as dificuldades com amor pelo próximo. Que meu sofrimento nunca seja em vão, mas sirva a um propósito maior." },
+      { day: 90, verse: "Toda Escritura é divinamente inspirada e proveitosa para ensinar, para repreender, para corrigir, para instruir em justiça.", ref: "2 Timóteo 3,16", prayer: "Senhor da Palavra, que eu me alimente diariamente das Escrituras. Que elas me ensinem, corrijam e instruam no caminho da justiça." },
+      { day: 91, verse: "Eis que estou à porta e bato; se alguém ouvir a minha voz e abrir a porta, entrarei e cearei com ele, e ele comigo.", ref: "Apocalipse 3,20", prayer: "Jesus, que bates à porta do meu coração, abre-me hoje completamente. Entra, ceia comigo e faz morada permanente na minha vida." },
+      { day: 92, verse: "Ao que vencer, dar-lhe-ei que se assente comigo no meu trono, assim como eu venci.", ref: "Apocalipse 3,21", prayer: "Cristo vencedor, que eu persevere até o fim. Que a promessa de sentar contigo seja a motivação que me mantém firme em cada batalha." },
+      { day: 93, verse: "Vi uma grande multidão que ninguém podia contar, de todas as nações e tribos e povos e línguas, em pé diante do trono.", ref: "Apocalipse 7,9", prayer: "Senhor de todos os povos, que eu faça parte do grande coro de louvor eterno. Que minha vida aqui na terra antecipe o louvor que farei diante do teu trono." },
+      { day: 94, verse: "Deus limpará deles toda a lágrima, e não haverá mais morte, nem pranto, nem grito, nem dor.", ref: "Apocalipse 21,4", prayer: "Pai consolador, que a esperança da vida eterna me sustente em cada dor de hoje. Virá o dia em que enxugarás toda a minha lágrima." },
+      { day: 95, verse: "Aquele que dá testemunho destas coisas diz: Certamente venho sem demora. Amém. Vem, Senhor Jesus.", ref: "Apocalipse 22,20", prayer: "Jesus que virás, aviva em mim o desejo da tua segunda vinda. Que eu viva pronto e vigilante, esperando com alegria o teu retorno." },
+      { day: 96, verse: "Espera pelo Senhor; sê forte, e ele fortalecerá o teu coração; espera, pois, pelo Senhor.", ref: "Salmo 27,14", prayer: "Senhor, que me fortaleces na espera, renova as minhas forças enquanto aguardo a tua resposta. Que meu coração seja corajoso enquanto espero." },
+      { day: 97, verse: "Pois tu, Senhor, és bom e perdoador, e grande em misericórdia para com todos os que te invocam.", ref: "Salmo 86,5", prayer: "Pai perdoador, invoco o teu nome hoje. Obrigado pela tua bondade inesgotável e pela misericórdia que concedes a todos que Te buscam." },
+      { day: 98, verse: "A misericórdia do Senhor é desde a eternidade até a eternidade sobre os que o temem.", ref: "Salmo 103,17", prayer: "Deus eterno, a tua misericórdia não tem começo nem fim. Que eu viva sempre sob esse manto de amor que me cobre desde a eternidade." },
+      { day: 99, verse: "Como um pai se compadece dos filhos, assim o Senhor se compadece dos que o temem.", ref: "Salmo 103,13", prayer: "Pai misericordioso, olha para mim com o mesmo amor com que um pai olha para seu filho. Que eu sinta o teu colo e a tua ternura nos momentos difíceis." },
+      { day: 100, verse: "O teu amor, Senhor, chega aos céus; a tua fidelidade, até às nuvens. A tua justiça é como as montanhas de Deus.", ref: "Salmo 36,5-6", prayer: "Senhor imenso, o teu amor é maior que os céus e a tua fidelidade alcança as nuvens. Que eu viva em admiração pela grandeza do teu ser." },
+      { day: 101, verse: "Tu, Senhor, és a minha esperança, a minha confiança desde a minha juventude.", ref: "Salmo 71,5", prayer: "Senhor que estás comigo desde o início, que eu nunca mude essa confiança em Ti. Que a minha esperança em Ti cresça a cada ano da minha vida." },
+      { day: 102, verse: "Envias o teu Espírito, e eles são criados; assim renovas a face da terra.", ref: "Salmo 104,30", prayer: "Espírito renovador, envia-te sobre mim e renova a minha vida. Que eu seja recriado pela tua graça e transformado à imagem de Cristo." },
+      { day: 103, verse: "Que eu ouça de manhã a tua graça, pois em ti confio; mostra-me o caminho que devo seguir.", ref: "Salmo 143,8", prayer: "Senhor da manhã, que a primeira coisa que eu ouça ao acordar seja a tua voz de amor. Guia-me no caminho certo neste dia." },
+      { day: 104, verse: "Ensina-me a fazer a tua vontade, pois és o meu Deus; o teu bom Espírito me conduza à terra plana.", ref: "Salmo 143,10", prayer: "Meu Deus e Mestre, ensina-me cada dia a fazer a tua vontade. Que o teu Espírito me conduza pelo caminho plano e seguro." },
+      { day: 105, verse: "O Senhor é fiel em todas as suas palavras e bondoso em todas as suas obras.", ref: "Salmo 145,13", prayer: "Deus fiel, que eu confie em cada uma das tuas promessas. A tua fidelidade é a rocha sobre a qual construo a minha vida." },
+      { day: 106, verse: "Perto está o Senhor de todos os que o invocam, de todos os que o invocam com sinceridade.", ref: "Salmo 145,18", prayer: "Senhor próximo, invoco o teu nome de coração sincero. Sinto a tua proximidade como um calor suave — nunca Te afastes de mim." },
+      { day: 107, verse: "O Senhor sustenta todos os que caem e levanta todos os curvados.", ref: "Salmo 145,14", prayer: "Senhor que levanta os caídos, quando eu tropeçar, que eu confie na tua mão que me sustenta. Nunca estou tão caído que Tu não possas me levantar." },
+      { day: 108, verse: "Os olhos do Senhor estão sobre os justos, e os seus ouvidos atentos ao seu clamor.", ref: "Salmo 34,15", prayer: "Senhor que me vês e me ouves, que meu clamor chegue ao teu coração. Sei que teus olhos estão sobre mim e teus ouvidos abertos à minha voz." },
+      { day: 109, verse: "No dia em que eu tiver medo, confiarei em ti. Em Deus — cujas promessas louvarei — confiei; não temerei.", ref: "Salmo 56,3-4", prayer: "Senhor, quando o medo bater à minha porta, que eu abra a da fé. Em Ti confio e as tuas promessas são mais fortes que qualquer temor." },
+      { day: 110, verse: "Porque és tu que acendes a minha lâmpada; o Senhor, meu Deus, ilumina a minha escuridão.", ref: "Salmo 18,28", prayer: "Senhor da luz, acende a tua luz em mim hoje. Que nenhuma escuridão interior resista ao brilho da tua presença em minha vida." },
+      { day: 111, verse: "Com ele está a sabedoria e a força; dele vêm o conselho e o entendimento.", ref: "Jó 12,13", prayer: "Deus de toda sabedoria, concede-me hoje o entendimento que vem de Ti. Que eu tome as decisões certas sob a orientação da tua sabedoria infinita." },
+      { day: 112, verse: "Eu sei que o meu Redentor vive, e que por último ele se levantará sobre o pó.", ref: "Jó 19,25", prayer: "Cristo meu Redentor, que vives eternamente, a minha esperança está fundada em Ti. Mesmo diante da morte, sei que o Redentor vive." },
+      { day: 113, verse: "Eu sou o caminho, a verdade e a vida; ninguém vem ao Pai senão por mim.", ref: "João 14,6", prayer: "Jesus, caminho, verdade e vida, que eu nunca me desvie de Ti. És o único caminho ao Pai — que eu caminhe por Ti todos os dias da minha vida." },
+      { day: 114, verse: "Eu sou a luz do mundo; quem me segue não andará em trevas, mas terá a luz da vida.", ref: "João 8,12", prayer: "Jesus, luz do mundo, que eu siga os teus passos e nunca caminhe nas trevas. A tua luz me guia, me aquece e me orienta em todo o caminho." },
+      { day: 115, verse: "Eu sou o pão da vida; o que vem a mim nunca terá fome, e o que crê em mim nunca terá sede.", ref: "João 6,35", prayer: "Jesus, pão da vida, alimenta-me com a tua presença na Eucaristia e na Palavra. Que eu nunca me sacie de Ti, meu verdadeiro alimento." },
+      { day: 116, verse: "Eu sou o bom pastor. O bom pastor dá a sua vida pelas ovelhas.", ref: "João 10,11", prayer: "Bom Pastor, obrigado por teres dado a tua vida por mim. Que eu me deixe conduzir por Ti e reconheça sempre a tua voz entre tantas." },
+      { day: 117, verse: "As minhas ovelhas ouvem a minha voz; eu as conheço, e elas me seguem.", ref: "João 10,27", prayer: "Senhor que me conheces pelo nome, que eu ouça clara e prontamente a tua voz. Que nenhuma outra voz me desvie do caminho que Tu me mostras." },
+      { day: 118, verse: "Eu vim para que tenham vida e a tenham em abundância.", ref: "João 10,10", prayer: "Jesus dador de vida, que eu viva a plenitude que vieste oferecer. Que eu não me contente com uma vida medíocre quando me ofereces abundância." },
+      { day: 119, verse: "Faze resplandecer a tua face sobre o teu servo; salva-me pela tua graça.", ref: "Salmo 31,16", prayer: "Senhor, volta o rosto para mim com misericórdia. Que a tua graça seja suficiente para me salvar de todos os perigos e tribulações." },
+      { day: 120, verse: "Cantai ao Senhor um cântico novo, cantai ao Senhor toda a terra!", ref: "Salmo 96,1", prayer: "Senhor digno de louvor, que eu cante para Ti um cântico novo a cada manhã. Que o meu louvor seja fresco, vivo e cheio de gratidão." },
+      { day: 121, verse: "Servi ao Senhor com alegria; entrai na sua presença com júbilo.", ref: "Salmo 100,2", prayer: "Senhor alegre, que o meu serviço a Ti e ao próximo seja marcado pela alegria e não pelo fardo. Entra na minha vida e encha-me de júbilo." },
+      { day: 122, verse: "Sabei que o Senhor é Deus. Foi ele que nos fez, e somos seus; somos o seu povo e ovelhas do seu pasto.", ref: "Salmo 100,3", prayer: "Criador meu Senhor, reconheço que sou teu. Obrigado por me teres feito, me sustentares e me chamares ao teu povo." },
+      { day: 123, verse: "Entrai pelos seus portões com ações de graças, e pelos seus átrios com louvor; louvai-o, bendizei o seu nome.", ref: "Salmo 100,4", prayer: "Senhor, entro hoje na tua presença com o coração cheio de ação de graças. Recebe o meu louvor como perfume que sobe ao teu trono." },
+      { day: 124, verse: "O Senhor é bom e a sua misericórdia dura para sempre; a sua fidelidade permanece de geração em geração.", ref: "Salmo 100,5", prayer: "Deus eterno e bom, que a tua bondade e fidelidade sejam a herança que transmito às próximas gerações. Que eles também Te conheçam e amem." },
+      { day: 125, verse: "A palavra do Senhor é reta, e toda a sua obra feita com fidelidade.", ref: "Salmo 33,4", prayer: "Senhor fiel, que eu confie na perfeita retidão de tua Palavra. Cada promessa que fazeste é feita com fidelidade perfeita — isso me basta." },
+      { day: 126, verse: "Bem-aventurada a nação cujo Deus é o Senhor, o povo que ele escolheu para herança sua.", ref: "Salmo 33,12", prayer: "Senhor meu Deus, que nossa nação Te reconheça como seu Deus. Que nós, teu povo, vivamos de acordo com a dignidade de sermos tua herança." },
+      { day: 127, verse: "Eis que o olho do Senhor está sobre os que o temem, sobre os que esperam na sua graça.", ref: "Salmo 33,18", prayer: "Senhor que me observas com amor, que eu viva sempre sabendo que teu olhar de ternura repousa sobre mim. Isso me enche de segurança e paz." },
+      { day: 128, verse: "A nossa alma espera no Senhor; ele é o nosso socorro e o nosso escudo.", ref: "Salmo 33,20", prayer: "Senhor, socorro e escudo, a minha alma espera em Ti. Sê Tu o primeiro a quem recorro em qualquer necessidade." },
+      { day: 129, verse: "Seja a tua misericórdia, Senhor, sobre nós, como esperamos em ti.", ref: "Salmo 33,22", prayer: "Pai misericordioso, derrama sobre mim e sobre os meus a tua misericórdia. Nossa esperança está em Ti — não nos decepciones." },
+      { day: 130, verse: "Do profundo te clamo, Senhor. Senhor, ouve a minha voz; sejam atentos os teus ouvidos ao clamor das minhas súplicas.", ref: "Salmo 130,1-2", prayer: "Senhor que ouve do profundo, recebe hoje o meu clamor sincero. Não por meus méritos, mas pela tua misericórdia, responde ao meu apelo." },
+      { day: 131, verse: "Espera em Deus, ó minha alma, pois ainda o louvarei, ele é a salvação do meu semblante e o meu Deus.", ref: "Salmo 43,5", prayer: "Minha alma, espera em Deus! Que eu disciplite meus pensamentos a confiar mesmo quando a noite é longa. O louvor voltará com a nova manhã." },
+      { day: 132, verse: "Como o cervo suspira pelas correntes das águas, assim a minha alma suspira por ti, ó Deus.", ref: "Salmo 42,1", prayer: "Deus que saciai toda a sede, a minha alma tem sede de Ti. Que nenhuma outra coisa preencha o lugar que só Tu podes ocupar." },
+      { day: 133, verse: "Por que te abates, ó minha alma? Por que te perturbas dentro de mim? Espera em Deus, pois ainda o louvarei.", ref: "Salmo 42,11", prayer: "Senhor, quando a minha alma se abater, lembra-me de esperar em Ti. O louvor é a arma que derrota o desânimo — que eu a use sempre." },
+      { day: 134, verse: "A minha carne e o meu coração desfalecerão; mas Deus é a força do meu coração e a minha porção para sempre.", ref: "Salmo 73,26", prayer: "Minha porção eterna, quando tudo em mim falhar, Tu permaneces. Sê a força do meu coração nos momentos de maior fraqueza." },
+      { day: 135, verse: "Quanto a mim, é bom para mim chegar perto de Deus; pus a minha confiança no Senhor Deus.", ref: "Salmo 73,28", prayer: "Senhor, que eu faça da proximidade contigo o maior bem da minha vida. Que eu escolha sempre estar perto de Ti em vez de me afastar." },
+      { day: 136, verse: "Habitarei na casa do Senhor para todo o sempre.", ref: "Salmo 23,6", prayer: "Senhor de eterna morada, que meu desejo maior seja habitar contigo para sempre. Que cada dia seja um passo em direção à tua casa eterna." },
+      { day: 137, verse: "Ainda que eu ande pelo vale da sombra da morte, não temerei mal nenhum, porque tu estás comigo.", ref: "Salmo 23,4", prayer: "Senhor que me acompanhas nos vales sombrios, que eu não tema nenhuma escuridão. A tua vara e o teu cajado me consolam e me guiam." },
+      { day: 138, verse: "O Senhor é o meu pastor; nada me faltará. Deitar-me faz em verdes prados, guia-me mansamente a águas tranquilas.", ref: "Salmo 23,1-2", prayer: "Bom Pastor, que eu confie plenamente nos teus cuidados. Nada me faltará porque Tu és o meu pastor — que esta certeza me encha de paz." },
+      { day: 139, verse: "A bondade e a misericórdia certamente me seguirão todos os dias da minha vida.", ref: "Salmo 23,6", prayer: "Pai bondoso, obrigado pela certeza de que tua bondade e misericórdia me perseguem todos os dias. Que eu perceba as tuas bênçãos em tudo ao meu redor." },
+      { day: 140, verse: "Tu preparas uma mesa perante mim na presença dos meus adversários; unges a minha cabeça com óleo; o meu cálice transborda.", ref: "Salmo 23,5", prayer: "Senhor providente, obrigado por me honrares até diante dos que me fazem mal. Unge minha cabeça e faze meu cálice trasbordar de bênçãos." },
+      { day: 141, verse: "Levantarei os meus olhos para os montes; de onde me virá o socorro? O meu socorro vem do Senhor.", ref: "Salmo 121,1-2", prayer: "Senhor meu auxílio, que eu levante os olhos para Ti em toda necessidade. O meu socorro não vem dos homens nem das circunstâncias, mas de Ti." },
+      { day: 142, verse: "O Senhor não deixará vacilar o teu pé; aquele que te guarda não dormitará.", ref: "Salmo 121,3", prayer: "Guardião que nunca dorme, que eu repouse sabendo que estás sempre vigilante. Não há noite tão escura que interrompa o teu cuidado." },
+      { day: 143, verse: "O Senhor te guardará de todo mal; guardará a tua alma.", ref: "Salmo 121,7", prayer: "Senhor guardião da minha alma, cobre-me com tua proteção. Guarda meu espírito, minha mente e meu coração de todo o mal." },
+      { day: 144, verse: "Se não fosse o Senhor que estava ao nosso lado quando os homens se levantaram contra nós, então nos teriam engolido vivos.", ref: "Salmo 124,2-3", prayer: "Senhor que está do meu lado, obrigado por teres me guardado de tantos perigos que nem soube que existiram. A tua proteção silenciosa me salva." },
+      { day: 145, verse: "O nosso socorro está no nome do Senhor, que fez o céu e a terra.", ref: "Salmo 124,8", prayer: "Senhor criador do céu e da terra, que nenhum poder seja maior aos meus olhos do que o teu nome. Em Ti está todo o meu socorro." },
+      { day: 146, verse: "Regozijai-vos no Senhor sempre; e outra vez digo, regozijai-vos!", ref: "Filipenses 4,4", prayer: "Senhor da alegria, que eu me regozije em Ti sempre, e não só quando as coisas correm bem. A alegria que vem de Ti independe das circunstâncias." },
+      { day: 147, verse: "Deus é amor, e quem permanece no amor permanece em Deus, e Deus nele.", ref: "1 João 4,16", prayer: "Deus que és amor, que eu permaneça no amor e, assim, permaneça em Ti. Que nenhum ódio, ressentimento ou frieza me afaste da tua morada." },
+      { day: 148, verse: "Amados, amemo-nos uns aos outros, porque o amor é de Deus. Todo aquele que ama é nascido de Deus e conhece a Deus.", ref: "1 João 4,7", prayer: "Pai do amor, que meu amor ao próximo seja prova de que nasci de Ti. Que eu ame com a generosidade e a gratuidade que só vêm de Deus." },
+      { day: 149, verse: "Nisto está o amor: não que nós tenhamos amado a Deus, mas que ele nos amou e enviou o seu Filho.", ref: "1 João 4,10", prayer: "Senhor, o amor começou em Ti. Obrigado por teres amado primeiro. Que eu corresponda ao teu amor com toda a minha vida." },
+      { day: 150, verse: "Não há medo no amor, mas o perfeito amor lança fora o medo.", ref: "1 João 4,18", prayer: "Deus de amor perfeito, lança para fora de mim todo o medo com o poder do teu amor. Que eu me refugie no teu amor e encontre a paz perfeita." },
+      { day: 151, verse: "Tudo o que é nascido de Deus vence o mundo; e esta é a vitória que vence o mundo: a nossa fé.", ref: "1 João 5,4", prayer: "Deus vencedor, que a minha fé seja a arma com que vejo o mundo. Em Ti sou mais do que vencedor sobre tudo o que me oprime." },
+      { day: 152, verse: "Esta é a confiança que temos nele: que se pedirmos alguma coisa segundo a sua vontade, ele nos ouve.", ref: "1 João 5,14", prayer: "Senhor que me ouves, que eu ore sempre alinhado à tua vontade. E quando minha vontade coincidir com a tua, que eu creia na certeza de ser ouvido." },
+      { day: 153, verse: "A graça e a paz de Deus Pai e de Jesus Cristo, seu Filho, sejam convosco, em verdade e amor.", ref: "2 João 1,3", prayer: "Pai e Filho, que a vossa graça e paz me acompanhem este dia. Que eu viva na verdade e no amor que vêm de Vós." },
+      { day: 154, verse: "Amado, rogo que sejas próspero em tudo e que tenhas saúde, assim como prospera a tua alma.", ref: "3 João 1,2", prayer: "Senhor da vida, que minha alma prospere em Ti antes de tudo. Que a saúde do espírito reflita na saúde do corpo e em todas as áreas da minha vida." },
+      { day: 155, verse: "Àquele que é poderoso para guardar-vos sem queda e apresentar-vos irrepreensíveis perante a sua glória com grande alegria.", ref: "Judas 1,24", prayer: "Senhor poderoso, guarda-me de cair e apresenta-me irrepreensível diante de Ti. Não pela minha força, mas pelo poder do teu amor e graça." },
+      { day: 156, verse: "Sede misericordiosos, como também vosso Pai é misericordioso.", ref: "Lucas 6,36", prayer: "Pai misericordioso, que minha vida reflita a tua misericórdia. Que eu perdoe e compadeça como Tu perdoas e compades com infinita ternura." },
+      { day: 157, verse: "Dai e ser-vos-á dado; boa medida, recalcada e transbordante vos darão no vosso regaço.", ref: "Lucas 6,38", prayer: "Senhor generoso, que eu aprenda a dar com liberdade e sem calcular. A medida com que dou é a medida com que recebo — ensina-me a ser dadivoso." },
+      { day: 158, verse: "Bem-aventurados os misericordiosos, porque eles alcançarão misericórdia.", ref: "Mateus 5,7", prayer: "Senhor, que eu seja uma pessoa de misericórdia. Que a compaixão que ofereço ao próximo abra meu coração para receber a tua misericórdia." },
+      { day: 159, verse: "Bem-aventurados os pacificadores, porque serão chamados filhos de Deus.", ref: "Mateus 5,9", prayer: "Pai da paz, que eu seja um instrumento de paz onde há discórdia. Que minha presença aproxime as pessoas e construa pontes de reconciliação." },
+      { day: 160, verse: "Bem-aventurados os puros de coração, porque eles verão a Deus.", ref: "Mateus 5,8", prayer: "Senhor, purifica o meu coração de toda a malícia, impureza e dobrez. Que meus olhos interiores sejam limpos para contemplar a tua glória." },
+      { day: 161, verse: "Vós sois a luz do mundo. Uma cidade edificada sobre um monte não se pode esconder.", ref: "Mateus 5,14", prayer: "Jesus, luz do mundo, que eu reflita a tua luz em tudo o que faço. Que minha vida ilumine as trevas ao meu redor sem me esconder por medo." },
+      { day: 162, verse: "Assim resplandeça a vossa luz diante dos homens, para que vejam as vossas boas obras e glorifiquem o vosso Pai que está nos céus.", ref: "Mateus 5,16", prayer: "Pai que está nos céus, que minhas obras sejam tão luminosas que levem as pessoas a Te glorificar, não a me elogiar a mim." },
+      { day: 163, verse: "Vós sois o sal da terra; ora, se o sal for insípido, com que se há de salgar?", ref: "Mateus 5,13", prayer: "Senhor, que eu não perca o sabor da fé e da santidade. Que minha presença no mundo seja como o sal que preserva e dá sabor à vida." },
+      { day: 164, verse: "Portanto, não vos preocupeis com o dia de amanhã, pois o dia de amanhã terá suas próprias preocupações.", ref: "Mateus 6,34", prayer: "Pai providente, que eu viva plenamente o hoje sem a ansiedade do amanhã. Tu tens o amanhã nas tuas mãos tanto quanto tens o hoje." },
+      { day: 165, verse: "Não julgueis, para que não sejais julgados.", ref: "Mateus 7,1", prayer: "Senhor justo e misericordioso, guarda minha língua e meu coração do julgamento fácil. Que eu olhe o próximo com a misericórdia que Tu me dispensas." },
+      { day: 166, verse: "Tudo o que quereis que os homens vos façam, fazei-o também a eles; porque esta é a lei e os profetas.", ref: "Mateus 7,12", prayer: "Senhor da regra de ouro, que eu trate os outros como quero ser tratado. Que esta lei simples governe todas as minhas relações." },
+      { day: 167, verse: "O que permanece em mim e eu nele, esse dá muito fruto; porque sem mim nada podeis fazer.", ref: "João 15,5", prayer: "Jesus, videira verdadeira, que eu permaneça enxertado em Ti. Todo o fruto que dou vem da tua seiva — que eu nunca me separe de Ti." },
+      { day: 168, verse: "A vossa alegria ficará completa. Pedi e recebereis.", ref: "João 16,24", prayer: "Senhor que prometes alegria completa, que eu peça com fé e receba com gratidão. Que a alegria que prometes se realize plenamente em mim." },
+      { day: 169, verse: "No mundo tendes tribulações; mas tende bom ânimo; eu venci o mundo.", ref: "João 16,33", prayer: "Cristo vencedor, que a tua vitória sobre o mundo seja a minha fonte de coragem em todas as tribulações. Com Tu do meu lado, o resultado já está decidido." },
+      { day: 170, verse: "Pai, quero que onde eu estiver, também estes que me deste estejam comigo, para que vejam a minha glória.", ref: "João 17,24", prayer: "Jesus que intercede por mim, obrigado por quereres que eu esteja onde Tu estás. Que minha vida aqui seja preparação para contemplar a tua glória." },
+      { day: 171, verse: "Recebereis poder, ao descer sobre vós o Espírito Santo.", ref: "Atos 1,8", prayer: "Espírito Santo, desce sobre mim com poder e com fogo. Que eu seja testemunha corajosa de Cristo até os confins da minha vida." },
+      { day: 172, verse: "Bendito seja o Deus e Pai de nosso Senhor Jesus Cristo, que nos abençoou com todas as bênçãos espirituais nos lugares celestiais em Cristo.", ref: "Efésios 1,3", prayer: "Pai de toda bênção, obrigado pelas bênçãos espirituais que derramastes sobre mim em Cristo. Que eu as receba com gratidão e as partilhe com generosidade." },
+      { day: 173, verse: "Porque pela graça sois salvos, mediante a fé; e isso não vem de vós, é dom de Deus.", ref: "Efésios 2,8", prayer: "Senhor da graça, que eu nunca tente ganhar a salvação por mérito próprio. É teu dom gratuito — que eu O receba com humildade e gratidão eterna." },
+      { day: 174, verse: "Somos feitura sua, criados em Cristo Jesus para as boas obras.", ref: "Efésios 2,10", prayer: "Artesão divino, que eu cumpra as boas obras que preparastes para mim. Que eu não desperdice o propósito para o qual fui criado em Cristo." },
+      { day: 175, verse: "Que o amor de Cristo, que excede todo o conhecimento, vos seja dado a conhecer.", ref: "Efésios 3,19", prayer: "Cristo de amor incomensurável, que eu experimente diariamente uma dimensão maior do teu amor. Que ele seja a realidade mais concreta da minha vida." },
+      { day: 176, verse: "Àquele que pode fazer muito mais abundantemente além de tudo o que pedimos ou pensamos, segundo o poder que opera em nós.", ref: "Efésios 3,20", prayer: "Deus de poder ilimitado, que eu alargu minha expectativa sobre o que podes fazer. Ages além de tudo o que peço ou imagino — que eu creia nisso!" },
+      { day: 177, verse: "Andai em amor, como também Cristo nos amou e se entregou a si mesmo por nós.", ref: "Efésios 5,2", prayer: "Jesus, que te entregastes por amor a mim, que eu caminhe diariamente no amor. Que cada passo meu seja motivado pela entrega generosa." },
+      { day: 178, verse: "Tomai toda a armadura de Deus, para que possais resistir no dia mau.", ref: "Efésios 6,13", prayer: "Senhor da batalha, visto hoje cada peça da tua armadura. Que eu esteja preparado para resistir no dia mau, firme pela tua força." },
+      { day: 179, verse: "Acima de tudo, tomai o escudo da fé, com o qual podereis apagar todos os dardos inflamados do maligno.", ref: "Efésios 6,16", prayer: "Senhor, que o escudo da fé seja minha primeira defesa. Que nenhum dardo do inimigo me atinja enquanto estou protegido pela fé em Ti." },
+      { day: 180, verse: "Tomai o capacete da salvação, e a espada do Espírito, que é a palavra de Deus.", ref: "Efésios 6,17", prayer: "Senhor, que a tua Palavra seja a espada que uso com destreza em toda batalha espiritual. Que eu a leia, medite e aplique como minha arma mais eficaz." },
+      { day: 181, verse: "O fruto do Espírito é amor, alegria, paz, paciência, benignidade, bondade, fidelidade, mansidão, domínio próprio.", ref: "Gálatas 5,22-23", prayer: "Espírito Santo, produz em mim todos estes frutos. Que a minha vida seja uma árvore fecunda que glorifica o Pai com cada fruto que dá." },
+      { day: 182, verse: "Levai os fardos uns dos outros e assim cumprireis a lei de Cristo.", ref: "Gálatas 6,2", prayer: "Senhor, que eu seja sensível ao peso que o próximo carrega. Que eu ajude a aliviar os fardos dos outros como Cristo aliviou os meus." },
+      { day: 183, verse: "Não nos cansemos de fazer o bem, pois, se não desanimarmos, ceifaremos no tempo próprio.", ref: "Gálatas 6,9", prayer: "Pai da paciência, que eu não me canse de fazer o bem mesmo sem ver resultados imediatos. A ceifa virá no tempo certo — que eu não desanime." },
+      { day: 184, verse: "Já não sou eu que vivo, mas Cristo vive em mim.", ref: "Gálatas 2,20", prayer: "Cristo que vives em mim, que eu diminua para que Tu cresças. Que minha vida seja cada vez mais a expressão de Ti e cada vez menos de mim." },
+      { day: 185, verse: "Cristo nos libertou para sermos livres. Permanecei, pois, firmes e não vos submetais de novo ao jugo da escravidão.", ref: "Gálatas 5,1", prayer: "Cristo libertador, que eu viva plenamente a liberdade que conquistastes para mim. Que eu não retorne voluntariamente a nenhum tipo de escravidão." },
+      { day: 186, verse: "É o Espírito quem dá testemunho, porque o Espírito é a verdade.", ref: "1 João 5,6", prayer: "Espírito de verdade, testemunha fiel, que eu me deixe guiar por Ti em todas as coisas. Que a tua voz seja mais forte que qualquer engano." },
+      { day: 187, verse: "O Senhor é fiel; ele os fortalecerá e os guardará do mal.", ref: "2 Tessalonicenses 3,3", prayer: "Senhor fiel, que a tua fidelidade seja minha segurança quando eu me sentir vulnerável. Tu me fortaleces e me guardas — nisto descansa minha fé." },
+      { day: 188, verse: "Que o próprio Senhor da paz vos dê paz em todo o tempo e de toda a maneira.", ref: "2 Tessalonicenses 3,16", prayer: "Senhor da paz, que a tua paz me acompanhe em todo o tempo e de toda a maneira. Que eu não busque a paz do mundo, mas a tua paz perfeita." },
+      { day: 189, verse: "Porque a palavra de Deus é viva e eficaz, e mais afiada do que qualquer espada de dois gumes.", ref: "Hebreus 4,12", prayer: "Senhor da Palavra viva, que a tua Escritura corte a ilusão e o engano da minha vida. Que ela penetre até o mais profundo do meu ser e me transforme." },
+      { day: 190, verse: "Aproximemo-nos com confiança do trono da graça, para alcançar misericórdia e achar graça em tempo oportuno.", ref: "Hebreus 4,16", prayer: "Deus de graça, venho confiante ao teu trono hoje. Recebe a minha oração e concede a misericórdia de que tanto preciso neste momento." },
+      { day: 191, verse: "Guardemos firmes a confissão da esperança, porque aquele que prometeu é fiel.", ref: "Hebreus 10,23", prayer: "Senhor fiel às promessas, que eu segure firme a confissão da minha esperança. Quando o desânimo atacar, que eu lembre que Tu és fiel." },
+      { day: 192, verse: "A fé é a certeza daquilo que esperamos e a prova das coisas que não vemos.", ref: "Hebreus 11,1", prayer: "Senhor da fé, que a minha certeza nas coisas que espero seja inabalável. Que eu veja com os olhos da fé o que os olhos do corpo ainda não alcançam." },
+      { day: 193, verse: "Sem fé é impossível agradar a Deus; porque é necessário que aquele que se aproxima de Deus creia que ele existe.", ref: "Hebreus 11,6", prayer: "Senhor, aumenta a minha fé. Que eu creia com certeza que existes e que recompensas os que Te buscam de coração sincero." },
+      { day: 194, verse: "Corramos com perseverança a corrida que nos está proposta, olhando para Jesus, o autor e consumador da fé.", ref: "Hebreus 12,1-2", prayer: "Jesus, autor e consumador da minha fé, que eu corra a corrida da vida com perseverança. Que meus olhos estejam sempre fixos em Ti." },
+      { day: 195, verse: "O Senhor é o meu auxílio, não temerei; que me fará o homem?", ref: "Hebreus 13,6", prayer: "Senhor meu auxílio, que o medo das pessoas não me paralise. Com Tu ao meu lado, nenhuma ameaça humana tem poder sobre mim." },
+      { day: 196, verse: "Jesus Cristo é o mesmo, ontem, hoje e para sempre.", ref: "Hebreus 13,8", prayer: "Cristo imutável, que a constância do teu amor e do teu caráter seja minha rocha em um mundo que muda a todo o momento." },
+      { day: 197, verse: "Se algum de vós tem falta de sabedoria, peça-a a Deus, que a todos dá liberalmente e não faz reprovação.", ref: "Tiago 1,5", prayer: "Deus de toda sabedoria, peço-Te hoje discernimento para as decisões da minha vida. Sei que darás com generosidade a quem pede com fé." },
+      { day: 198, verse: "Bem-aventurado o homem que suporta a tentação; porque depois de aprovado receberá a coroa da vida.", ref: "Tiago 1,12", prayer: "Senhor, que eu persevere nas tentações e provas da fé. A coroa da vida que prometestes é prêmio que vale qualquer sacrifício aqui." },
+      { day: 199, verse: "Toda a boa dádiva e todo o dom perfeito são lá do alto e descem do Pai das luzes.", ref: "Tiago 1,17", prayer: "Pai das luzes, obrigado por cada dom e dádiva que recebi. Que eu reconheça em cada coisa boa a tua mão generosa e Te glorifique." },
+      { day: 200, verse: "Sede cumpridores da palavra e não somente ouvintes.", ref: "Tiago 1,22", prayer: "Senhor da Palavra, que eu não me contente em ouvir e não agir. Que a tua Palavra transforme não só minha mente, mas minhas mãos e minha vida." },
+      { day: 201, verse: "Assim também a fé, se não tiver obras, é morta em si mesma.", ref: "Tiago 2,17", prayer: "Senhor da fé viva, que minha fé nunca seja apenas palavras, mas se expresse em obras concretas de amor e serviço ao próximo." },
+      { day: 202, verse: "Sujeitai-vos, pois, a Deus; resisti ao diabo, e ele fugirá de vós. Chegai-vos a Deus, e ele se chegará a vós.", ref: "Tiago 4,7-8", prayer: "Senhor, sujeito-me a Ti neste momento. Afasta de mim o adversário e aproxima-me do teu coração com toda a tua graça e misericórdia." },
+      { day: 203, verse: "Sede humildes diante do Senhor, e ele vos exaltará.", ref: "Tiago 4,10", prayer: "Senhor que exalta os humildes, guarda meu coração da soberba e do orgulho. Que eu me curve diante de Ti e deixe a Ti a tarefa de me levantar." },
+      { day: 204, verse: "Tem muita força a oração fervorosa do justo.", ref: "Tiago 5,16", prayer: "Senhor que ouve os justos, acende em mim o fogo do fervor na oração. Que minhas orações sejam ardentes e cheias de fé, pois têm grande poder." },
+      { day: 205, verse: "Conduzi-vos com honra entre os pagãos, para que, naquilo em que vos caluniarem como malfeitores, glorifiquem a Deus no dia da visitação, vendo as vossas boas obras.", ref: "1 Pedro 2,12", prayer: "Senhor, que minha conduta seja tão honrosa que até os que me criticam eventualmente Te glorifiquem. Que minha vida seja um testemunho irrefutável." },
+      { day: 206, verse: "Finalmente, sede todos de um mesmo sentir, compassivos, amando os irmãos como irmãos, misericordiosos e humildes.", ref: "1 Pedro 3,8", prayer: "Senhor da unidade, que minha comunidade de fé seja marcada por compaixão, amor fraterno e humildade genuína. Que eu seja parte desta unidade." },
+      { day: 207, verse: "Não devolveis mal por mal, nem insulto por insulto; antes, pelo contrário, bendizei.", ref: "1 Pedro 3,9", prayer: "Senhor da mansidão, quando forem injustos comigo, dá-me graça para abençoar e não maldizer. Que a tua bondade vença em mim qualquer impulso de vingança." },
+      { day: 208, verse: "Estai sempre prontos para responder a todo o que vos pedir a razão da esperança que há em vós.", ref: "1 Pedro 3,15", prayer: "Senhor da esperança, que eu esteja sempre pronto a dar razão desta fé que tenho. Que minha vida seja a primeira evidência da esperança que professo." },
+      { day: 209, verse: "Acima de tudo, tende amor intenso uns para com os outros, porque o amor cobre uma multidão de pecados.", ref: "1 Pedro 4,8", prayer: "Senhor, que eu ame com intensidade e generosidade. Que meu amor seja suficientemente grande para cobrir as falhas dos que estão ao meu redor." },
+      { day: 210, verse: "Sede sóbrios e vigilantes. Resistindo firmes na fé, sabendo que os mesmos sofrimentos são cumpridos pelos vossos irmãos no mundo.", ref: "1 Pedro 5,8-9", prayer: "Senhor, que eu permaneça sóbrio e vigilante, unido em espírito com meus irmãos que sofrem ao redor do mundo. A fé nos une nesta batalha." },
+      { day: 211, verse: "O Deus de toda a graça, que vos chamou para a sua eterna glória em Cristo Jesus, depois de haverdes sofrido um pouco, vos restaurará, firmará, fortalecerá e consolidará.", ref: "1 Pedro 5,10", prayer: "Deus de toda a graça, que após breve sofrimento me restaures completamente. A glória eterna é o horizonte que faz o sofrimento presente ser suportável." },
+      { day: 212, verse: "A graça e a paz vos sejam multiplicadas pelo pleno conhecimento de Deus e de Jesus, nosso Senhor.", ref: "2 Pedro 1,2", prayer: "Senhor, que o meu conhecimento de Ti cresça a cada dia. Quanto mais Te conheço, mais a tua graça e paz se multiplicam na minha vida." },
+      { day: 213, verse: "O Senhor não retarda a sua promessa; pelo contrário, ele é longânimo para convosco, não querendo que nenhum pereça.", ref: "2 Pedro 3,9", prayer: "Senhor paciente e misericordioso, que eu nunca interprete teu silêncio como descaso. Ages no tempo certo, querendo que todos sejam salvos." },
+      { day: 214, verse: "Crescei na graça e no conhecimento de nosso Senhor e Salvador Jesus Cristo.", ref: "2 Pedro 3,18", prayer: "Senhor Jesus, que eu nunca pare de crescer na tua graça e no teu conhecimento. Que cada dia me encontre mais próximo de Ti do que ontem." },
+      { day: 215, verse: "As misericórdias do Senhor são novas cada manhã. Grande é a tua fidelidade!", ref: "Lamentações 3,22-23", prayer: "Senhor de eterna fidelidade, obrigado pelas misericórdias novas desta manhã. Cada amanhecer é prova do teu amor que nunca se cansa." },
+      { day: 216, verse: "Afasta-te do mal e faz o bem; busca a paz e persegue-a.", ref: "Salmo 34,14", prayer: "Senhor da paz, que eu não seja apenas receptor de paz, mas um perseguidor ativo dela. Que eu busque construir paz em todo lugar onde estiver." },
+      { day: 217, verse: "Ele renova as minhas forças como as da águia.", ref: "Salmo 103,5", prayer: "Senhor renovador, renova hoje as minhas forças esgotadas. Como a águia muda sua plumagem e revoa, que eu seja renovado pelo teu poder." },
+      { day: 218, verse: "A misericórdia do Senhor é desde a eternidade até a eternidade sobre os que o temem.", ref: "Salmo 103,17", prayer: "Deus eterno, a tua misericórdia não tem fronteiras no tempo. Que eu viva mergulhado nessa misericórdia que vai desde sempre até para sempre." },
+      { day: 219, verse: "Quanto o oriente dista do ocidente, assim afastou de nós as nossas transgressões.", ref: "Salmo 103,12", prayer: "Pai misericordioso, obrigado por afastares meus pecados tão longe de mim. Que eu não carregue culpa que Tu já removeste — sou perdoado!" },
+      { day: 220, verse: "Que a formosura do Senhor, nosso Deus, seja sobre nós; confirma sobre nós a obra das nossas mãos.", ref: "Salmo 90,17", prayer: "Senhor formoso, que a tua beleza se reflita em mim. Confirma e abençoa o trabalho das minhas mãos para que produza frutos duradouros." },
+      { day: 221, verse: "Sacia-nos de manhã com a tua misericórdia, para que nos alegremos e nos regozijemos todos os nossos dias.", ref: "Salmo 90,14", prayer: "Senhor da manhã, sacia-me logo ao acordar com a tua misericórdia. Que o dia comece cheio de Ti para que a alegria dure o dia inteiro." },
+      { day: 222, verse: "Antes que os montes nascessem, ou que se formasse a terra e o mundo, de eternidade a eternidade, tu és Deus.", ref: "Salmo 90,2", prayer: "Deus eterno, antes de tudo existir, Tu eras. Que a eternidade do teu ser me encha de reverência e me liberte das angústias do tempo." },
+      { day: 223, verse: "Não vos conformeis com este século, mas transformai-vos pela renovação do vosso entendimento.", ref: "Romanos 12,2", prayer: "Senhor que transforma, não me deixa ser moldado pelos padrões do mundo. Renova o meu entendimento a cada dia pela luz da tua Palavra." },
+      { day: 224, verse: "O amor não pratica o mal ao próximo; portanto, o amor é o pleno cumprimento da lei.", ref: "Romanos 13,10", prayer: "Senhor do amor, que o meu amor ao próximo seja tão genuíno que nada de mal eu pratique. Que o amor seja a lei que governa todas as minhas ações." },
+      { day: 225, verse: "Que o Deus de esperança vos encha de toda alegria e paz no crerdes, para que abundeis em esperança pelo poder do Espírito Santo.", ref: "Romanos 15,13", prayer: "Deus de toda esperança, enche-me de alegria e paz. Que o Espírito Santo faça a esperança transbordar de mim como um rio de água viva." },
+      { day: 226, verse: "Mas graças a Deus, que nos dá a vitória por meio de nosso Senhor Jesus Cristo.", ref: "1 Coríntios 15,57", prayer: "Deus da vitória, obrigado por me dares a vitória em Cristo. Que eu viva como vencedor, porque a vitória já está garantida pela ressurreição." },
+      { day: 227, verse: "Em tudo isso somos mais do que vencedores por meio daquele que nos amou.", ref: "Romanos 8,37", prayer: "Cristo que me amas, sou mais do que vencedor em Ti. Que eu nunca me comporte como derrotado quando o vencedor mora em mim." },
+      { day: 228, verse: "Nada façais por espírito de discórdia ou por vanglória, mas por humildade, considerando cada um os outros superiores a si mesmo.", ref: "Filipenses 2,3", prayer: "Senhor humilde e manso, que eu coloque os outros acima de mim em humildade genuína. Que a discórdia e a vanglória não encontrem lugar em mim." },
+      { day: 229, verse: "Buscai as coisas que são de cima, onde Cristo está, assentado à direita de Deus.", ref: "Colossenses 3,1", prayer: "Cristo que reinas nas alturas, eleva os meus pensamentos e desejos ao que é de cima. Que eu não fique preso ao que é passageiro aqui embaixo." },
+      { day: 230, verse: "Tudo o que fizerdes, em palavra ou em obra, fazei-o tudo em nome do Senhor Jesus, dando graças a Deus Pai por meio dele.", ref: "Colossenses 3,17", prayer: "Senhor Jesus, consagro-Te cada palavra e cada obra deste dia. Que tudo seja feito em Teu nome e para a Tua glória." },
+      { day: 231, verse: "Perseverai na oração, vigilantes nela, com ação de graças.", ref: "Colossenses 4,2", prayer: "Senhor da oração, que eu persevere no diálogo contigo sem me cansar. Que a vigilância e a gratidão façam parte de toda a minha vida de oração." },
+      { day: 232, verse: "Que a palavra de Cristo habite em vós ricamente, em toda a sabedoria, instruindo-vos e admoestando-vos uns aos outros.", ref: "Colossenses 3,16", prayer: "Cristo, que tua Palavra habite em mim em riqueza e plenitude. Que ela me instrua, me corrija e me torne um instrumento de edificação para os outros." },
+      { day: 233, verse: "Tudo posso naquele que me fortalece.", ref: "Filipenses 4,13", prayer: "Cristo minha força, que eu recorra a Ti antes de dizer que não consigo. Em Ti, tudo é possível — que esta verdade governe a minha vida." },
+      { day: 234, verse: "O meu Deus suprirá todas as vossas necessidades segundo as suas riquezas em glória em Cristo Jesus.", ref: "Filipenses 4,19", prayer: "Deus de glória infinita, que eu não duvide da tua capacidade de suprir. Tuas riquezas em glória são ilimitadas — confiante apresento minhas necessidades." },
+      { day: 235, verse: "Tudo é possível para aquele que crê.", ref: "Marcos 9,23", prayer: "Senhor de todo o possível, aumenta a minha fé. Que as palavras 'não é possível' saiam do meu vocabulário, pois com Ti tudo pode ser feito." },
+      { day: 236, verse: "Ide por todo o mundo e pregai o evangelho a toda criatura.", ref: "Marcos 16,15", prayer: "Senhor da missão, que eu me sinta chamado a anunciar o teu amor onde quer que vá. Que minha vida seja boa-nova para todo aquele que encontrar." },
+      { day: 237, verse: "Eis que faço novas todas as coisas. E disse-me: Escreve, porque estas palavras são fiéis e verdadeiras.", ref: "Apocalipse 21,5", prayer: "Deus que renova tudo, faz novas as coisas velhas e cansadas na minha vida. Que a tua renovação alcance cada área que precisa de recomeço." },
+      { day: 238, verse: "Eu sou o Alfa e o Ômega, o início e o fim. A quem tiver sede, eu lhe darei de graça da fonte da água da vida.", ref: "Apocalipse 21,6", prayer: "Senhor do começo e do fim, que eu beba da fonte de água da vida que ofereces gratuitamente. Que a tua graça sacie toda a minha sede." },
+      { day: 239, verse: "O Espírito e a noiva dizem: Vem. Aquele que ouvir, diga: Vem. Aquele que tiver sede venha; quem quiser receba de graça a água da vida.", ref: "Apocalipse 22,17", prayer: "Senhor Jesus, venha! Que eu seja parte do coro que Te clama. Bebo hoje da tua água da vida e anuncio aos sedentos que ela está disponível." },
+      { day: 240, verse: "Graças te dou pelo fato de seres maravilhoso e de minhas obras serem maravilhosas; minha alma sabe-o muito bem.", ref: "Salmo 139,14", prayer: "Criador maravilhoso, que eu reconheça a beleza e o milagre de como fui criado. Que a admiração por Ti se expresse em amor pela minha própria vida." },
+      { day: 241, verse: "Vede que grande amor nos concedeu o Pai, a ponto de sermos chamados filhos de Deus. E realmente o somos!", ref: "1 João 3,1", prayer: "Pai amado, que maravilha ser chamado teu filho! Que eu viva à altura dessa dignidade e nunca deixe de admirar a imensidão deste amor." },
+      { day: 242, verse: "Amados, se Deus nos amou de tal maneira, nós também devemos amar uns aos outros.", ref: "1 João 4,11", prayer: "Senhor, o teu amor por mim é o modelo e a fonte do meu amor ao próximo. Que eu ame os outros com a mesma gratuidade e intensidade com que fui amado." },
+      { day: 243, verse: "Como é bom e como é agradável que os irmãos vivam em unidade!", ref: "Salmo 133,1", prayer: "Senhor da unidade, que eu seja construtor de comunhão e harmonia onde estiver. Que eu nunca seja causa de divisão entre os irmãos." },
+      { day: 244, verse: "Cada um ponha ao serviço dos outros o dom que recebeu, como bons despenseiros da multiforme graça de Deus.", ref: "1 Pedro 4,10", prayer: "Senhor dos dons, que eu identifique e use os dons que me deste em serviço generoso aos outros. Que nenhum dom seja desperdiçado por timidez ou egoísmo." },
+      { day: 245, verse: "O Senhor cumprirá o seu propósito em mim; a tua bondade dura para sempre, Senhor; não abandones a obra das tuas mãos.", ref: "Salmo 138,8", prayer: "Senhor que me completa, que eu confie que terminarás o que começastes em mim. Sou obra das tuas mãos — Tu não abandonas o que é teu." },
+      { day: 246, verse: "Inclina a mim o teu ouvido e apressa-te para me livrar; sê para mim uma rocha fortaleza.", ref: "Salmo 31,2", prayer: "Minha rocha fortaleza, inclina o teu ouvido à minha oração hoje. Que a velocidade do teu socorro me surpreenda e fortaleça a minha fé." },
+      { day: 247, verse: "Nas tuas mãos entrego o meu espírito; tu me resgataste, Senhor, Deus fiel.", ref: "Salmo 31,5", prayer: "Senhor fiel, nas tuas mãos deposito meu espírito com total confiança. Tu que me resgataste cuidarás de mim para sempre." },
+      { day: 248, verse: "Louvai o Senhor, todas as nações! Celebrai-o, todos os povos! Porque é grande o seu amor por nós, e a fidelidade do Senhor é eterna.", ref: "Salmo 117,1-2", prayer: "Senhor de todos os povos, que meu louvor se una ao louvor universal que sobe a Ti de toda a terra. Teu amor e fidelidade merecem toda a glória." },
+      { day: 249, verse: "Bem-aventurado o homem que persevera na provação, porque depois de aprovado receberá a coroa da vida que o Senhor prometeu àqueles que o amam.", ref: "Tiago 1,12", prayer: "Senhor das coroas, que eu persevere nesta prova. A coroa da vida que prometeste aos que Te amam vale cada lágrima e cada esforço." },
+      { day: 250, verse: "Resisti ao diabo, e ele fugirá de vós. Chegai-vos a Deus, e ele se chegará a vós.", ref: "Tiago 4,7-8", prayer: "Senhor meu forte, com a tua autoridade resisto ao inimigo. E me aproximo de Ti com todo o meu coração, pois sei que Te aproximas de mim." },
+      { day: 251, verse: "Toda boa dádiva e todo dom perfeito procedem do alto e descem do Pai das luzes.", ref: "Tiago 1,17", prayer: "Pai das luzes, que eu reconheça Tua mão em cada bem que recebo. Que a gratidão seja minha resposta permanente às tuas dádivas inesgotáveis." },
+      { day: 252, verse: "Tende paciência, pois, irmãos, até à vinda do Senhor. Vede como o lavrador aguarda o precioso fruto da terra, esperando com paciência.", ref: "Tiago 5,7", prayer: "Senhor que virás, ensina-me a paciência do lavrador que espera a chuva. Que eu aguarde com fé a colheita das tuas promessas no tempo certo." },
+      { day: 253, verse: "A oração feita com fé salvará o enfermo, e o Senhor o levantará.", ref: "Tiago 5,15", prayer: "Senhor que curas, elevo hoje à tua presença todos os enfermos. Que a oração feita com fé seja o canal pela qual a tua cura e restauração chegam." },
+      { day: 254, verse: "Deus resiste aos soberbos, mas dá graça aos humildes.", ref: "Tiago 4,6", prayer: "Senhor da graça, guarda meu coração da soberba que afasta de Ti. Que eu seja humilde o suficiente para receber toda a graça que deseja me dar." },
+      { day: 255, verse: "Sujeitai-vos, portanto, a Deus. Resisti ao diabo, e ele fugirá de vós.", ref: "Tiago 4,7", prayer: "Senhor, sujeito-me completamente à tua autoridade neste momento. Esta submissão me dá o poder de resistir ao inimigo — que ele fuja diante de Ti." },
+      { day: 256, verse: "A bênção do Senhor é que enriquece, e não lhe acrescenta trabalho penoso.", ref: "Provérbios 10,22", prayer: "Senhor providente, que eu busque a tua bênção acima da prosperidade conquistada pelo esforço humano. A bênção que vem de Ti é verdadeiro enriquecimento." },
+      { day: 257, verse: "O nome do Senhor é uma torre forte; o justo corre para ela e está a salvo.", ref: "Provérbios 18,10", prayer: "Torre forte, que eu corra para o teu nome em qualquer perigo. O teu nome é proteção — que eu o invoque com fé em toda necessidade." },
+      { day: 258, verse: "A língua tem poder sobre a vida e a morte; os que a cultivam comerão os seus frutos.", ref: "Provérbios 18,21", prayer: "Senhor, guarda a minha língua do mal. Que minhas palavras sejam fonte de vida para quem as ouve, nunca instrumento de dor e destruição." },
+      { day: 259, verse: "O coração do homem pode fazer muitos planos, mas o que se realiza é o desígnio do Senhor.", ref: "Provérbios 19,21", prayer: "Senhor de todo propósito, que os meus planos estejam alinhados ao teu desígnio. Que eu tenha a sabedoria de discernir Tua vontade antes de agir." },
+      { day: 260, verse: "Na casa do justo há grande riqueza, mas o homem insensato destrói o que tem.", ref: "Provérbios 21,20", prayer: "Senhor, que eu seja prudente na administração de tudo o que me deste. Que eu preserve as bênçãos recebidas com sabedoria e responsabilidade." },
+      { day: 261, verse: "Instrui o jovem no caminho em que deve andar; e, ainda quando envelhecer, não se desviará dele.", ref: "Provérbios 22,6", prayer: "Senhor da sabedoria, que eu plante boas sementes de fé nas próximas gerações. Que os jovens ao meu redor cresçam conhecendo o teu caminho." },
+      { day: 262, verse: "Quando não há visão profética o povo fica sem freio, mas bem-aventurado quem guarda a lei.", ref: "Provérbios 29,18", prayer: "Senhor, que eu viva com a visão do teu Reino como norte da minha vida. Que a tua Palavra seja o freio que me guarda no caminho certo." },
+      { day: 263, verse: "O temor do Senhor é o princípio da sabedoria; bom entendimento têm todos os que praticam os seus mandamentos.", ref: "Salmo 111,10", prayer: "Senhor digno de toda reverência, que o meu temor a Ti seja o início de toda a sabedoria. Que eu pratique Teus mandamentos como caminho para o verdadeiro entendimento." },
+      { day: 264, verse: "Aquele que habita no esconderijo do Altíssimo, à sombra do Onipotente descansará.", ref: "Salmo 91,1", prayer: "Altíssimo Senhor, que eu habite no teu esconderijo sagrado. Que a sombra do Onipotente seja o lugar onde encontro descanso verdadeiro." },
+      { day: 265, verse: "Pois aos seus anjos dará ordens a teu respeito, para que te guardem em todos os teus caminhos.", ref: "Salmo 91,11", prayer: "Senhor dos anjos, obrigado por ordenares aos teus mensageiros que me guardem. Que eu caminhe confiante sabendo que sou acompanhado por eles." },
+      { day: 266, verse: "Ele me invocará, e eu lhe responderei; na tribulação estarei com ele; eu o livrarei e o glorificarei.", ref: "Salmo 91,15", prayer: "Senhor fiel que respondes ao clamor, que eu Te invoque com fé em toda tribulação. Sei que estarás comigo, me livrará e me glorificará no teu tempo." },
+      { day: 267, verse: "Far-lo-ei saciar de longos dias, e lhe mostrarei a minha salvação.", ref: "Salmo 91,16", prayer: "Senhor da vida plena, que eu viva com plenitude e Te contemple em salvação. Que os dias que me deres sejam cheios de significado e de graça." },
+      { day: 268, verse: "Cobrir-te-á com as suas penas, e debaixo das suas asas te abrigarás; a sua fidelidade é escudo e broquel.", ref: "Salmo 91,4", prayer: "Senhor protetor, que eu me abrigue sob as tuas asas em cada tempestade. A tua fidelidade é escudo que me cobre de todos os lados." },
+      { day: 269, verse: "Não temerás o terror da noite, nem a seta que voa de dia.", ref: "Salmo 91,5", prayer: "Senhor do dia e da noite, que eu não tema os perigos visíveis nem os invisíveis. A tua proteção cobre cada hora do dia e cada sombra da noite." },
+      { day: 270, verse: "Pois fizeste do Senhor o teu refúgio, do Altíssimo a tua habitação.", ref: "Salmo 91,9", prayer: "Meu refúgio e habitação, que eu faça morada em Ti. Que o Altíssimo seja não apenas meu auxílio em crises, mas meu lar permanente." },
+      { day: 271, verse: "Somente com os teus olhos contemplarás e verás a recompensa dos ímpios.", ref: "Salmo 91,8", prayer: "Senhor da justiça, que eu confie na tua justiça perfeita e não tome vingança por minha conta. O desfecho de tudo está nas tuas mãos soberanas." },
+      { day: 272, verse: "Nenhum mal te sucederá, e praga nenhuma chegará à tua tenda.", ref: "Salmo 91,10", prayer: "Senhor protetor, que Tua promessa de proteção seja real na minha vida e na vida da minha família. Cobre nossa morada com o poder do teu amor." },
+      { day: 273, verse: "Bem-aventurado aquele que lê e os que ouvem as palavras desta profecia e guardam as coisas nela escritas.", ref: "Apocalipse 1,3", prayer: "Senhor da revelação, que eu seja um guardador fiel da tua Palavra. Que minha leitura da Escritura me transforme e me prepare para o teu retorno." },
+      { day: 274, verse: "Ao vencedor, concederei que se sente comigo no meu trono, assim como também eu venci e me assentei com meu Pai no seu trono.", ref: "Apocalipse 3,21", prayer: "Cristo vencedor, que eu persevere até ao fim. A promessa de sentar contigo no trono é a maior motivação para não desistir jamais." },
+      { day: 275, verse: "Eis que estou à porta e bato; se alguém ouvir a minha voz e abrir a porta, entrarei nele e cearei com ele, e ele comigo.", ref: "Apocalipse 3,20", prayer: "Jesus que bates à minha porta, abre-me completamente. Entra na minha vida, ceia comigo e faz da minha vida a tua morada eterna." },
+      { day: 276, verse: "No mundo tendes tribulações; mas tende bom ânimo. Eu venci o mundo.", ref: "João 16,33", prayer: "Cristo vencedor do mundo, que o teu ânimo seja o meu ânimo nas tribulações. Não carrego o peso sozinho — Tu vencestes e eu venceio em Ti." },
+      { day: 277, verse: "Não te deixes vencer pelo mal, mas vence o mal com o bem.", ref: "Romanos 12,21", prayer: "Senhor do bem, que eu nunca responda ao mal com mal. Que o bem que faço seja mais poderoso que qualquer maldade que me atinja." },
+      { day: 278, verse: "Portanto, encorajai-vos uns aos outros e edificai-vos mutuamente, como de fato já o fazeis.", ref: "1 Tessalonicenses 5,11", prayer: "Senhor da edificação, que eu seja alguém que encoraja e edifica. Que minhas palavras levem os outros a cima, nunca para baixo." },
+      { day: 279, verse: "Alegrai-vos na esperança, sede pacientes na tribulação, perseverai na oração.", ref: "Romanos 12,12", prayer: "Senhor da tríplice virtude, que eu me alegre na esperança, suporte com paciência a tribulação e persevere sempre na oração a Ti." },
+      { day: 280, verse: "A caridade tudo suporta, tudo crê, tudo espera, tudo tolera.", ref: "1 Coríntios 13,7", prayer: "Senhor da caridade perfeita, infunde em mim este amor que suporta tudo. Que nada quebre meu amor ao próximo, pois o amor nunca falha." },
+      { day: 281, verse: "Agora vemos como por espelho, em enigma, mas então veremos face a face; agora conheço em parte, mas então conhecerei como também sou conhecido.", ref: "1 Coríntios 13,12", prayer: "Senhor da revelação plena, que a esperança do encontro face a face me sustente. Um dia Te verei claramente — que este dia me mova a viver bem agora." },
+      { day: 282, verse: "Deus escolheu o que era fraco perante o mundo para confundir o que é forte.", ref: "1 Coríntios 1,27", prayer: "Deus que escolhes os fracos, obrigado por me escolheres apesar das minhas limitações. Que a minha fraqueza seja o palco da tua força e glória." },
+      { day: 283, verse: "Não me envergonho do Evangelho, pois ele é o poder de Deus para a salvação de todo aquele que crê.", ref: "Romanos 1,16", prayer: "Senhor do Evangelho, que eu nunca me envergonhe de Ti. Que eu proclame com coragem a boa-nova que tem o poder de salvar toda a humanidade." },
+      { day: 284, verse: "Quem nos separará do amor de Cristo? A tribulação, ou a angústia, ou a perseguição, ou a fome, ou a nudez, ou o perigo, ou a espada?", ref: "Romanos 8,35", prayer: "Cristo de amor eterno, que nada me separe de Ti. Cada dificuldade é oportunidade de comprovar que o teu amor é mais forte do que qualquer adversidade." },
 
       // ════════════════════════════════════════════════════════
       //  DIA 285 — 12 de OUTUBRO — NOSSA SENHORA APARECIDA ✨
       // ════════════════════════════════════════════════════════
-      { day: 285, verse: "Mãe Aparecida, cobre-nos com o teu manto sagrado. Tu, que foste encontrada nas águas do Paraíba, mostra ao Brasil inteiro que és nossa Mãe e que teu Filho nos ama sem medida. Que a tua intercessão nos livre de todo o mal e que a tua ternura nos conduza sempre ao coração de Jesus.", ref: "Nossa Senhora Aparecida — Padroeira do Brasil" },
+      { day: 285, verse: "Mãe Aparecida, cobre-nos com o teu manto sagrado. Tu, que foste encontrada nas águas do Paraíba, mostra ao Brasil inteiro que és nossa Mãe e que teu Filho nos ama sem medida. Que a tua intercessão nos livre de todo o mal e que a tua ternura nos conduza sempre ao coração de Jesus.", ref: "Nossa Senhora Aparecida — Padroeira do Brasil", prayer: "Nossa Senhora Aparecida, Padroeira do Brasil, intercede por nós junto ao teu Filho Jesus. Cobre com o teu sagrado manto toda a nossa nação. Que o Brasil seja teu e de Cristo para sempre. Amém." },
 
-      { day: 286, verse: "A minha alma glorifica o Senhor, o meu espírito se alegra em Deus, meu Salvador.", ref: "Lucas 1,46-47" },
-      { day: 287, verse: "Eu sou a serva do Senhor; faça-se em mim segundo a tua palavra.", ref: "Lucas 1,38" },
-      { day: 288, verse: "Bem-aventurada és tu entre as mulheres, e bendito é o fruto do teu ventre!", ref: "Lucas 1,42" },
-      { day: 289, verse: "Todas as gerações me chamarão bem-aventurada; porque o Poderoso me fez grandes coisas.", ref: "Lucas 1,48-49" },
-      { day: 290, verse: "Ele socorreu Israel, seu servo, lembrando-se da sua misericórdia, como prometera a nossos pais.", ref: "Lucas 1,54-55" },
-      { day: 291, verse: "O que é impossível aos homens é possível a Deus.", ref: "Lucas 18,27" },
-      { day: 292, verse: "Assim como o Pai me amou, também eu vos amei; permanecei no meu amor.", ref: "João 15,9" },
-      { day: 293, verse: "Isto vos digo para que a minha alegria permaneça em vós e a vossa alegria seja completa.", ref: "João 15,11" },
-      { day: 294, verse: "Não sois mais servos, mas amigos, porque vos dei a conhecer tudo o que ouvi de meu Pai.", ref: "João 15,15" },
-      { day: 295, verse: "Não fostes vós que me escolhestes, mas eu é que vos escolhi e vos designei.", ref: "João 15,16" },
-      { day: 296, verse: "Envio-vos como cordeiros no meio de lobos. Sede prudentes como serpentes e simples como pombas.", ref: "Mateus 10,16" },
-      { day: 297, verse: "Até os cabelos da vossa cabeça estão todos contados. Não tenhais medo; valeis mais do que muitos pardais.", ref: "Mateus 10,30-31" },
-      { day: 298, verse: "Eis que estou convosco todos os dias, até à consumação dos séculos.", ref: "Mateus 28,20" },
-      { day: 299, verse: "Ide, portanto, e fazei discípulos de todas as nações, batizando-os em nome do Pai, do Filho e do Espírito Santo.", ref: "Mateus 28,19" },
-      { day: 300, verse: "Com efeito, a lei foi dada por intermédio de Moisés; a graça e a verdade vieram por Jesus Cristo.", ref: "João 1,17" },
-      { day: 301, verse: "O Senhor é minha força e meu escudo. Nele confiou meu coração, e fui socorrido.", ref: "Salmo 28,7" },
-      { day: 302, verse: "Minha boca louvará o Senhor, e toda a carne bendirá o seu santo nome.", ref: "Salmo 145,21" },
-      { day: 303, verse: "Louvai o Senhor, porque é bom cantar louvores ao nosso Deus.", ref: "Salmo 147,1" },
-      { day: 304, verse: "O Senhor sara os de coração partido e cuida das suas feridas.", ref: "Salmo 147,3" },
-      { day: 305, verse: "Grande é o nosso Senhor e muito poderoso; o seu entendimento é incomensurável.", ref: "Salmo 147,5" },
-      { day: 306, verse: "Cantai ao Senhor um cântico novo; louvai-o na assembleia dos santos.", ref: "Salmo 149,1" },
-      { day: 307, verse: "Louvai a Deus no seu santuário; louvai-o no firmamento do seu poder!", ref: "Salmo 150,1" },
-      { day: 308, verse: "Que tudo o que respira louve ao Senhor! Aleluia!", ref: "Salmo 150,6" },
-      { day: 309, verse: "Eis que estou para realizar algo novo; já está brotando — não o percebeis?", ref: "Isaías 43,19" },
-      { day: 310, verse: "Abrirei rios em lugares áridos e fontes no meio dos desertos.", ref: "Isaías 43,19-20" },
-      { day: 311, verse: "Tu és meu servo; não te desampararei. Não temas, porque és meu.", ref: "Isaías 43,1" },
-      { day: 312, verse: "Eu sou o Senhor, teu Deus, que te ensina o que é útil, que te guia pelo caminho que deves seguir.", ref: "Isaías 48,17" },
-      { day: 313, verse: "Se tu permaneceres em mim e as minhas palavras permanecerem em vós, pedireis o que quiserdes e isso vos será dado.", ref: "João 15,7" },
-      { day: 314, verse: "A glória de Deus é o homem plenamente vivo.", ref: "Santo Ireneu de Lião" },
-      { day: 315, verse: "Sois templo de Deus e o Espírito de Deus habita em vós.", ref: "1 Coríntios 3,16" },
-      { day: 316, verse: "O corpo não é para a imoralidade, mas para o Senhor, e o Senhor é para o corpo.", ref: "1 Coríntios 6,13" },
-      { day: 317, verse: "Glorificai, pois, a Deus no vosso corpo.", ref: "1 Coríntios 6,20" },
-      { day: 318, verse: "Pois a sabedoria deste mundo é loucura para Deus.", ref: "1 Coríntios 3,19" },
-      { day: 319, verse: "Se alguém pensa ser sábio neste século, torne-se louco para que se faça sábio em Cristo.", ref: "1 Coríntios 3,18" },
-      { day: 320, verse: "Da fraqueza ele me deu força, da covardia me deu ousadia, da morte ele me deu a vida.", ref: "Inspirado em 2 Coríntios 12,9" },
-      { day: 321, verse: "A minha graça te basta, porque é na fraqueza que o poder se manifesta em toda a sua plenitude.", ref: "2 Coríntios 12,9" },
-      { day: 322, verse: "De bom grado me gloriarei nas minhas fraquezas, para que o poder de Cristo repouse sobre mim.", ref: "2 Coríntios 12,9" },
-      { day: 323, verse: "Ele que começou em vós esta boa obra a levará a cabo até ao Dia de Cristo Jesus.", ref: "Filipenses 1,6" },
-      { day: 324, verse: "Para mim, viver é Cristo e morrer é lucro.", ref: "Filipenses 1,21" },
-      { day: 325, verse: "Humilhou-se a si mesmo e foi obediente até à morte, e morte de cruz. Por isso Deus o exaltou.", ref: "Filipenses 2,8-9" },
-      { day: 326, verse: "Quanto ao mais, irmãos, tudo o que é verdadeiro, tudo o que é honesto, tudo o que é justo, tudo o que é puro — pensai nestas coisas.", ref: "Filipenses 4,8" },
-      { day: 327, verse: "Aprendi a estar contente em qualquer situação em que me encontre.", ref: "Filipenses 4,11" },
-      { day: 328, verse: "Seja a vossa moderação conhecida de todos os homens. O Senhor está próximo.", ref: "Filipenses 4,5" },
-      { day: 329, verse: "O meu Deus suprirá todas as vossas necessidades segundo as suas riquezas em glória.", ref: "Filipenses 4,19" },
-      { day: 330, verse: "Colocai nas mãos de Deus todas as vossas preocupações, porque ele tem cuidado de vós.", ref: "1 Pedro 5,7" },
-      { day: 331, verse: "Sede sempre humildes, dóceis e pacientes, suportando-vos uns aos outros com amor.", ref: "Efésios 4,2" },
-      { day: 332, verse: "Não deixeis que o sol se ponha sobre o vosso estado de ira.", ref: "Efésios 4,26" },
-      { day: 333, verse: "Sede bondosos uns para com os outros, misericordiosos, perdoando-vos mutuamente.", ref: "Efésios 4,32" },
-      { day: 334, verse: "Andai com sabedoria para com os de fora, aproveitando bem o tempo.", ref: "Colossenses 4,5" },
-      { day: 335, verse: "Que a vossa palavra seja sempre agradável, temperada com sal, para saberdes responder a cada um.", ref: "Colossenses 4,6" },
-      { day: 336, verse: "Pois nele vivemos, nos movemos e existimos; somos também da sua raça.", ref: "Atos 17,28" },
-      { day: 337, verse: "Não existe outro nome debaixo do céu dado aos homens pelo qual devamos ser salvos.", ref: "Atos 4,12" },
-      { day: 338, verse: "Todos quantos o receberam, deu-lhes o poder de se tornarem filhos de Deus.", ref: "João 1,12" },
-      { day: 339, verse: "O Verbo se fez carne e habitou entre nós, e nós vimos a sua glória.", ref: "João 1,14" },
-      { day: 340, verse: "Eis o Cordeiro de Deus, que tira o pecado do mundo!", ref: "João 1,29" },
-      { day: 341, verse: "Que buscais? Vinde e vede.", ref: "João 1,38-39" },
-      { day: 342, verse: "Raboni — que significa Mestre. Alegrou-se Maria quando o viu ressuscitado.", ref: "João 20,16" },
-      { day: 343, verse: "Paz a vós! Assim como o Pai me enviou, também eu vos envio.", ref: "João 20,21" },
-      { day: 344, verse: "Bem-aventurados os que não viram e creram.", ref: "João 20,29" },
-      { day: 345, verse: "Pedro respondeu: Senhor, a quem iremos? Tu tens palavras de vida eterna.", ref: "João 6,68" },
-      { day: 346, verse: "Meu alimento é fazer a vontade daquele que me enviou e realizar a sua obra.", ref: "João 4,34" },
-      { day: 347, verse: "Eu vim para que todos tenham vida e a tenham em abundância.", ref: "João 10,10" },
-      { day: 348, verse: "Ninguém tira a minha vida; sou eu que a entrego livremente.", ref: "João 10,18" },
-      { day: 349, verse: "Conhecereis a verdade e a verdade vos libertará.", ref: "João 8,32" },
-      { day: 350, verse: "Antes que Abraão existisse, eu sou.", ref: "João 8,58" },
-      { day: 351, verse: "Filho, vai, a tua fé te salvou. E no mesmo momento o cego recobrou a vista.", ref: "Marcos 10,52" },
-      { day: 352, verse: "Mulher, grande é a tua fé! Que te aconteça como desejas.", ref: "Mateus 15,28" },
-      { day: 353, verse: "Tua fé te salvou; vai em paz!", ref: "Lucas 7,50" },
-      { day: 354, verse: "Que a vossa fé não se apoie na sabedoria dos homens, mas no poder de Deus.", ref: "1 Coríntios 2,5" },
-      { day: 355, verse: "Andamos por fé, e não por visão.", ref: "2 Coríntios 5,7" },
-      { day: 356, verse: "Aquele que acredita no Filho tem a vida eterna.", ref: "João 3,36" },
-      { day: 357, verse: "A paz eu vos deixo, a minha paz eu vos dou; não a dou como o mundo a dá.", ref: "João 14,27" },
-      { day: 358, verse: "Consolai, consolai o meu povo — diz o vosso Deus. Falai ao coração de Jerusalém.", ref: "Isaías 40,1-2" },
-      { day: 359, verse: "Uma voz clama no deserto: Preparai o caminho do Senhor, endireitai as suas veredas.", ref: "Isaías 40,3" },
-      { day: 360, verse: "Ele apascenta o seu rebanho como um pastor; reúne os cordeiros nos seus braços e os carrega junto ao peito.", ref: "Isaías 40,11" },
-      { day: 361, verse: "Os que esperam no Senhor renovam as forças; sobem nos ares com asas como de águias.", ref: "Isaías 40,31" },
-      { day: 362, verse: "Eis que venho logo; a minha recompensa está comigo, para dar a cada um segundo as suas obras.", ref: "Apocalipse 22,12" },
-      { day: 363, verse: "Louvado sejas, Senhor, por nossa irmã água, tão útil, humilde, preciosa e pura.", ref: "São Francisco de Assis — Cântico das Criaturas" },
-      { day: 364, verse: "Ensinai-me, Senhor, os teus caminhos; guiai-me nas vossas veredas, por causa dos meus inimigos.", ref: "Salmo 25,4-5" },
-      { day: 365, verse: "Eis que eu estou convosco todos os dias até à consumação dos séculos. A graça do Senhor Jesus seja com todos vós. Amém.", ref: "Mateus 28,20 / Apocalipse 22,21" }
+      { day: 286, verse: "A minha alma engrandece o Senhor, e o meu espírito se alegra em Deus, meu Salvador.", ref: "Lucas 1,46-47", prayer: "Senhor que enches de alegria, que minha alma, como a de Maria, engrandeça a Ti. Que o teu nome seja glorificado na minha história como foi na história dela." },
+      { day: 287, verse: "Eis a serva do Senhor; faça-se em mim segundo a tua palavra.", ref: "Lucas 1,38", prayer: "Senhor, como Maria disse sim, que eu também diga: 'Faça-se em mim segundo a tua vontade.' Que o meu sim seja total, confiante e cheio de amor." },
+      { day: 288, verse: "Bendita és tu entre as mulheres, e bendito é o fruto do teu ventre!", ref: "Lucas 1,42", prayer: "Senhor Jesus, fruto bendito do ventre de Maria, que eu Te acolha hoje em minha vida como Isabel acolheu tua Mãe: com alegria e reverência." },
+      { day: 289, verse: "Todas as gerações me chamarão bem-aventurada, porque o Poderoso fez em mim grandes coisas.", ref: "Lucas 1,48-49", prayer: "Deus que faz grandes coisas, faze grandes coisas também em mim. Que minha vida seja testemunho do teu poder que transforma e eleva os humildes." },
+      { day: 290, verse: "Socorreu Israel, seu servo, lembrando-se da sua misericórdia, como tinha prometido a nossos pais.", ref: "Lucas 1,54-55", prayer: "Deus fiel às promessas, que Tu socorras também a mim, como socorreste Israel. A tua misericórdia prometida desde o princípio ainda vale para mim hoje." },
+      { day: 291, verse: "O que é impossível aos homens é possível a Deus.", ref: "Lucas 18,27", prayer: "Deus do impossível, o que parece impossível na minha vida, entrego às tuas mãos. Credo que o que não consigo fazer, Tu podes fazer em abundância." },
+      { day: 292, verse: "Como o Pai me amou, assim eu vos amei; permanecei no meu amor.", ref: "João 15,9", prayer: "Jesus amado, que eu permaneça mergulhado no teu amor como a uva permanece na videira. Que eu nunca me mova deste lugar de amor e de graça." },
+      { day: 293, verse: "Estas coisas vos disse, para que a minha alegria esteja em vós, e a vossa alegria seja completa.", ref: "João 15,11", prayer: "Senhor da alegria completa, que as tuas palavras ressoem no meu coração e me encham com a tua própria alegria. Que ela seja plena e transbordante." },
+      { day: 294, verse: "Não vos chamo mais servos, mas amigos, porque tudo o que ouvi de meu Pai vos dei a conhecer.", ref: "João 15,15", prayer: "Jesus, meu amigo e Senhor, que eu viva a intimidade desta amizade contigo. Que os teus segredos me sejam revelados e eu Os guarde no coração." },
+      { day: 295, verse: "Não fostes vós que me escolhestes a mim, mas eu que vos escolhi a vós, e vos designei para que vades e deis fruto.", ref: "João 15,16", prayer: "Senhor que me escolheste, que eu nunca questione minha vocação. Fui escolhido por Ti — que eu viva à altura desta escolha e dê muito fruto." },
+      { day: 296, verse: "Eis que vos envio como ovelhas para o meio de lobos; sede, portanto, prudentes como as serpentes e simples como as pombas.", ref: "Mateus 10,16", prayer: "Senhor da missão, que eu seja prudente e simples na minha caminhada. Dá-me discernimento para navegar com sabedoria num mundo muitas vezes hostil." },
+      { day: 297, verse: "Ora, até os cabelos de vossa cabeça estão todos contados. Não temais, pois; valeis mais do que muitos pardais.", ref: "Mateus 10,30-31", prayer: "Pai que conta cada fio do meu cabelo, que eu nunca me sinta insignificante. Tenho um valor imenso aos teus olhos — que eu viva sabendo disso." },
+      { day: 298, verse: "E eis que estou convosco todos os dias, até à consumação dos séculos.", ref: "Mateus 28,20", prayer: "Emmanuel, Deus conosco, que a tua presença constante seja minha companhia em cada momento. Nunca estou sozinho — Tu estás comigo todos os dias." },
+      { day: 299, verse: "Ide, portanto, e fazei discípulos de todas as nações, batizando-os em nome do Pai, do Filho e do Espírito Santo.", ref: "Mateus 28,19", prayer: "Senhor da missão universal, que eu faça discípulos no meu entorno cotidiano. Que minha vida seja o primeiro campo missionário onde planto a fé." },
+      { day: 300, verse: "Porque a lei foi dada por Moisés; a graça e a verdade vieram por Jesus Cristo.", ref: "João 1,17", prayer: "Jesus, graça e verdade em pessoa, que eu viva sob o regime da graça e não apenas da lei. Que a tua verdade me liberte e a tua graça me sustente." },
+      { day: 301, verse: "O Senhor é a minha força e o meu escudo; nele confiou o meu coração, e ele me socorreu.", ref: "Salmo 28,7", prayer: "Senhor meu escudo, confiou o meu coração em Ti e fui socorrido. Que esta experiência de socorro me mova a Te louvar com todo o ser." },
+      { day: 302, verse: "A minha boca louvará o Senhor, e toda carne bendirá o seu santo nome para sempre e sempre.", ref: "Salmo 145,21", prayer: "Senhor de nome santo, que o louvor ao Teu nome seja o movimento natural da minha vida. Que a minha boca não se canse de Te bendizer." },
+      { day: 303, verse: "Cantai louvores ao nosso Deus, porque isso é agradável; o louvor é belo e próprio para ele.", ref: "Salmo 147,1", prayer: "Senhor que se agrada do louvor, que meu louvor seja belo e genuíno. Que eu ofereça cânticos ao teu coração como expressão do meu amor." },
+      { day: 304, verse: "Ele sara os de coração partido e cuida das suas feridas.", ref: "Salmo 147,3", prayer: "Médico divino, cura hoje os corações partidos. Toca cada ferida oculta com a tua graça e transforma a dor em nova força para viver." },
+      { day: 305, verse: "Grande é o nosso Senhor e muito poderoso; o seu entendimento é incomensurável.", ref: "Salmo 147,5", prayer: "Senhor imensurável, que a grandeza do teu poder me encha de maravilha e reverência. Que eu nunca subestime o que podes fazer na minha vida." },
+      { day: 306, verse: "Cantai ao Senhor um cântico novo, o seu louvor na assembleia dos santos.", ref: "Salmo 149,1", prayer: "Senhor que merece louvor novo, que meu culto a Ti seja sempre fresco e cheio de vida. Que eu não o reduza a rotina, mas o viva com intensidade." },
+      { day: 307, verse: "Louvai a Deus no seu santuário; louvai-o no firmamento do seu poder!", ref: "Salmo 150,1", prayer: "Senhor do santuário e do firmamento, que o meu louvor alcance os céus. Que toda a criação se una ao coro de louvor que sobe até Ti." },
+      { day: 308, verse: "Tudo o que respira louve ao Senhor! Aleluia!", ref: "Salmo 150,6", prayer: "Senhor de toda a criação, que cada respiração minha seja um aleluia. Que enquanto houver vida em mim, haja louvor a Ti." },
+      { day: 309, verse: "Eis que vou realizar algo novo; já está brotando — não o percebeis? Vou abrir um caminho no deserto, rios na estepe.", ref: "Isaías 43,19", prayer: "Deus que faz o novo, abre meus olhos para a novidade que estás fazendo na minha vida. Que eu perceba os teus caminhos mesmo no deserto." },
+      { day: 310, verse: "Abrirei rios nos desertos e correntes de água nas estepes.", ref: "Isaías 43,20", prayer: "Senhor das águas vivas, que Tu reguies minha vida seca e árida. Abre rios de graça onde só havia deserto e ressuscita em mim o que parecia morto." },
+      { day: 311, verse: "Não temas, porque te redimi; chamei-te pelo teu nome: tu és meu.", ref: "Isaías 43,1", prayer: "Senhor que me chama pelo nome, que eu ouça a tua voz que me resgata do medo. Pertence a Ti — esta é a minha identidade mais profunda." },
+      { day: 312, verse: "Eu sou o Senhor, teu Deus, que te ensina o que é proveitoso para ti, que te guia pelo caminho em que deves andar.", ref: "Isaías 48,17", prayer: "Mestre divino, que eu permita que me ensines e me guies. Que eu ouça mais a tua voz sábia do que a minha própria opinião limitada." },
+      { day: 313, verse: "Se permanecerdes em mim e as minhas palavras permanecerem em vós, pedireis o que quiserdes e vos será concedido.", ref: "João 15,7", prayer: "Jesus que me convidaste a permanecer, que eu aja em Ti e as tuas palavras em mim. Que minha oração nasça desta permanência e seja sempre respondida." },
+      { day: 314, verse: "A glória de Deus é o homem plenamente vivo.", ref: "Santo Ireneu de Lião", prayer: "Senhor da vida plena, que eu viva plenamente para a tua glória. Que minha vida vibrante e apaixonada seja um hino de louvor ao Criador." },
+      { day: 315, verse: "Não sabeis que sois templo de Deus e que o Espírito de Deus habita em vós?", ref: "1 Coríntios 3,16", prayer: "Espírito Santo que habitas em mim, que eu cuide do teu templo com reverência. Que meu corpo, mente e coração sejam morada digna para Ti." },
+      { day: 316, verse: "O corpo não é para a imoralidade, mas para o Senhor, e o Senhor é para o corpo.", ref: "1 Coríntios 6,13", prayer: "Senhor do meu ser, consagro-Te meu corpo neste dia. Que eu honre o teu dom da corporalidade vivendo com pureza e dignidade." },
+      { day: 317, verse: "Glorificai, pois, a Deus no vosso corpo.", ref: "1 Coríntios 6,20", prayer: "Senhor, que cada gesto do meu corpo seja uma glorificação a Ti. Que minhas mãos sirvam, meus pés caminhem no bem, e minha voz proclame tua glória." },
+      { day: 318, verse: "Porque a sabedoria deste mundo é loucura diante de Deus.", ref: "1 Coríntios 3,19", prayer: "Senhor de sabedoria verdadeira, liberta-me da sabedoria do mundo que me afasta de Ti. Que eu prefira ser louco aos olhos do mundo do que ignorante de Deus." },
+      { day: 319, verse: "Se alguém dentre vós cuida de ser sábio neste século, torne-se louco para que seja sábio.", ref: "1 Coríntios 3,18", prayer: "Senhor, que eu aceite a 'loucura' da cruz como a maior sabedoria. Que eu nunca troque a sabedoria que vem de Ti pela do mundo passageiro." },
+      { day: 320, verse: "Ele me disse: A minha graça te basta, porque o poder se aperfeiçoa na fraqueza.", ref: "2 Coríntios 12,9", prayer: "Senhor, que a tua graça me baste em qualquer situação. Que eu aprenda que quando sou fraco, então é que sou forte em Ti." },
+      { day: 321, verse: "A minha graça te basta, porque é na fraqueza que o poder se manifesta em toda a sua plenitude.", ref: "2 Coríntios 12,9", prayer: "Deus de poder manifestado na fraqueza, que eu não me envergonhe das minhas limitações. É nelas que a tua glória mais brilha." },
+      { day: 322, verse: "De boa vontade, portanto, me gloriarei nas minhas fraquezas, para que o poder de Cristo repouse sobre mim.", ref: "2 Coríntios 12,9", prayer: "Cristo de poder supremo, que a tua força repouse sobre mim. Glorificado sejas nas minhas fraquezas — que elas sejam a abertura para o teu agir." },
+      { day: 323, verse: "Estou certo de que aquele que em vós começou uma boa obra, a acabará no dia de Jesus Cristo.", ref: "Filipenses 1,6", prayer: "Senhor que terminas o que começas, que eu confie que a obra iniciada em mim será completada. Não desistas de mim — sou obra das tuas mãos." },
+      { day: 324, verse: "Para mim, viver é Cristo e morrer é lucro.", ref: "Filipenses 1,21", prayer: "Cristo que és a minha vida, que eu viva de tal forma que a morte seja apenas passagem para a plenitude. Que viver seja sinônimo de Cristo em mim." },
+      { day: 325, verse: "Humilhou-se a si mesmo e foi obediente até à morte, e morte de cruz. Por isso, Deus o exaltou soberanamente.", ref: "Filipenses 2,8-9", prayer: "Jesus humilhado e exaltado, que eu siga o teu caminho de humildade. Quem se humilha será exaltado — que eu confie nesta lei do teu reino." },
+      { day: 326, verse: "Quanto ao mais, irmãos, tudo o que é verdadeiro, tudo o que é honesto, tudo o que é justo, tudo o que é puro, tudo o que é amável — nisso pensai.", ref: "Filipenses 4,8", prayer: "Senhor dos pensamentos puros, que minha mente se alimente do que é verdadeiro e bom. Que eu cultive pensamentos que me aproximem de Ti." },
+      { day: 327, verse: "Aprendi a viver contente em qualquer situação em que me encontre.", ref: "Filipenses 4,11", prayer: "Senhor da contenteza, ensina-me a estar satisfeito em Ti em qualquer circunstância. Que o contentamento não dependa do que tenho, mas de quem és." },
+      { day: 328, verse: "A vossa moderação seja conhecida de todos os homens. O Senhor está próximo.", ref: "Filipenses 4,5", prayer: "Senhor próximo que me observa, que minha moderação e equilíbrio sejam visíveis a todos. Que a consciência da tua proximidade me ajude a agir com prudência." },
+      { day: 329, verse: "O meu Deus suprirá todas as vossas necessidades segundo as suas riquezas em glória em Cristo Jesus.", ref: "Filipenses 4,19", prayer: "Deus de glória imensurável, todas as minhas necessidades estão cobertas pelas tuas riquezas em Cristo. Que eu receba com fé e agradeça com alegria." },
+      { day: 330, verse: "Lançai sobre ele toda a vossa ansiedade, porque ele tem cuidado de vós.", ref: "1 Pedro 5,7", prayer: "Pai que cuida de mim, lanço hoje cada preocupação aos teus pés. Substitui minha ansiedade pelo descanso de quem sabe que está sob teu cuidado." },
+      { day: 331, verse: "Com toda a humildade e mansidão, com longanimidade, suportai-vos uns aos outros em amor.", ref: "Efésios 4,2", prayer: "Senhor da paciência e do amor, que eu suporte os outros com a longanimidade que Tu me dispensas. Que a mansidão governe minhas relações." },
+      { day: 332, verse: "Não deixeis que o sol se ponha sobre a vossa ira.", ref: "Efésios 4,26", prayer: "Senhor da reconciliação, que o dia nunca termine com ira no meu coração. Que eu faça as pazes com o próximo e com Deus antes de adormecer." },
+      { day: 333, verse: "Sede bondosos uns para com os outros, misericordiosos, perdoando-vos mutuamente, assim como Deus em Cristo vos perdoou.", ref: "Efésios 4,32", prayer: "Pai que perdoaste em Cristo, que eu perdoe com a mesma generosidade. Que a bondade e a misericórdia fluam de mim como fluem de Ti." },
+      { day: 334, verse: "Portai-vos com sabedoria para com os de fora, aproveitando bem as oportunidades.", ref: "Colossenses 4,5", prayer: "Senhor da sabedoria prática, que eu saiba aproveitar cada oportunidade de testemunho. Que minha conduta fora da comunidade também seja marcada pela fé." },
+      { day: 335, verse: "A vossa conversação seja sempre agradável, temperada com sal, para saberdes como deveis responder a cada um.", ref: "Colossenses 4,6", prayer: "Senhor das palavras temperadas, que minhas palavras sejam ao mesmo tempo agradáveis e nutritivas. Que eu saiba responder a cada pessoa com graça e verdade." },
+      { day: 336, verse: "Porque nele vivemos, nos movemos e existimos; como alguns dos vossos próprios poetas disseram: somos também da sua raça.", ref: "Atos 17,28", prayer: "Deus em quem existo, que eu tome consciência de que cada momento de minha vida acontece dentro da Tua presença. Em Ti vivo, me movo e sou." },
+      { day: 337, verse: "Não há outro nome debaixo do céu, dado entre os homens, pelo qual importa que sejamos salvos.", ref: "Atos 4,12", prayer: "Senhor Jesus, único nome Salvador, que eu nunca busque salvação em nenhum outro lugar. O teu nome é suficiente para tudo o que preciso." },
+      { day: 338, verse: "Mas a todos quantos o receberam deu-lhes o poder de serem feitos filhos de Deus, aos que creem no seu nome.", ref: "João 1,12", prayer: "Pai que me adota como filho, que eu viva plenamente esta filiação divina. Recebi o poder de ser teu filho — que eu nunca esqueça desta dignidade." },
+      { day: 339, verse: "E o Verbo se fez carne e habitou entre nós, e nós vimos a sua glória, glória como do Unigênito do Pai, cheio de graça e de verdade.", ref: "João 1,14", prayer: "Verbo encarnado, obrigado por te teres feito homem por amor a mim. Que eu contemple a tua glória revelada na humanidade de Jesus." },
+      { day: 340, verse: "Eis o Cordeiro de Deus, que tira o pecado do mundo!", ref: "João 1,29", prayer: "Cordeiro de Deus, que tiras o meu pecado, recebe a minha adoração e gratidão. Que eu me apresente diariamente diante de Ti com humildade e fé." },
+      { day: 341, verse: "Que buscais? Vinde e vede.", ref: "João 1,38-39", prayer: "Jesus que me convidas a vir e ver, que eu aceite o convite sem hesitação. Que eu vá e contemple tua glória, e lá permaneça para sempre." },
+      { day: 342, verse: "Jesus disse-lhe: Maria! Ela, voltando-se, disse-lhe em hebraico: Raboni — que quer dizer Mestre.", ref: "João 20,16", prayer: "Jesus ressurrecto que chamas meu nome, que eu O reconheça como Maria reconheceu. Que o encontro com o Ressuscitado transforme toda a minha tristeza em alegria." },
+      { day: 343, verse: "Paz a vós! Assim como o Pai me enviou, também eu vos envio.", ref: "João 20,21", prayer: "Cristo ressuscitado, a tua paz e a tua missão me são concedidas hoje. Que eu vá em paz e leve a paz que recebi a todos que encontrar." },
+      { day: 344, verse: "Bem-aventurados os que não viram e creram!", ref: "João 20,29", prayer: "Senhor, sou dos que não viram e creram. Que minha fé sem visão seja motivo de bem-aventurança. Que o dom da fé seja o meu maior tesouro." },
+      { day: 345, verse: "Simão Pedro respondeu: Senhor, a quem iremos? Tu tens palavras de vida eterna.", ref: "João 6,68", prayer: "Senhor das palavras de vida eterna, a quem irei se não a Ti? Que eu nunca abandone a fonte da vida por água que não mata a sede." },
+      { day: 346, verse: "O meu alimento é fazer a vontade daquele que me enviou e acabar a sua obra.", ref: "João 4,34", prayer: "Jesus que te alimentavas da vontade do Pai, que a vontade de Deus seja também o meu alimento mais nutritivo. Que ela me sustente mais do que o pão." },
+      { day: 347, verse: "Eu vim para que tenham vida e a tenham em abundância.", ref: "João 10,10", prayer: "Jesus que trazes vida em abundância, que eu receba plenamente o que vieste oferecer. Que eu não me contente com uma vida medíocre quando me dás a plenitude." },
+      { day: 348, verse: "Ninguém me tira a vida: sou eu que a dou de mim mesmo.", ref: "João 10,18", prayer: "Cristo que entregastes a vida livremente por amor a mim, que a tua entrega me mova a também entregar a minha vida a Ti sem reservas." },
+      { day: 349, verse: "Conhecereis a verdade, e a verdade vos libertará.", ref: "João 8,32", prayer: "Jesus Verdade encarnada, que o teu conhecimento me liberte de todas as prisões interiores. Que a tua verdade seja a luz que dissolve cada mentira que vivo." },
+      { day: 350, verse: "Em verdade, em verdade vos digo: antes que Abraão existisse, eu sou.", ref: "João 8,58", prayer: "Deus eterno que és antes de tudo, que a tua eternidade me encha de paz. Tu existias antes do meu problema e existirás depois dele." },
+      { day: 351, verse: "Jesus disse-lhe: Vai, a tua fé te salvou. E logo recobrou a vista e ia seguindo Jesus pelo caminho.", ref: "Marcos 10,52", prayer: "Jesus que cura pela fé, que minha fé seja suficiente para me salvar e me curar. E que depois da cura eu siga Jesus pelo caminho com gratidão." },
+      { day: 352, verse: "Então Jesus lhe respondeu: Ó mulher, grande é a tua fé! Seja feito para ti como queres.", ref: "Mateus 15,28", prayer: "Senhor que admiras a grande fé, que a minha fé seja grande o suficiente para mover o teu coração. Que eu persevere mesmo quando parece que não serei atendido." },
+      { day: 353, verse: "Jesus disse-lhe: A tua fé te salvou; vai em paz.", ref: "Lucas 7,50", prayer: "Senhor que dizes 'vai em paz', que eu parta de cada oração com a tua paz no coração. Que a fé que confesso seja a ponte que me leva até Ti." },
+      { day: 354, verse: "Que a vossa fé não se apoie na sabedoria dos homens, mas no poder de Deus.", ref: "1 Coríntios 2,5", prayer: "Senhor do poder, que minha fé esteja fundada no teu poder e não em argumentos humanos. Que o peso da minha confiança seja sempre em Ti." },
+      { day: 355, verse: "Porque andamos por fé e não por vista.", ref: "2 Coríntios 5,7", prayer: "Senhor que me conduz pela fé, que eu não espere ver para crer. Que eu dê cada passo confiando que Tu guias mesmo quando não vejo o caminho." },
+      { day: 356, verse: "Quem crê no Filho tem a vida eterna.", ref: "João 3,36", prayer: "Jesus, Filho de Deus, que minha fé em Ti seja o canal da vida eterna. Que esta certeza me anime a cada dia e me mova a partilhar esta boa-nova." },
+      { day: 357, verse: "A paz eu vos deixo; a minha paz eu vos dou. Não a dou como o mundo a dá. Não se turbe o vosso coração, nem se atemorize.", ref: "João 14,27", prayer: "Senhor da paz verdadeira, aceito hoje a paz que deixastes. Ela não depende das circunstâncias — que ela governe meu coração independentemente do que aconteça." },
+      { day: 358, verse: "Consolai, consolai o meu povo — diz o vosso Deus. Falai ao coração de Jerusalém.", ref: "Isaías 40,1-2", prayer: "Deus consolador, que eu seja canal da tua consolação para os que sofrem ao meu redor. Que eu fale ao coração dos que precisam de esperança." },
+      { day: 359, verse: "Uma voz clama no deserto: Preparai o caminho do Senhor, endireitai na estepe uma estrada para o nosso Deus.", ref: "Isaías 40,3", prayer: "Senhor que vens, que eu prepare o caminho para Ti na minha vida. Que eu endireite o que está torto e aplane os montes do meu orgulho e egoísmo." },
+      { day: 360, verse: "Como um pastor que apascenta o seu rebanho, recolhe os cordeiros nos braços e os leva junto ao peito.", ref: "Isaías 40,11", prayer: "Bom Pastor que me carreg ao peito, que eu me deixe transportar nos teus braços quando estou cansado. A tua ternura de pastor me restaura e aquece." },
+      { day: 361, verse: "Os que esperam no Senhor renovam as forças; sobem com asas como as águias; correm e não ficam exaustos; caminham e não se cansam.", ref: "Isaías 40,31", prayer: "Senhor renovador, que minha espera em Ti seja a fonte das forças renovadas. Que eu sobrevo as dificuldades com asas de águia pela tua graça." },
+      { day: 362, verse: "Eis que venho em breve, e comigo está a minha recompensa, para retribuir a cada um segundo as suas obras.", ref: "Apocalipse 22,12", prayer: "Senhor que virás com recompensa, que eu viva cada dia de forma que não me envergonhe quando estiveres diante de mim. Que minha vida seja fiel até o fim." },
+      { day: 363, verse: "Louvado sejas, meu Senhor, por nossa irmã água, que é muito útil e humilde, preciosa e pura.", ref: "São Francisco de Assis — Cântico das Criaturas", prayer: "Senhor de toda a criação, que eu cuide com amor da natureza que me rodeias. Que o louvor ao Criador inclua também o amor e o respeito pela criação." },
+      { day: 364, verse: "Mostra-me, Senhor, os teus caminhos, ensina-me as tuas veredas.", ref: "Salmo 25,4", prayer: "Senhor que me ensinas os caminhos, que eu tenha humildade de discípulo para aprender de Ti cada dia. Que os Teus caminhos sejam os meus caminhos." },
+      { day: 365, verse: "Eis que estou convosco todos os dias, até à consumação dos séculos. A graça do Senhor Jesus seja com todos. Amém.", ref: "Mateus 28,20 / Apocalipse 22,21", prayer: "Senhor de todos os dias, obrigado por este ano de bênçãos e presença constante. Em qualquer dia que este ano me encontre, sei que estás comigo — sempre e para sempre. Amém." }
     ];
 
     // ══════════════════════════════════════════════════════════════════
@@ -768,7 +1018,7 @@
 
     function getDayOfYear(date) {
       const start = new Date(date.getFullYear(), 0, 0);
-      const diff  = date - start;
+      const diff = date - start;
       return Math.floor(diff / 86400000);
     }
 
@@ -782,69 +1032,86 @@
     function formatFullDate(date) {
       return date.toLocaleDateString('pt-BR', {
         weekday: 'long', day: 'numeric',
-        month: 'long',   year: 'numeric',
+        month: 'long', year: 'numeric',
         timeZone: 'America/Sao_Paulo'
       });
     }
-
-
-
-
-
 
     // ══════════════════════════════════════════════════════════════════
     //  RENDER
     // ══════════════════════════════════════════════════════════════════
     function render() {
-      const today   = new Date();
-      const dayNum  = getCurrentDay();
+      const today = new Date();
+      const dayNum = getCurrentDay();
       const versiculo = versiculos.find(v => v.day === dayNum) || versiculos[0];
-      const isFeast   = dayNum === 285;
+      const isFeast = dayNum === 285;
 
-      document.getElementById('dayNumber').textContent  = dayNum;
-      document.getElementById('verseText').textContent  = `"${versiculo.verse}"`;
-      document.getElementById('verseRef').textContent   = versiculo.ref;
+      document.getElementById('dayNumber').textContent = dayNum;
+      document.getElementById('verseText').textContent = `"${versiculo.verse}"`;
+      document.getElementById('verseRef').textContent = versiculo.ref;
+      document.getElementById('prayerText').textContent = versiculo.prayer;
       document.getElementById('dateDisplay').textContent = formatFullDate(today);
 
-      const card   = document.getElementById('mainCard');
-      const icon   = document.getElementById('cardIcon');
+      const card = document.getElementById('mainCard');
+      const icon = document.getElementById('cardIcon');
+      const feastBadge = document.getElementById('feastBadge');
 
       if (isFeast) {
         icon.textContent = '🙏';
         card.classList.add('feast-glow');
+        feastBadge.style.display = 'block';
         document.title = 'Nossa Senhora Aparecida — Padroeira do Brasil';
       } else {
         icon.textContent = '✝';
         card.classList.remove('feast-glow');
+        feastBadge.style.display = 'none';
       }
+    }
 
-
+    // ══════════════════════════════════════════════════════════════════
+    //  ESTRELAS
+    // ══════════════════════════════════════════════════════════════════
+    function createStars() {
+      const container = document.getElementById('starsContainer');
+      for (let i = 0; i < 60; i++) {
+        const star = document.createElement('div');
+        star.className = 'star';
+        const size = Math.random() * 1.8 + 0.5;
+        star.style.cssText = `
+          width:${size}px; height:${size}px;
+          left:${Math.random() * 100}vw;
+          top:${Math.random() * 100}vh;
+          animation-duration:${Math.random() * 5 + 3}s;
+          animation-delay:${Math.random() * 5}s;
+        `;
+        container.appendChild(star);
+      }
     }
 
     // ══════════════════════════════════════════════════════════════════
     //  PARTÍCULAS
     // ══════════════════════════════════════════════════════════════════
     function spawnParticle() {
-      const el   = document.createElement('div');
+      const el = document.createElement('div');
       el.className = 'particle';
-      const size = Math.random() * 2.4 + 0.7;
+      const size = Math.random() * 2.2 + 0.6;
       el.style.cssText = `
         width:${size}px; height:${size}px;
         left:${Math.random() * 100}vw;
-        animation-duration:${Math.random() * 14 + 9}s;
-        animation-delay:${Math.random() * 8}s;
+        animation-duration:${Math.random() * 14 + 10}s;
+        animation-delay:${Math.random() * 6}s;
       `;
       document.body.appendChild(el);
-      setTimeout(() => el.remove(), 26000);
+      setTimeout(() => el.remove(), 28000);
     }
 
-    for (let i = 0; i < 16; i++) setTimeout(spawnParticle, i * 450);
-    setInterval(spawnParticle, 3200);
-
-
+    createStars();
+    for (let i = 0; i < 14; i++) setTimeout(spawnParticle, i * 500);
+    setInterval(spawnParticle, 3500);
 
     // Inicializa
     render();
   </script>
 </body>
+
 </html>
